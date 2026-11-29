@@ -105,20 +105,20 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
   <div class="speech" aria-live="polite">
     <div class="avatar" id="avatar" aria-hidden="true"></div>
     <div><div class="who">윤광몽</div><div class="line" id="line"></div></div>
-    <button class="btn mustard" id="hintBtn">우째야 되노? (힌트)</button>
+    <button class="btn mustard" id="hintBtn">어떡하지? (힌트)</button>
   </div>
 </div>
 <div class="overlay" id="overlay" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 <div class="screen" id="intro" hidden><div class="inner"><div>
   <h2>회식 2차, <em>셔터가 내려갔다</em></h2>
-  <p>자동차 시트랑 항공기 내장재 색깔 맞추는 약품 공장 '원테크' 앞, '삼교대 호프'. 직원들 손에 끌려온 회식 2차가 새벽 2시를 넘깄다. 호프집 이모님은 셔터 내리고 주방에서 곯아떨어지셨고, 취객들은 집에 갈 생각이 없다 아이가.</p>
-  <p><b>윤광몽</b> 사장님은 석 잔이면 얼굴이 빨개지는데 그래도 열 잔은 마시는 사람이다. 그리고 취하면 잔소리가 두 배가 된다. 내일 아침 6시면 배합 라인이 돌아간다. 사장님은 무사히 탈출할 수 있을랑가?</p>
+  <p>자동차 시트랑 항공기 내장재 색깔 맞추는 약품 공장 '원테크' 앞, '삼교대 호프'. 직원들 손에 끌려온 회식 2차가 새벽 2시를 넘겼다. 호프집 이모님은 셔터 내리고 주방에서 곯아떨어지셨고, 취객들은 집에 갈 생각이 없다.</p>
+  <p><b>윤광몽</b> 사장님은 석 잔이면 얼굴이 빨개지는데 그래도 열 잔은 마시는 사람이다. 그리고 취하면 잔소리가 두 배가 된다. 내일 아침 6시면 배합 라인이 돌아간다. 사장님은 무사히 탈출할 수 있을까?</p>
   <p style="font-size:13px">◀ ▶ 로 둘러보고, 수상한 곳을 눌러 가까이 보세요. 주머니 물건을 고른 채 방 안을 누르면 사용, 다른 물건을 누르면 조합.</p>
   <button class="btn red" id="startBtn">정신 차리기</button>
 </div><svg class="hero" id="introHero" viewBox="0 0 220 420" aria-label="윤광몽"></svg></div></div>
 <div class="screen" id="ending" hidden><div class="inner"><div>
   <h2>탈출 <em>성공!</em></h2>
-  <p>뒷마당 철문 나서니까 새벽 공기가 억수로 시원하다. 저 멀리 공장 굴뚝이 보인다. 출근까지 남은 시간은… 생각하지 말자, 마.</p>
+  <p>뒷마당 철문을 나서니 새벽 공기가 정말 시원하다. 저 멀리 공장 굴뚝이 보인다. 출근까지 남은 시간은… 생각하지 말자.</p>
   <p>다음 날 아침 6시 정각, 윤광몽 사장님은 배합실에 나타나 잔소리를 시작했다. 얼굴은 아직 와인 레드 2호였다.</p>
   <p style="font-size:13px" id="endNote">추신: 김반장은 아직 테이블에서 잔다.</p>
   <div class="stats"><div><b id="endTime">00:00</b><span>걸린 시간</span></div><div><b id="endClicks">0</b><span>쓸데없는 짓</span></div><div><b id="endRank">-</b><span>칭호</span></div></div>
@@ -142,12 +142,12 @@ function tone(fs, dur=.12, type='square', gap=.08){ try { ac = ac || new (window
 const sfx = { get:()=>tone([660,990],.12), ok:()=>tone([523,659,784,1047],.14), no:()=>tone([200,150],.18,'sawtooth',.12), step:()=>tone([300,420],.06,'sine',.05), beep:()=>tone([1200],.05), alarm:()=>tone([880,660,880,660,880,660],.12,'square',.13), clink:()=>tone([2093,2637],.12,'sine',.05), bark:()=>tone([300,240],.12,'sawtooth',.14), win:()=>tone([523,659,784,1047,784,1047,1319],.16) };
 
 const ITEMS = {
-  glass:{ e:'🥃', n:'소주잔', d:'계산대에 쌓여 있던 소주잔. 이 가게 기본 장비 아이가.' },
+  glass:{ e:'🥃', n:'소주잔', d:'계산대에 쌓여 있던 소주잔. 이 가게의 기본 장비.' },
   soju:{ e:'🍾', n:'소주 한 병', d:'술 냉장고에서 꺼낸 초록병. 사장님은 석 잔이면 취하는데 오늘 열 잔 마셨다.' },
   shot:{ e:'🥂', n:'소주 한 잔', d:'잔에 찰랑찰랑 채운 소주. 누군가한테 바칠 제물이다.' },
   phone:{ e:'📱', n:'김반장 휴대폰', d:'잠겨 있지만 알람 설정 화면은 열려 있다. “주간조 06:00”' },
   hangover:{ e:'🧃', n:'숙취해소제', d:'편의점 1+1으로 산 듯한 숙취해소제. 누군가를 깨울 수 있다.' },
-  raw:{ e:'🥩', n:'생 닭똥집', d:'아직 안 익힌 닭똥집. 이대로는 아무도 안 묵는다.' },
+  raw:{ e:'🥩', n:'생 닭똥집', d:'아직 안 익힌 닭똥집. 이대로는 아무도 안 먹는다.' },
   gizzard:{ e:'🍢', n:'닭똥집 볶음', d:'고소한 냄새. 사람이든 개든 다 넘어온다.' },
   skey:{ e:'🗝️', n:'창고 열쇠', d:'이모님 허리춤에서 나온 열쇠. 꼬리표에 “창고”.' },
   ticket:{ e:'🎫', n:'통근버스 승차권', d:'작업복 주머니에서 나온 승차권. “06:00 정문 출발”.' },
@@ -352,10 +352,10 @@ $('#slots').onclick = e => {
   if (S.sel && S.sel !== id) {
     const k = [S.sel, id].sort().join('+'), out = COMBOS[k];
     if (out) { const a = S.sel; take(a); take(id); S.sel = null; give(out); sfx.clink(); say(`${ITEMS[a].n} + ${ITEMS[id].n} = ${ITEMS[out].e} ${ITEMS[out].n}!\n${ITEMS[out].d}`); return; }
-    S.junk++; sfx.no(); say(`${ITEMS[S.sel].n}이랑 ${ITEMS[id].n}? 이건 아이다. 안 붙는다.`); S.sel = null; save(); renderBag(); return;
+    S.junk++; sfx.no(); say(`${ITEMS[S.sel].n}이랑 ${ITEMS[id].n}? 이건 아니다. 안 붙는다.`); S.sel = null; save(); renderBag(); return;
   }
   S.sel = S.sel === id ? null : id; save(); renderBag(); sfx.step();
-  if (S.sel) say(`${ITEMS[id].e} ${ITEMS[id].n} 들었다. 어데 쓰꼬?`);
+  if (S.sel) say(`${ITEMS[id].e} ${ITEMS[id].n}을(를) 들었다. 어디에 쓸까?`);
 };
 $('#zoomBtn').onclick = () => { if (!S.sel) return; const it = ITEMS[S.sel]; $('#modal').innerHTML = `<div class="big">${it.e}</div><h2>${it.n}</h2><p>${it.d}</p><button class="btn" data-x>닫기</button>`; $('#overlay').hidden = false; };
 $('#overlay').onclick = e => { if (e.target.id==='overlay' || e.target.closest('[data-x]')) $('#overlay').hidden = true; };
@@ -371,63 +371,63 @@ function act(id){
   if (OPEN[id]) return goView(OPEN[id]);
   const [base, arg] = id.split(':');
   const A = {
-    kim: () => S.f.kim ? cycle('kim2',['김반장이 테이블에 얼굴 박고 잔다. “…사장님… 월급… 올려 주이소…” 잠꼬대 들은 척 안 한다.','(잔소리) 김반장, 자는 건 좋은데 내일 시트용 그레이 7호 배합 단디 해라이. 저번처럼 하늘색 나오면 안 된다.']) : cycle('kim',['“사장님! 어데 가십니까! 한 잔 받고 가이소!” 김반장이 팔을 꽉 잡는다.','“사장님, 제가 배합 30년 아입니꺼! 눈으로만 봐도 베이지 3호랑 4호 구분합니더!” …저번에 틀린 거 내 다 안다.','“사장님 내일 쉬는 날 아입니꺼~!” …아이다. 내일 6시에 라인 돌아간다. 니도 출근이다.','(딸꾹) 김반장 잔이 비었네. 내가 한 잔 따라 주믄 조용해지겠제? …내 것도 한 잔? 아이다, 참자.']),
-    phone: () => { if (!S.f.kim) { shakeStage(); return say('폰에 손 뻗자마자 김반장이 “사장님 이거는 와예!” 카면서 손을 턱 막는다. 김반장부터 재워야겠다.'); } S.f.phone = true; give('phone'); render(); say('김반장 폰 쪼매 빌렸다. 잠겨 있는데 알람 화면은 열려 있네. “주간조 06:00”'); },
-    choi: () => cycle('choi',['최주임이 젓가락을 마이크 삼아 트로트를 억수로 열창 중이다. 박자는 하나도 안 맞는다.','“사장님! 이 노래 사장님한테 바칩니더~!” (벌써 다섯 번째)','(잔소리) 최주임! 노래는 박자, 배합은 비율! 니는 둘 다 틀맀다! QC 주임이 그라믄 되나! …아, 듣지도 않네.']),
-    shutter: () => cycle('sh',['셔터가 밖에서 잠겼네. 쪽지에 “영업 끝. 뒷문 이용 바람”.','뒷문은 주방 쪽에 있을 낀데… 주방 문 앞이 막혀 있다 아이가.']),
-    umbrella: () => cycle('um',['우산이 세 개. 하나는 살이 다 뿌사졌네. 비 오는 날 누가 싸웠나 보다.']),
-    kdoor: () => S.f.park ? goView('k_n') : cycle('kd',['주방 문 앞에 박씨가 의자 세 개 붙여 놓고 자고 있다. 지나갈 수가 없데이.']),
-    park: () => cycle('park',['“음냐… 5분만… 사장님 저 퇴근…” 꿈에서도 내한테 퇴근 보고 중이다.','흔들어 봐도 꿈쩍도 안 한다. 공장 사람 깨우는 소리라 카믄… 출근 알람?','박씨는 출근 알람 소리만 들리믄 자동으로 일어나는 사람 아이가.','(잔소리) 박씨! 자기 전에 비커는 씻었나? 조색 기사가 비커 안 씻으면 색 섞인다 캤제!']),
-    tv: () => cycle('tv',['야구 재방송. 9회말 2아웃. 결과 다 아는데도 다들 고함을 지른다.','TV 소리가 최대다. 근데도 박씨는 안 깨네. 대단하다 마.']),
-    glass: () => { S.f.glass = true; give('glass'); render(); say('소주잔 하나 챙깄다. 이 가게 기본 장비 아이가.'); },
+    kim: () => S.f.kim ? cycle('kim2',['김반장이 테이블에 얼굴 박고 잔다. “…사장님… 월급… 올려 주세요…” 잠꼬대 들은 척 안 한다.','(잔소리) 김반장, 자는 건 좋은데 내일 시트용 그레이 7호 배합 제대로 해라. 저번처럼 하늘색 나오면 안 된다.']) : cycle('kim',['“사장님! 어디 가세요! 한 잔 받고 가세요!” 김반장이 팔을 꽉 잡는다.','“사장님, 제가 배합 30년 아닙니까! 눈으로만 봐도 베이지 3호랑 4호 구분합니다!” …저번에 틀린 거 내가 다 안다.','“사장님 내일 쉬는 날 아니에요~?” …아니다. 내일 6시에 라인 돌아간다. 너도 출근이다.','(딸꾹) 김반장 잔이 비었네. 내가 한 잔 따라 주면 조용해지겠지? …내 것도 한 잔? 아니다, 참자.']),
+    phone: () => { if (!S.f.kim) { shakeStage(); return say('폰에 손 뻗자마자 김반장이 “사장님 이건 왜요!” 하면서 손을 턱 막는다. 김반장부터 재워야겠다.'); } S.f.phone = true; give('phone'); render(); say('김반장 휴대폰을 잠깐 빌렸다. 잠겨 있는데 알람 화면은 열려 있다. “주간조 06:00”'); },
+    choi: () => cycle('choi',['최주임이 젓가락을 마이크 삼아 트로트를 열창 중이다. 박자는 하나도 안 맞는다.','“사장님! 이 노래 사장님께 바칩니다~!” (벌써 다섯 번째)','(잔소리) 최주임! 노래는 박자, 배합은 비율! 너는 둘 다 틀렸다! QC 주임이 그러면 되나! …아, 듣지도 않네.']),
+    shutter: () => cycle('sh',['셔터가 밖에서 잠겼네. 쪽지에 “영업 끝. 뒷문 이용 바람”.','뒷문은 주방 쪽에 있을 텐데… 주방 문 앞이 막혀 있다.']),
+    umbrella: () => cycle('um',['우산이 세 개. 하나는 살이 다 부러졌다. 비 오는 날 누가 싸웠나 보다.']),
+    kdoor: () => S.f.park ? goView('k_n') : cycle('kd',['주방 문 앞에 박씨가 의자 세 개 붙여 놓고 자고 있다. 지나갈 수가 없다.']),
+    park: () => cycle('park',['“음냐… 5분만… 사장님 저 퇴근…” 꿈에서도 내한테 퇴근 보고 중이다.','흔들어 봐도 꿈쩍도 안 한다. 공장 사람 깨우는 소리라면… 출근 알람?','박씨는 출근 알람 소리만 들리면 자동으로 일어나는 사람이다.','(잔소리) 박씨! 자기 전에 비커는 씻었나? 조색 기사가 비커 안 씻으면 색 섞인다고 했지!']),
+    tv: () => cycle('tv',['야구 재방송. 9회말 2아웃. 결과 다 아는데도 다들 고함을 지른다.','TV 소리가 최대다. 그런데도 박씨는 안 깬다. 대단하다.']),
+    glass: () => { S.f.glass = true; give('glass'); render(); say('소주잔 하나 챙겼다. 이 가게의 기본 장비.'); },
     calc: () => cycle('calc',['계산기에 “4,000×37”이 찍혀 있네. 37병…? 그중에 열 병은 내가 마셨나? (딸꾹) 기억이 안 난다.','외상 장부 보니까 김반장 이름이 세 페이지다. 와…']),
-    candy: () => cycle('candy',['박하사탕 하나 묵었다. 입은 화하다. 근데 소주 냄새는 그대로다.']),
+    candy: () => cycle('candy',['박하사탕 하나 먹었다. 입은 화하다. 근데 소주 냄새는 그대로다.']),
     soju: () => { S.f.soju = true; give('soju'); render(); say('소주 한 병 꺼냈다. 내가 마실 거 아이다. …한 모금만? (딸꾹) 아이다 아이다. 석 잔에 벌써 얼굴이 와인 레드다.'); },
-    beer: () => cycle('beer',['맥주는 배불러서 패스할란다.','“사장님! 소맥 한 잔 말아 주이소!” 최주임이 멀리서 외친다. 못 들은 척.']),
-    cider: () => cycle('cider',['사이다다. 사실 내 최애 음료다. 근데 지금은 탈출이 먼저 아이가.']),
-    menuTalk: () => say('주문서: “3번 테이블 똥집 추가, 소주 5병 (외상)”. 3번 테이블은 김반장 자리 아이가.'),
-    sdoor: () => S.f.sdoor ? goView('s_w') : say('창고 문이 잠겼네. 열쇠는… 호프집 이모님이 들고 댕기실 낀데.'),
+    beer: () => cycle('beer',['맥주는 배불러서 패스.','“사장님! 소맥 한 잔 말아 주세요!” 최주임이 멀리서 외친다. 못 들은 척.']),
+    cider: () => cycle('cider',['사이다다. 사실 내 최애 음료다. 그런데 지금은 탈출이 먼저다.']),
+    menuTalk: () => say('주문서: “3번 테이블 똥집 추가, 소주 5병 (외상)”. 3번 테이블은 김반장 자리다.'),
+    sdoor: () => S.f.sdoor ? goView('s_w') : say('창고 문이 잠겼다. 열쇠는… 호프집 이모님이 갖고 계실 텐데.'),
     broom: () => cycle('broom',['빗자루. 아까 최주임이 이걸로 기타 치는 시늉 하더라.']),
-    boss: () => S.f.boss ? say('이모님은 다시 꿀잠 중. 고맙심더 이모님.') : cycle('boss',['호프집 이모님이 평상에서 주무신다. “…외상은 안 된데이…” 잠꼬대로도 장사 중이시네.','허리춤에 열쇠 꾸러미가 보인다. 깨워서 정중하게 부탁드려야겠다.','흔들어도 안 깨신다. 해장이 필요해 보이는데.']),
+    boss: () => S.f.boss ? say('이모님은 다시 꿀잠 중. 고마워요 이모님.') : cycle('boss',['호프집 이모님이 평상에서 주무신다. “…외상은 안 돼…” 잠꼬대로도 장사 중이시네.','허리춤에 열쇠 꾸러미가 보인다. 깨워서 정중하게 부탁드려야겠다.','흔들어도 안 깨신다. 해장이 필요해 보이는데.']),
     sink: () => cycle('sink',['(잔소리) 설거지가 산더미네. 우리 공장 같았으면 비커 세척 안 한 사람 다 불러 세웠다.']),
-    knob: () => { S.f.fire = !S.f.fire; save(); render(); sfx.beep(); say(S.f.fire ? '탁탁탁 화르륵! 가스 불 켰다.' : '가스 불 껐다. 안전 제일, 무재해 1000일 아이가.'); },
-    pan: () => { if (S.f.cooked && !S.f.gizzard) { S.f.gizzard = true; give('gizzard'); render(); return say('닭똥집 볶음 완성! 색깔 봐라, 딱 카라멜 브라운 9호다. 소주 한 잔 땡기네… 참는다.'); } say(S.f.fire ? '팬 달궈졌다. 뭘 볶아 볼까?' : '빈 프라이팬. 불부터 켜야 안 되겠나.'); },
+    knob: () => { S.f.fire = !S.f.fire; save(); render(); sfx.beep(); say(S.f.fire ? '탁탁탁 화르륵! 가스 불 켰다.' : '가스 불 껐다. 안전 제일, 무재해 1000일.'); },
+    pan: () => { if (S.f.cooked && !S.f.gizzard) { S.f.gizzard = true; give('gizzard'); render(); return say('닭똥집 볶음 완성! 색깔 봐라, 딱 카라멜 브라운 9호다. 소주 한 잔 당기네… 참는다.'); } say(S.f.fire ? '팬 달궈졌다. 뭘 볶아 볼까?' : '빈 프라이팬. 불부터 켜야겠다.'); },
     kd: () => { const i = +arg; S.kd[i] = (S.kd[i]+1)%10; sfx.beep(); save(); render(); },
-    kfopen: () => { if (S.kd.join('') === '1004') { S.f.kf = true; sfx.ok(); save(); render(); say('철컥! 1004, 천사 번호였네. 이모님 은근히 귀엽다 아이가.'); } else { shakeStage(); S.junk++; say(['안 열린다. 쪽지에 “가게 전화 뒷자리”라 캤제.','가게 전화번호… 홀 메뉴판에 있었던 것 같은데.'][S.junk%2]); } },
-    hang: () => { S.f.hang = true; give('hangover'); render(); say('숙취해소제 득템. 나도 하나 마시고 싶다 마.'); },
-    rawG: () => { S.f.raw = true; give('raw'); render(); say('생 닭똥집 한 팩. 날로는 못 묵는다.'); },
+    kfopen: () => { if (S.kd.join('') === '1004') { S.f.kf = true; sfx.ok(); save(); render(); say('철컥! 1004, 천사 번호였네. 이모님 은근히 귀엽네.'); } else { shakeStage(); S.junk++; say(['안 열린다. 쪽지에 “가게 전화 뒷자리”라고 했지.','가게 전화번호… 홀 메뉴판에 있었던 것 같은데.'][S.junk%2]); } },
+    hang: () => { S.f.hang = true; give('hangover'); render(); say('숙취해소제 득템. 나도 하나 마시고 싶다.'); },
+    rawG: () => { S.f.raw = true; give('raw'); render(); say('생 닭똥집 한 팩. 날로는 못 먹는다.'); },
     makgeolli: () => cycle('mak',['막걸리가 줄줄이 서 있네. 오늘은 참자.']),
     mirrorT: () => goView('c_mirror'),
     basin: () => say('세면대. 수도꼭지는 거울 쪽에서 틀면 되겠다.'),
-    reflect: () => cycle('ref',['거울 속 윤광몽 사장. 민소매가 억수로 잘 어울린다.','“사장 노릇 하느라 오늘도 욕봤다, 광몽아.”','(딸꾹) 얼굴색이 딱 시트용 와인 레드 2호다. 석 잔밖에 안 마셨는데… 아, 열 잔이었나.']),
-    faucet: () => { if (!S.f.steam) { S.f.steam = true; save(); render(); sfx.ok(); say('뜨거운 물 틀었더니 거울에 김이 서리면서… 손가락으로 쓴 글씨가 나온다! “0614”'); } else say('김 서린 거울에 “0614 이모 생일”. 누가 써 놨노?'); },
-    stall: () => S.f.park ? cycle('st',['칸 안에서 박씨가 코를 곤다. “출근… 출근해야 되는데…”','박씨는 출근한다꼬 뛰어오다가 화장실에서 다시 잠들었다.']) : say('빈 칸이다. 볼일은 없다.'),
-    graffiti: () => say('낙서가 한가득이다. “김반장 = 술고래”, “사장님 잔소리 그만!! - 배합팀 일동”… 누고 이거 쓴 사람? 그리고 “거울에 김 서리면 비밀이 보인다”.'),
+    reflect: () => cycle('ref',['거울 속 윤광몽 사장. 민소매가 아주 잘 어울린다.','“사장 노릇 하느라 오늘도 수고했다, 광몽아.”','(딸꾹) 얼굴색이 딱 시트용 와인 레드 2호다. 석 잔밖에 안 마셨는데… 아, 열 잔이었나.']),
+    faucet: () => { if (!S.f.steam) { S.f.steam = true; save(); render(); sfx.ok(); say('뜨거운 물 틀었더니 거울에 김이 서리면서… 손가락으로 쓴 글씨가 나온다! “0614”'); } else say('김 서린 거울에 “0614 이모 생일”. 누가 써 놨지?'); },
+    stall: () => S.f.park ? cycle('st',['칸 안에서 박씨가 코를 곤다. “출근… 출근해야 되는데…”','박씨는 출근한다고 뛰어오다가 화장실에서 다시 잠들었다.']) : say('빈 칸이다. 볼일은 없다.'),
+    graffiti: () => say('낙서가 한가득이다. “김반장 = 술고래”, “사장님 잔소리 그만!! - 배합팀 일동”… 이거 누가 썼어? 그리고 “거울에 김 서리면 비밀이 보인다”.'),
     backHall: () => goView('h_n'),
     wcdoor: () => goView('t_w'),
     tp: () => cycle('tp',['휴지가 딱 한 칸 남았네. 이 가게 최대 미스터리다.']),
     fan: () => cycle('fan',['환풍기가 덜덜덜 돈다. 탈출구로 쓰기엔 내 몸이 좀 크다.']),
     gate: () => { if (!S.f.gate) return goView('c_gate'); if (!S.f.dog) { sfx.bark(); shakeStage(); return say('철문은 열렸는데 대박이가 문 앞을 막고 “왈왈!” 짖는다. 이모님네 진돗개다.'); } win(); },
-    dog: () => S.f.dog ? say('대박이가 꼬리를 흔든다. 이제 친구 아이가.') : (sfx.bark(), cycle('dog',['“왈!!” 대박이가 이빨을 보인다. 무섭데이.','대박이는 닭똥집을 제일 좋아한다 카던데… 아마도.','배고파 보이네. 맛있는 냄새 나는 거 주믄 되겠나?'])),
+    dog: () => S.f.dog ? say('대박이가 꼬리를 흔든다. 이제 친구다.') : (sfx.bark(), cycle('dog',['“왈!!” 대박이가 이빨을 보인다. 무섭다.','대박이는 닭똥집을 제일 좋아한다던데… 아마도.','배고파 보이네. 맛있는 냄새 나는 걸 주면 되려나?'])),
     gd: () => { const i = +arg; S.gd[i] = (S.gd[i]+1)%10; sfx.beep(); save(); render(); },
-    gopen: () => { if (S.gd.join('') === '0614') { S.f.gate = true; sfx.ok(); save(); say('철컥! 철문 열렸다! 새벽 공기 들어온다.'); setTimeout(()=>goView('s_n'), 600); } else { shakeStage(); S.junk++; say(['안 열린다. 네 자리 숫자… 어데서 봤더라?','화장실에서 뭘 본 것 같은데.'][S.junk%2]); } },
-    crates: () => cycle('cr',['맥주 박스 색깔이 초록이랑 노랑… 노랑이 채도가 좀 낮다. 내 같으면 옐로 5호 쓴다.','박스 하나 빼믄 와르르 무너지겠다. 젠가는 다음에 하자.']),
+    gopen: () => { if (S.gd.join('') === '0614') { S.f.gate = true; sfx.ok(); save(); say('철컥! 철문 열렸다! 새벽 공기 들어온다.'); setTimeout(()=>goView('s_n'), 600); } else { shakeStage(); S.junk++; say(['안 열린다. 네 자리 숫자… 어디서 봤더라?','화장실에서 뭘 본 것 같은데.'][S.junk%2]); } },
+    crates: () => cycle('cr',['맥주 박스 색깔이 초록이랑 노랑… 노랑이 채도가 좀 낮다. 내 같으면 옐로 5호 쓴다.','박스 하나 빼면 와르르 무너지겠다. 젠가는 다음에 하자.']),
     forklift: () => cycle('fk',['빈 파렛트. 공장에서 맨날 보는 거라 반갑네.']),
-    pocket: () => { if (!S.f.ticket) { S.f.ticket = true; give('ticket'); render(); say('작업복 주머니에서 통근버스 승차권이 나왔다. “06:00 정문 출발”. 챙기 두자.'); } else say('주머니에 껌 종이밖에 없다.'); },
-    helmet: () => cycle('hel',['안전모 써 봤다. 안전은 술집에서도 중요하다 아이가.']),
+    pocket: () => { if (!S.f.ticket) { S.f.ticket = true; give('ticket'); render(); say('작업복 주머니에서 통근버스 승차권이 나왔다. “06:00 정문 출발”. 챙겨 두자.'); } else say('주머니에 껌 종이밖에 없다.'); },
+    helmet: () => cycle('hel',['안전모 써 봤다. 안전은 술집에서도 중요하다.']),
     backKitchen: () => goView('k_s'),
     backHall2: () => goView('h_w'),
-    sacks: () => cycle('sack',['쌀 포대. 내일 점심은 아마 김치찌개일 끼다.']),
+    sacks: () => cycle('sack',['쌀 포대. 내일 점심은 아마 김치찌개일 거다.']),
   };
   (A[base] || (() => {}))();
 }
 function useItem(item, target){
   const done = fn => { S.sel = null; renderBag(); fn(); return true; };
-  if (item==='shot' && target==='kim') return done(() => { take('shot'); S.f.kim = true; save(); render(); sfx.clink(); say('“캬~ 사장님이 따라 준 술은 다르네예!” 원샷한 김반장이 그대로 테이블에 엎드렸다. 드르렁. (잔소리) 김반장, 내일 지각하면 국물도 없다이.'); });
-  if (item==='soju' && target==='kim') return done(() => say('병째 주믄 3차 간데이. 잔에 따라서 딱 한 잔만 드리자.'));
-  if (item==='phone' && target==='park') return done(() => { take('phone'); S.f.park = true; save(); render(); sfx.alarm(); say('“띠리리리! 주간조 06:00!” 박씨가 “지각이다!!” 카면서 벌떡 일어나 화장실로 뛰갔다. (잔소리) 뛰지 마라! 공장에서도 뛰지 말라 캤제! …아무튼 주방 문 열렸다!'); });
-  if (item==='hangover' && target==='boss') return done(() => { take('hangover'); S.f.boss = true; give('skey'); render(); say('이모님이 숙취해소제 원샷하시고 반쯤 눈을 뜨셨다. “…윤 사장이가? 창고로 나가라. 열쇠 가 가고… 외상값은 내일 갚고…” 그라고 다시 주무셨다.'); });
-  if (item==='raw' && (target==='pan' || target==='stove')) return done(() => { if (!S.f.fire) { shakeStage(); return say('불이 꺼져 있다. 생으로는 못 묵는다. 가스 손잡이부터!'); } take('raw'); S.f.cooked = true; save(); if (S.view !== 'c_stove') goView('c_stove'); else render(); say('치이익~ 닭똥집 익어 간다. 팬을 눌러서 꺼내자.'); });
+  if (item==='shot' && target==='kim') return done(() => { take('shot'); S.f.kim = true; save(); render(); sfx.clink(); say('“캬~ 사장님이 따라 주신 술은 다르네요!” 원샷한 김반장이 그대로 테이블에 엎드렸다. 드르렁. (잔소리) 김반장, 내일 지각하면 국물도 없다.'); });
+  if (item==='soju' && target==='kim') return done(() => say('병째 주면 3차 간다. 잔에 따라서 딱 한 잔만 드리자.'));
+  if (item==='phone' && target==='park') return done(() => { take('phone'); S.f.park = true; save(); render(); sfx.alarm(); say('“띠리리리! 주간조 06:00!” 박씨가 “지각이다!!” 외치며 벌떡 일어나 화장실로 뛰어갔다. (잔소리) 뛰지 마라! 공장에서도 뛰지 말라고 했지! …아무튼 주방 문 열렸다!'); });
+  if (item==='hangover' && target==='boss') return done(() => { take('hangover'); S.f.boss = true; give('skey'); render(); say('이모님이 숙취해소제 원샷하시고 반쯤 눈을 뜨셨다. “…윤 사장님이야? 창고로 나가. 열쇠 가져가고… 외상값은 내일 갚고…” 그러고는 다시 주무셨다.'); });
+  if (item==='raw' && (target==='pan' || target==='stove')) return done(() => { if (!S.f.fire) { shakeStage(); return say('불이 꺼져 있다. 생으로는 못 먹는다. 가스 손잡이부터!'); } take('raw'); S.f.cooked = true; save(); if (S.view !== 'c_stove') goView('c_stove'); else render(); say('치이익~ 닭똥집 익어 간다. 팬을 눌러서 꺼내자.'); });
   if (item==='skey' && target==='sdoor') return done(() => { take('skey'); S.f.sdoor = true; save(); render(); sfx.ok(); say('철컥! 창고 문 열렸다.'); });
   if (item==='gizzard' && target==='dog') return done(() => { take('gizzard'); S.f.dog = true; save(); render(); sfx.ok(); say('대박이가 닭똥집을 순식간에 해치우고 배를 까고 드러누웠다. 이제 우리 편이다!'); });
   if (item==='ticket') return done(() => say('승차권은 탈출하고 나서 쓰자. 06:00 정문 출발.'));
@@ -437,12 +437,12 @@ function useItem(item, target){
 /* ---------- hints ---------- */
 function hint(){
   const f = S.f; let t;
-  if (!f.kim) t = !has('shot') ? (has('glass') && has('soju') ? '소주잔이랑 소주를 주머니에서 합치 보자.' : '김반장은 한 잔 받아야 조용해진다. 잔은 계산대, 소주는 술 냉장고에 있다.') : '소주 한 잔 들고 김반장을 누르자.';
-  else if (!f.park) t = !has('phone') ? '김반장 잔다. 테이블 위 폰 쪼매 빌리자.' : '박씨는 출근 알람에 반응한다. 폰 들고 박씨를 누르자.';
+  if (!f.kim) t = !has('shot') ? (has('glass') && has('soju') ? '소주잔이랑 소주를 주머니에서 합쳐 보자.' : '김반장은 한 잔 받아야 조용해진다. 잔은 계산대, 소주는 술 냉장고에 있다.') : '소주 한 잔 들고 김반장을 누르자.';
+  else if (!f.park) t = !has('phone') ? '김반장이 잔다. 테이블 위 휴대폰을 잠깐 빌리자.' : '박씨는 출근 알람에 반응한다. 폰 들고 박씨를 누르자.';
   else if (!f.boss) t = !f.kf ? '주방 업소용 냉장고 비번은 가게 전화 뒷자리. 홀 메뉴판 보자.' : !has('hangover') ? '냉장고 안 숙취해소제 챙기자.' : '숙취해소제 들고 평상의 이모님을 누르자.';
   else if (!f.sdoor) t = '창고 열쇠 들고 주방 뒷문을 누르자.';
-  else if (!f.gate) t = '뒷마당 철문 번호는 화장실 어데 있다. 낙서에 힌트: 거울에 김을 서리게 해 보자.';
-  else if (!f.dog) t = !f.raw ? '대박이는 닭똥집에 약하다. 주방 냉장고에 생 닭똥집 있었제.' : !f.gizzard ? '가스 불 켜고, 생 닭똥집 들고 프라이팬 누르고, 팬 한 번 더 눌러서 꺼내자.' : '닭똥집 볶음 들고 대박이를 누르자.';
+  else if (!f.gate) t = '뒷마당 철문 번호는 화장실 어딘가에 있다. 낙서에 힌트: 거울에 김을 서리게 해 보자.';
+  else if (!f.dog) t = !f.raw ? '대박이는 닭똥집에 약하다. 주방 냉장고에 생 닭똥집이 있었지.' : !f.gizzard ? '가스 불 켜고, 생 닭똥집 들고 프라이팬 누르고, 팬 한 번 더 눌러서 꺼내자.' : '닭똥집 볶음 들고 대박이를 누르자.';
   else t = '철문으로 나가자!';
   S.junk++; save(); say('(딸꾹, 혼잣말) ' + t);
 }
@@ -455,10 +455,10 @@ function win(){
   S.ended = true; save(); sfx.win();
   $('#endTime').textContent = fmt(S.elapsed); $('#endClicks').textContent = S.junk;
   $('#endRank').textContent = S.elapsed < 420 ? '칼퇴 사장님' : S.junk > 35 ? '프로 참견러' : S.elapsed < 1200 ? '성실한 사장님' : '회식 터줏대감';
-  $('#endNote').textContent = has('ticket') ? '추신: 사장님이 통근버스를 타고 출근하자 직원들이 깜짝 놀랐다. 김반장은 아직 테이블에서 잔다.' : '추신: 승차권을 못 챙기가 사장님이 공장까지 걸어갔다. 김반장은 아직 테이블에서 잔다.';
+  $('#endNote').textContent = has('ticket') ? '추신: 사장님이 통근버스를 타고 출근하자 직원들이 깜짝 놀랐다. 김반장은 아직 테이블에서 잔다.' : '추신: 승차권을 못 챙겨서 사장님이 공장까지 걸어갔다. 김반장은 아직 테이블에서 잔다.';
   $('#ending').hidden = false;
 }
-function restart(){ S = fresh(); S.started = true; save(); boot(); say('(딸꾹) …또 홀이네. 김반장이 또 잔을 내민다. 와 이라노. 받으믄 안 된다…'); }
+function restart(){ S = fresh(); S.started = true; save(); boot(); say('(딸꾹) …또 홀이네. 김반장이 또 잔을 내민다. 왜 이러지. 받으면 안 된다…'); }
 $('#againBtn').onclick = () => { $('#ending').hidden = true; restart(); };
 let arm = false;
 $('#resetBtn').onclick = () => { if (!arm) { arm = true; $('#resetBtn').textContent = '진짜?'; setTimeout(()=>{ arm=false; $('#resetBtn').textContent='처음부터'; },3000); return; } arm=false; $('#resetBtn').textContent='처음부터'; $('#overlay').hidden = true; restart(); };
@@ -466,7 +466,7 @@ $('#startBtn').onclick = () => { S.started = true; save(); $('#intro').hidden = 
 figure($('#introHero')); figure($('#endHero'));
 function boot(){ render(); renderBag(); $('#timer').textContent = fmt(S.elapsed); $('#intro').hidden = S.started; $('#ending').hidden = !S.ended; if (S.ended) win(); }
 boot();
-if (S.started && !S.ended) say('다시 왔나. 하던 데서 계속하자.'); else if (!S.started) say('…여기가 어데고? 아, 삼교대 호프구나.');
+if (S.started && !S.ended) say('다시 왔나. 하던 데서 계속하자.'); else if (!S.started) say('…여기가 어디지? 아, 삼교대 호프구나.');
 })();
 </script>
 </body>
