@@ -203,6 +203,19 @@ button{font:inherit;cursor:pointer}
 .socket.on{background:var(--brass)}
 .palette{display:flex;gap:6px;flex-wrap:wrap}
 .palette .btn{padding:4px 6px;border-radius:10px}
+
+.statues{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.stcard{display:flex;flex-direction:column;gap:6px;background:#0e2224;border:1px solid #3a5258;border-radius:12px;padding:10px}
+.stcard b{font-family:var(--display);color:var(--brass)}
+.stcard span{font-family:var(--display);font-size:14px;flex:1}
+.stcard .btn{border-radius:10px;font-size:12px}
+.bellrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:start}
+.bellbtn{border:1px solid #ffffff22;background:#2a1c3a;border-radius:10px;padding:4px 0 0;transform-origin:50% 0}
+.bellbtn svg{width:100%;height:auto;display:block}
+.bellbtn.ring{animation:ring .6s ease-out}
+@keyframes ring{20%{transform:rotate(9deg)}45%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}}
+.edge.u{top:calc(54px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%)}
+.edge.d{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%)}
 </style>
 </head>
 <body>
@@ -224,11 +237,11 @@ button{font:inherit;cursor:pointer}
 
 <div class="app">
   <header>
-    <h1><small>LAMP ESCAPE · 6 ROOMS · NIGHTMARE</small>지니의 램프 탈출</h1>
+    <h1><small>LAMP ESCAPE · 9 ROOMS · NIGHTMARE+</small>지니의 램프 탈출</h1>
     <div class="hud">
       <span class="chip">시간 <b id="timer">00:00</b></span>
       <span class="chip">힌트 <b id="hintCount">0</b> · 벌점 <b id="penalty">+0분</b></span>
-      <button class="btn" id="hintBtn">지니의 힌트 (+3분)</button>
+      <button class="btn" id="hintBtn">지니의 힌트 (+5분)</button>
       <button class="btn ghost" id="soundBtn" aria-pressed="true">소리 켬</button>
       <button class="btn ghost" id="resetBtn">처음부터</button>
     </div>
@@ -238,7 +251,7 @@ button{font:inherit;cursor:pointer}
     <svg id="scene" viewBox="0 0 1000 600" role="img" aria-label="램프 속 방"></svg>
     <img class="genie" id="genieImg" alt="팔짱을 낀 푸른 지니">
     <div class="toast" id="toast"></div>
-    <button class="edge l" id="edgeL" hidden></button><button class="edge r" id="edgeR" hidden></button>
+    <button class="edge l" id="edgeL" hidden></button><button class="edge r" id="edgeR" hidden></button><button class="edge u" id="edgeU" hidden></button><button class="edge d" id="edgeD" hidden></button>
   </div>
 
   <div class="lower">
@@ -260,9 +273,9 @@ button{font:inherit;cursor:pointer}
   <div class="inner">
     <div>
       <h2>천 년 만에,<br>램프에 금이 갔다</h2>
-      <p>램프 속은 여섯 개의 방으로 이어져 있습니다. 서재 옆의 거울의 방, 별의 방 양옆의 모래시계 방과 그림자 방, 그리고 다섯 겹으로 잠긴 보물창고. 마지막 문을 열어야 지니는 자유를 얻습니다.</p>
+      <p>램프 속은 아홉 개의 방이 3×3으로 이어진 미궁입니다. 서재, 거울의 방, 지하 수로, 별의 방, 모래시계 방, 그림자 방, 종탑, 시계 장치실, 그리고 여섯 겹으로 잠긴 보물창고. 마지막 문을 열어야 지니는 자유를 얻습니다.</p>
       <p>이번 램프는 <b>최고 난이도</b>입니다. 단서는 여러 방에 흩어져 있고, 어떤 문제는 글자 하나 없이 <b>모양만으로</b> 풀어야 합니다. 메모할 종이를 옆에 두세요.</p>
-      <p class="muted">물건을 누르면 살펴보고, 소지품을 고른 뒤 물건을 누르면 사용합니다. 힌트는 쓸 때마다 기록에 3분이 더해집니다. 진행 상황은 이 브라우저에 저장됩니다.</p>
+      <p class="muted">물건을 누르면 살펴보고, 소지품을 고른 뒤 물건을 누르면 사용합니다. 힌트는 쓸 때마다 기록에 5분이 더해지고, 어떤 함정은 틀리면 시간을 빼앗습니다. 진행 상황은 이 브라우저에 저장됩니다.</p>
       <div class="acts"><button class="btn primary" id="startBtn">램프 속으로</button></div>
     </div>
     <img id="introImg" alt="지니">
@@ -288,9 +301,9 @@ const GENIE = $('#genieSrc').src;
 $('#avatar').style.backgroundImage = `url(${GENIE})`;
 
 /* ================= constants ================= */
-const ROOMS = [{ id:0, name:'서재' }, { id:1, name:'별의 방' }, { id:2, name:'보물창고' }, { id:3, name:'거울의 방' }, { id:4, name:'모래시계 방' }, { id:5, name:'그림자 방' }];
-const MAP_POS = { 2:[0,1], 4:[1,0], 1:[1,1], 5:[1,2], 0:[2,1], 3:[2,2] };
-const ADJ = { 0:{ r:3 }, 3:{ l:0 }, 1:{ l:4, r:5 }, 4:{ r:1 }, 5:{ l:1 } };
+const ROOMS = [{ id:0, name:'서재' }, { id:1, name:'별의 방' }, { id:2, name:'보물창고' }, { id:3, name:'거울의 방' }, { id:4, name:'모래시계 방' }, { id:5, name:'그림자 방' }, { id:6, name:'종탑' }, { id:7, name:'시계 장치실' }, { id:8, name:'지하 수로' }];
+const MAP_POS = { 6:[0,0], 2:[0,1], 7:[0,2], 4:[1,0], 1:[1,1], 5:[1,2], 8:[2,0], 0:[2,1], 3:[2,2] };
+const ADJ = { 0:{ l:8, r:3 }, 8:{ r:0 }, 3:{ l:0 }, 1:{ l:4, r:5 }, 4:{ r:1, u:6 }, 6:{ d:4 }, 5:{ l:1, u:7 }, 7:{ d:5 } };
 const GEM_ANSWER = 'gyyrb';
 const RING_SYMS = ['☾','★','☀','✿','♛','♣'];
 const RING_START = [3,5,3];             // outer, middle, inner (index of symbol at top)
@@ -306,10 +319,10 @@ const STATUE = 17;
 const SPELL = '이제자유';
 
 /* ================= state ================= */
-const KEY = 'genie-escape-v3';
+const KEY = 'genie-escape-v4';
 const fresh = () => ({ started:false, ended:false, elapsed:0, hints:0, penalty:0, hl:{}, inv:[], f:{}, sel:null, sound:true,
   room:0, water:0, jugA:0, jugB:0, dial:[0,0,0,0], rings:[...RING_START], lights:Array(16).fill(0), pan:[], tele:1,
-  mosaic:Array(16).fill(0), ball:[5,0], flipB:false, shadow:[0,0,0,0], pipe:[2,0,0,1, 0,1,1,3, 3,2,2,0, 1,3,0,2], sockets:[] });
+  mosaic:Array(16).fill(0), ball:[5,0], flipB:false, shadow:[0,0,0,0], pipe:[2,0,0,1, 0,1,1,3, 3,2,2,0, 1,3,0,2], sockets:[], clock:[12,0] });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
@@ -348,7 +361,13 @@ const ICON = {
 ICON.cardA = `<svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="22" rx="3" fill="#bfe6ff33" stroke="#cfe9ff" stroke-width="2"/><path d="M11 25l5-9M22 15h7" stroke="#ffe9a0" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 ICON.cardB = `<svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="22" rx="3" fill="#ffd0e833" stroke="#ffd0e8" stroke-width="2"/><path d="M12 15h7M24 25l4-9" stroke="#ffe9a0" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 ICON.shadowKey = `<svg viewBox="0 0 40 40"><circle cx="12" cy="20" r="7" fill="none" stroke="#0b0610" stroke-width="5"/><path d="M19 20h17M30 20v7M35 20v5" stroke="#0b0610" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="20" r="7" fill="none" stroke="#9d7bff" stroke-width="1"/></svg>`;
+ICON.clapper = `<svg viewBox="0 0 40 40"><path d="M20 4v18" stroke="#c9d6dc" stroke-width="3"/><circle cx="20" cy="28" r="8" fill="#2c62e6" stroke="#9fd7ff" stroke-width="2"/></svg>`;
+ICON.windKey = `<svg viewBox="0 0 40 40"><path d="M20 22v14M14 36h12" stroke="#e8b84f" stroke-width="4" stroke-linecap="round"/><path d="M20 20c-10 0-14-6-14-10s6-6 14 4c8-10 14-8 14-4s-4 10-14 10z" fill="#e8b84f"/></svg>`;
+ICON.gear = `<svg viewBox="0 0 40 40"><g fill="#e8b84f">${[...Array(8)].map((_,i)=>`<rect x="17" y="2" width="6" height="8" transform="rotate(${i*45} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="12"/></g><circle cx="20" cy="20" r="4" fill="#2a1406"/></svg>`;
 const ITEMS = {
+  clapper:{ name:'청금석 종추', desc:'사자 받침 아래에서 나온 푸른 종추. 종을 칠 때 쓰는 것 같아.' },
+  windKey:{ name:'태엽 열쇠', desc:'종탑 바닥에서 나온 나비 모양 태엽 열쇠.' },
+  gear:{ name:'시간의 톱니', desc:'큰 시계 속에서 나온 톱니바퀴. 아직 따뜻해.' },
   cardA:{ name:'투명 카드 (거울)', desc:'거울 뒤판에서 나온 투명 카드.' },
   cardB:{ name:'투명 카드 (모래)', desc:'모래 판 서랍에서 나온 투명 카드.' },
   shadowKey:{ name:'그림자 열쇠', desc:'무게가 없는 새까만 열쇠. 어둠 속 홈에 맞을 것 같아.' },
@@ -521,42 +540,42 @@ function sceneVault(){
     <text x="690" y="445" text-anchor="middle" font-size="15" fill="#e8b84f" font-family="Gowun Batang,serif">✦ 出 ✦</text>`)}`;
 }
 function renderScene(){
-  $('#scene').innerHTML = [sceneStudy, sceneStars, sceneVault, sceneMirror, sceneSand, sceneShadow][S.room]();
+  $('#scene').innerHTML = [sceneStudy, sceneStars, sceneVault, sceneMirror, sceneSand, sceneShadow, sceneBells, sceneClock, sceneCistern][S.room]();
   $('#scene').setAttribute('aria-label', ROOMS[S.room].name);
   renderRooms();
 }
 $('#scene').addEventListener('click', e => { const g = e.target.closest('.hs'); if (g) interact(g.dataset.hs); });
 $('#scene').addEventListener('keydown', e => { const g = e.target.closest('.hs'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); interact(g.dataset.hs); } });
 
-const unlocked = r => r === 0 || (r === 1 && S.f.rings) || (r === 2 && S.f.stardoor) || (r === 3 && S.f.raven) || ((r === 4 || r === 5) && S.f.rings);
+const unlocked = r => r === 0 || (r === 1 && S.f.rings) || (r === 2 && S.f.stardoor) || (r === 3 && S.f.raven) || ((r === 4 || r === 5 || r === 6 || r === 7) && S.f.rings) || r === 8;
 function renderRooms(){
   const cells = Array(9).fill('<span></span>');
   ROOMS.forEach(r => { const [y,x] = MAP_POS[r.id]; cells[y*3+x] = `<button class="${S.room===r.id?'on':''}" data-room="${r.id}" ${unlocked(r.id)?'':'disabled'} aria-label="${unlocked(r.id)?r.name+'(으)로 이동':'잠긴 방'}">${unlocked(r.id)?r.name:'?'}</button>`; });
   $('#rooms').innerHTML = cells.join('');
   const a = ADJ[S.room] || {};
-  [['l','#edgeL','◀ '],['r','#edgeR','']].forEach(([k,sel,pre]) => {
+  [['l','#edgeL','◀ '],['r','#edgeR',''],['u','#edgeU','▲ '],['d','#edgeD','▼ ']].forEach(([k,sel,pre]) => {
     const b = $(sel), t = a[k];
     if (t === undefined) { b.hidden = true; return; }
     b.hidden = false; b.dataset.to = t;
     const name = unlocked(t) ? ROOMS[t].name : '잠긴 문';
-    b.textContent = k === 'l' ? pre + name : name + ' ▶';
+    b.textContent = k === 'r' ? name + ' ▶' : pre + name;
   });
 }
 $('#rooms').addEventListener('click', e => { const b = e.target.closest('[data-room]'); if (b && !b.disabled) goRoom(+b.dataset.room); });
-['#edgeL','#edgeR'].forEach(sel => $(sel).addEventListener('click', e => {
+['#edgeL','#edgeR','#edgeU','#edgeD'].forEach(sel => $(sel).addEventListener('click', e => {
   const t = +e.currentTarget.dataset.to;
   if (unlocked(t)) goRoom(t); else if (t === 3) openRaven();
 }));
 function goRoom(r){
   if (!unlocked(r) || S.room === r) return;
   S.room = r; save(); renderScene(); sfx.tap();
-  say(['다시 서재야. 놓친 게 없는지 볼까?','별의 방이야. 천장까지 별이 가득해…','보물창고! 금화 냄새가 나. 여기가 마지막 방이야.','거울의 방… 온통 은빛이야. 벽화가 거울을 마주 보고 있어.','모래시계 방이야. 발밑에 모래가 서걱거려.','그림자 방. 촛불 하나만 깜빡이고 있어.'][r]);
+  say(['다시 서재야. 놓친 게 없는지 볼까?','별의 방이야. 천장까지 별이 가득해…','보물창고! 금화 냄새가 나. 여기가 마지막 방이야.','거울의 방… 온통 은빛이야. 벽화가 거울을 마주 보고 있어.','모래시계 방이야. 발밑에 모래가 서걱거려.','그림자 방. 촛불 하나만 깜빡이고 있어.','종탑이야. 크기가 다른 종 일곱 개가 매달려 있어.','시계 장치실… 시계가 잔뜩인데 소리가 하나도 안 나.','지하 수로야. 물 떨어지는 소리… 석상 다섯이 나를 노려보고 있어.'][r]);
 }
 
 /* ================= inventory ================= */
 function renderBag(){
   const el = $('#slots'); el.innerHTML = '';
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 10; i++) {
     const id = S.inv[i]; const b = document.createElement('button');
     b.className = 'slot' + (id ? ' has' : '') + (id && S.sel === id ? ' sel' : '');
     if (id) {
@@ -594,6 +613,7 @@ function interact(id){
   if (S.sel) { useOn(S.sel, id); return; }
   const A = {
     plant: openPlant, shelf: openShelf, painting: () => openPainting(false), desk: openDesk, ringdoor: openRings, gems: openGems, safe: openSafe,
+    statues: openStatues, pool: openPool, cplaque: openCisternPlaque, bells: openBells, clocks: openClocks, bigclock: openBigClock, winder: openWinder,
     shapedoor: openRaven, mural: openMural, mirror: openMirror, maze: openMaze, shadow: openShadow, lighttable: openLightTable, pipe: openPipe,
     urn(){ say('은빛 항아리에 내 얼굴이 길쭉하게 비쳐. 거울 속에서는 오른쪽이 왼쪽이 되지.'); },
     hourglass(){ say('위쪽 모래는 줄지 않아. 이 방에선 시간이 멈춰 있나 봐.'); },
@@ -607,14 +627,16 @@ function interact(id){
   A[id]();
 }
 function useOn(item, target){
-  const map = { water:'plant', magnifier:'painting', bronzeKey:'chest2', goldKey:'gate', shadowKey:'gate' };
+  const map = { water:'plant', magnifier:'painting', bronzeKey:'chest2', goldKey:'gate', shadowKey:'gate', clapper:'bells', windKey:'winder', gear:'gate' };
   if (map[item] === target) {
     S.sel = null; renderBag();
     if (item === 'water') pourWater();
     if (item === 'magnifier') openPainting(true);
     if (item === 'bronzeKey') { S.f.chestReady = true; openChest(); }
     if (item === 'goldKey') useGoldKey();
-    if (item === 'shadowKey') openGate();
+    if (item === 'shadowKey' || item === 'gear') openGate();
+    if (item === 'clapper') openBells();
+    if (item === 'windKey') openWinder();
   } else { sfx.no(); say(`${ITEMS[item].name}은(는) 여기엔 안 맞는 것 같아.`); }
 }
 
@@ -1141,7 +1163,7 @@ function sceneShadow(){
 }
 
 /* ---------- final gate (v3) ---------- */
-function gateReady(){ const f = S.f; return f.gateKey && f.pipe && f.sockets && f.shadowSet; }
+function gateReady(){ const f = S.f; return f.gateKey && f.pipe && f.sockets && f.shadowSet && f.gearSet; }
 function openGate(){
   const f = S.f;
   const row = (ok, label, body='') => `<div class="lockrow${ok?' ok':''}"><span class="mark" aria-hidden="true">${ok?'◉':'◌'}</span><div><b>${label}</b>${body}</div></div>`;
@@ -1152,17 +1174,20 @@ function openGate(){
   } else if (f.sockets) sock = `<div class="sockets">${SOCKET_ANSWER.map(s=>`<span class="socket on">${shapeIcon(s,30,'#2a1406')}</span>`).join('')}</div>`;
   const keyBtn = (!f.gateKey && has('goldKey')) ? '<button class="btn primary" id="useGold">황금 열쇠 꽂기</button>' : '';
   const shBtn = (!f.shadowSet && has('shadowKey')) ? '<button class="btn primary" id="useShadow">그림자 열쇠 꽂기</button>' : '';
+  const gearBtn = (!f.gearSet && has('gear')) ? '<button class="btn primary" id="useGear">시간의 톱니 끼우기</button>' : '';
   const slate = gateReady() ? (f.scale
       ? `<form class="spell" id="spellForm"><input id="spellInput" autocomplete="off" placeholder="석판에 새길 말" aria-label="석판에 새길 말"><button class="btn primary">새기기</button></form>`
-      : '<p class="sub">석판에 저울 그림만 희미하게 떠 있어. 이 방의 무언가가 아직 균형을 잃은 채야.</p>') : '<p class="sub">위의 네 잠금이 모두 풀리면 석판이 깨어나.</p>';
+      : '<p class="sub">석판에 저울 그림만 희미하게 떠 있어. 이 방의 무언가가 아직 균형을 잃은 채야.</p>') : '<p class="sub">위의 다섯 잠금이 모두 풀리면 석판이 깨어나.</p>';
   openModal(`<h2>램프의 출구</h2>
     ${row(f.gateKey,'황금 자물쇠', keyBtn ? `<div>${keyBtn}</div>` : '')}
     ${row(f.pipe,'빛의 고리', f.pipe ? '' : '<div class="sub">고리가 어둡다. 빛이 닿지 않는다.</div>')}
     ${row(f.sockets,'네 개의 홈', f.pipe ? sock : '<div class="sub">어둠 속에 무언가 파여 있다.</div>')}
     ${row(f.shadowSet,'가운데 검은 홈', shBtn ? `<div>${shBtn}</div>` : '')}
+    ${row(f.gearSet,'톱니 모양 홈', gearBtn ? `<div>${gearBtn}</div>` : '<div class="sub">톱니바퀴가 빠진 자리. 무언가가 멈춰 있다.</div>')}
     ${row(false,'석판', slate)}
     <div class="row">${closeBtn}</div>`, m => {
     const g = m.querySelector('#useGold'); if (g) g.onclick = () => { if (!has('goldKey')) return; f.gateKey = true; take('goldKey'); sfx.ok(); renderScene(); say('황금 자물쇠가 풀렸어. 그런데 잠금이 아직 더 있어…'); openGate(); };
+    const gr = m.querySelector('#useGear'); if (gr) gr.onclick = () => { if (!has('gear')) return; f.gearSet = true; take('gear'); sfx.ok(); renderScene(); say('톱니가 맞물리자 문 안쪽에서 커다란 기계가 돌아가기 시작했어.'); openGate(); };
     const sh = m.querySelector('#useShadow'); if (sh) sh.onclick = () => { if (!has('shadowKey')) return; f.shadowSet = true; take('shadowKey'); sfx.ok(); renderScene(); say('그림자 열쇠가 검은 홈에 스며들 듯 사라졌어.'); openGate(); };
     m.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
       if (S.sockets.length >= 4) return;
@@ -1179,6 +1204,181 @@ function openGate(){
       const v = m.querySelector('#spellInput').value.replace(/[\s,.!~?'"“”‘’…]/g,'');
       if (v === SPELL) { closeModal(); win(); }
       else { shake(m); say(v ? `“${v}”… 석판의 빛이 꺼졌다 다시 켜졌어. 아니야.` : '무슨 말을 새겨야 할까.'); }
+    };
+  });
+}
+
+/* ================= v4: 지하 수로 · 종탑 · 시계 장치실 ================= */
+const STATUES = [
+  { n:'낙타', say:'종추는 전갈 아래에 없다.' },
+  { n:'사자', say:'낙타와 전갈 중 정확히 하나만 진실을 말한다.' },
+  { n:'매', say:'전갈은 진실을 말한다.' },
+  { n:'전갈', say:'종추는 낙타 아래에 있다.' },
+  { n:'뱀', say:'종추는 사자 아래에 없다.' },
+];
+const STATUE_ANSWER = 1;
+const BELL_LEVELS = [4,1,6,3,7,2,5];          // pitch level of each bell position (1 = smallest/highest)
+const MELODY = [3,1,1,5,2,7];                  // true melody (levels)
+const BELL_ANSWER = MELODY.map(l => BELL_LEVELS.indexOf(l));
+const bellR = lvl => 20 + lvl*4;
+const bellFreq = lvl => [0,1175,1047,880,784,659,587,523][lvl];
+const CLOCKS = [ {s:'☾',h:7,m:25,run:true}, {s:'★',h:4,m:45,run:true}, {s:'☀',h:9,m:10,run:false}, {s:'✿',h:4,m:35,run:true} ];
+const CLOCK_ANSWER = [4,35];
+
+function clockFace(cx, cy, r, h, m, running, emblem){
+  const ha = (h%12)*30 + m*.5, ma = m*6;
+  const ticks = [...Array(12)].map((_,i)=>{ const a=i*Math.PI/6, r1 = i%3 ? r*.86 : r*.76; return `<line x1="${cx+r1*Math.sin(a)}" y1="${cy-r1*Math.cos(a)}" x2="${cx+r*.95*Math.sin(a)}" y2="${cy-r*.95*Math.cos(a)}" stroke="#3a2410" stroke-width="${i%3?1.5:3}"/>`; }).join('');
+  const sec = `<line x1="${cx}" y1="${cy+r*.12}" x2="${cx}" y2="${cy-r*.85}" stroke="#c0392b" stroke-width="1.5">${running ? `<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="12s" repeatCount="indefinite"/>` : ''}</line>`;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f6ecd2" stroke="url(#gold)" stroke-width="${r*.12}"/>${ticks}
+    <line x1="${cx}" y1="${cy}" x2="${cx+r*.5*Math.sin(ha*Math.PI/180)}" y2="${cy-r*.5*Math.cos(ha*Math.PI/180)}" stroke="#1a0c06" stroke-width="${r*.09}" stroke-linecap="round"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx+r*.8*Math.sin(ma*Math.PI/180)}" y2="${cy-r*.8*Math.cos(ma*Math.PI/180)}" stroke="#1a0c06" stroke-width="${r*.05}" stroke-linecap="round"/>
+    ${sec}<circle cx="${cx}" cy="${cy}" r="${r*.06}" fill="#1a0c06"/>
+    ${emblem ? `<text x="${cx}" y="${cy+r*1.45}" text-anchor="middle" font-size="${r*.5}" fill="#ffe9a0">${emblem}</text>` : ''}`;
+}
+function statueSVG(i, x, y){
+  const c = '#8fa3a8';
+  const body = [
+    `<path d="M${x-26} ${y}v-18q0-14 12-16q6-14 14-2q8-12 14 2q10 2 10 14l8-22q4-6 9-3v8l-5 2-6 37z" fill="${c}"/>`,
+    `<path d="M${x-28} ${y}v-22q0-16 18-18q-6-14 8-20q16-2 18 12q8 4 8 18v30z" fill="${c}"/><circle cx="${x+4}" cy="${y-46}" r="15" fill="${c}"/>`,
+    `<path d="M${x-6} ${y}l-6-30q-2-18 12-24l2-12q10-4 12 6l-6 6q16 10 10 30l-6 24z" fill="${c}"/><path d="M${x} ${y-40}l-26 10 24-2z" fill="${c}"/>`,
+    `<path d="M${x-24} ${y}q0-14 20-16q22 0 26 12v4z" fill="${c}"/><path d="M${x+18} ${y-10}q14-20 0-40q-10-6-14 4l10 4q4 14-6 24z" fill="${c}"/>`,
+    `<path d="M${x-24} ${y}q0-12 22-12t20-14q-2-16-14-14q-10 2-8 12" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><circle cx="${x-6}" cy="${y-48}" r="7" fill="${c}"/>`,
+  ][i];
+  return `<rect x="${x-34}" y="${y}" width="68" height="70" fill="#3a5258" stroke="#1e2d31" stroke-width="3"/>${body}`;
+}
+function sceneCistern(){
+  const f = S.f;
+  return `<defs>${DEFS}
+    <linearGradient id="wall7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16302f"/><stop offset="1" stop-color="#0a1a1a"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a66"/><stop offset="1" stop-color="#0a2a33"/></linearGradient></defs>
+  <rect width="1000" height="600" fill="url(#wall7)"/>
+  ${[60,300,540].map(x=>`<path d="M${x} 440V150Q${x+120} 40 ${x+240} 150V440" fill="none" stroke="#2c4a4a" stroke-width="14"/>`).join('')}
+  <rect y="440" width="1000" height="160" fill="#0c1c1c"/>
+  ${hs('pool','물웅덩이',`<ellipse cx="300" cy="530" rx="230" ry="44" fill="url(#water)" stroke="#2c4a4a" stroke-width="6"/>
+    <path d="M140 530q20-6 40 0t40 0M330 520q20-6 40 0t40 0M220 548q20-6 40 0t40 0" stroke="#7fd0e0" stroke-opacity=".35" fill="none" stroke-width="2"/>
+    <g opacity=".55">${MELODY.map((l,i)=>`<circle cx="${190+i*44}" cy="${504+(8-l)*6}" r="4" fill="#ffe9a0"/>`).join('')}</g>`)}
+  ${hs('statues','다섯 석상',`<rect x="120" y="190" width="560" height="10" fill="transparent"/>${[0,1,2,3,4].map(i=>statueSVG(i, 150+i*120, 360)).join('')}
+    ${f.statues ? '<rect x="236" y="430" width="68" height="10" fill="#0b0610"/>' : ''}`)}
+  ${hs('cplaque','석판',`<rect x="680" y="120" width="120" height="70" rx="6" fill="#3a5258" stroke="#1e2d31" stroke-width="3"/><path d="M695 140h90M695 155h70M695 170h80" stroke="#8fa3a8" stroke-width="3"/>`)}`;
+}
+function openCisternPlaque(){
+  openModal(`<h2>석판</h2><div class="page" style="white-space:normal">다섯 석상 가운데 <b>진실을 말하는 것은 꼭 둘</b>, 나머지는 모두 거짓을 말한다.<br>청금석 종추는 한 석상의 받침 아래에 잠들어 있다.<br><i>틀린 받침을 들어 올린 자는 물에 잠긴 시간을 치르리라.</i></div><div class="row">${closeBtn}</div>`);
+}
+function openStatues(){
+  if (S.f.statues) { openModal(`<h2>다섯 석상</h2><p>사자 석상의 받침은 이미 비어 있어.</p><div class="row">${closeBtn}</div>`); return; }
+  openModal(`<h2>다섯 석상</h2><p class="sub">석상마다 받침에 한 문장씩 새겨져 있어.</p>
+    <div class="statues">${STATUES.map((s,i)=>`<div class="stcard"><b>${s.n}</b><span>“${s.say}”</span><button class="btn" data-st="${i}">받침 들어 올리기</button></div>`).join('')}</div>
+    <div class="row">${closeBtn}</div>`, m => {
+    m.querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
+      const i = +b.dataset.st;
+      if (i === STATUE_ANSWER) {
+        S.f.statues = true; save(); sfx.ok(); cheer(); give('clapper'); renderScene();
+        m.innerHTML = `<h2>다섯 석상</h2><p>사자 받침이 묵직하게 들리더니, 안에서 푸른 <b>청금석 종추</b>가 굴러 나왔어.</p><div class="row">${closeBtn}</div>`;
+        say('청금석 종추! 어딘가 종을 칠 때 쓰는 거겠지.');
+      } else { S.penalty += 300; save(); syncHud(); shake(m); say(`${STATUES[i].n} 받침 밑에서 물이 콸콸 솟았어! 시간이 5분 흘러가 버렸어.`); }
+    });
+  });
+}
+function openPool(){
+  openModal(`<h2>물웅덩이</h2>
+    <svg class="art" viewBox="0 0 400 230" role="img" aria-label="물에 비친 천장 조각">
+      <rect width="400" height="230" fill="#0d3540"/><rect width="400" height="230" fill="url(#rip)" opacity=".5"/>
+      <defs><linearGradient id="rip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7a8a"/><stop offset="1" stop-color="#06202a"/></linearGradient></defs>
+      ${[1,2,3,4,5,6,7].map(l=>`<line x1="60" x2="380" y1="${30+(l-1)*26}" y2="${30+(l-1)*26}" stroke="#9fd7e0" stroke-opacity=".18"/>`).join('')}
+      <g transform="rotate(180 44 108)"><path d="M30 120q0-24 14-28q14 4 14 28z" fill="#e8b84f"/><circle cx="44" cy="125" r="4" fill="#e8b84f"/><rect x="41" y="84" width="6" height="8" fill="#e8b84f"/></g>
+      <polyline points="${MELODY.map((l,i)=>`${90+i*54},${30+(7-l)*26}`).join(' ')}" fill="none" stroke="#ffe9a0" stroke-opacity=".5" stroke-width="2"/>
+      ${MELODY.map((l,i)=>`<circle cx="${90+i*54}" cy="${30+(7-l)*26}" r="8" fill="#ffe9a0"/>`).join('')}
+      <path d="M0 200q50-8 100 0t100 0t100 0t100 0" stroke="#9fd7e0" stroke-opacity=".3" fill="none" stroke-width="2"/>
+    </svg><div class="row">${closeBtn}</div>`);
+  say('천장 조각이 물에 비치고 있어. 천장은 너무 어두워서 직접은 안 보여.');
+}
+
+function bellSVG(i, x, top, swing){
+  const lvl = BELL_LEVELS[i], r = bellR(lvl);
+  return `<g ${swing ? `class="swing"` : ''} style="transform-origin:${x}px ${top}px"><line x1="${x}" y1="${top}" x2="${x}" y2="${top+30}" stroke="#5a3a1a" stroke-width="3"/>
+    <path d="M${x-r} ${top+30+r*1.5}q0-${r*1.5} ${r}-${r*1.5}q${r} 0 ${r} ${r*1.5}l${r*.15} ${r*.15}h-${r*2.3}z" fill="url(#gold)" stroke="#8f5d12" stroke-width="2"/></g>`;
+}
+function sceneBells(){
+  return `<defs>${DEFS}
+    <linearGradient id="wall8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a5a"/><stop offset="1" stop-color="#241a2e"/></linearGradient></defs>
+  <rect width="1000" height="600" fill="url(#wall8)"/><rect y="460" width="1000" height="140" fill="#1a1222"/>
+  <path d="M400 40v140M440 40v140M380 110h80" stroke="#6a5a7a" stroke-width="10" opacity=".5"/>
+  ${hs('bells','일곱 개의 종',`<rect x="60" y="100" width="740" height="22" fill="#5a3a1a"/>${BELL_LEVELS.map((_,i)=>bellSVG(i, 110+i*105, 122, false)).join('')}<rect x="60" y="120" width="740" height="330" fill="transparent"/>`)}`;
+}
+let bellSeq = [];
+function openBells(){
+  if (S.f.bells) { openModal(`<h2>일곱 개의 종</h2><p>종소리가 그친 뒤 바닥 판이 열려 있어. 안은 비었어.</p><div class="row">${closeBtn}</div>`); return; }
+  if (!has('clapper') && !S.f.clapperSet) { say('종이 일곱 개나 있는데 종추가 하나도 없어. 칠 수가 없네.'); return; }
+  if (!S.f.clapperSet) { S.f.clapperSet = true; take('clapper'); save(); say('청금석 종추를 손에 쥐었어. 이제 종을 칠 수 있어.'); }
+  bellSeq = [];
+  openModal(`<h2>일곱 개의 종</h2>
+    <div class="bellrow">${BELL_LEVELS.map((lvl,i)=>`<button class="bellbtn" data-b="${i}" aria-label="${i+1}번째 종"><svg viewBox="0 0 70 80" aria-hidden="true">${(()=>{ const r=bellR(lvl)*.62; return `<line x1="35" y1="0" x2="35" y2="12" stroke="#5a3a1a" stroke-width="2"/><path d="M${35-r} ${12+r*1.5}q0-${r*1.5} ${r}-${r*1.5}q${r} 0 ${r} ${r*1.5}l${r*.15} ${r*.15}h-${r*2.3}z" fill="#e8b84f" stroke="#8f5d12" stroke-width="1.5"/>`; })()}</svg></button>`).join('')}</div>
+    <div class="pips" id="bp"></div>
+    <div class="row"><button class="btn ghost" id="bclr" aria-label="처음부터 다시">↺</button>${closeBtn}</div>`, m => {
+    const pips = () => { m.querySelector('#bp').innerHTML = [0,1,2,3,4,5].map(i=>`<span class="pip ${i<bellSeq.length?'y':''}"></span>`).join(''); };
+    pips();
+    m.querySelectorAll('[data-b]').forEach(b => b.onclick = () => {
+      const i = +b.dataset.b; tone([bellFreq(BELL_LEVELS[i])], .6, 'sine');
+      b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
+      bellSeq.push(i); pips();
+      if (bellSeq.length === 6) {
+        if (bellSeq.every((v,k)=>v===BELL_ANSWER[k])) {
+          S.f.bells = true; save(); setTimeout(()=>{ sfx.ok(); cheer(); give('windKey'); renderScene();
+            m.innerHTML = `<h2>일곱 개의 종</h2><p>마지막 종소리가 탑을 한 바퀴 돌자 바닥 판이 열렸어. 안에서 <b>태엽 열쇠</b>가 나왔어.</p><div class="row">${closeBtn}</div>`;
+            say('태엽 열쇠야! 멈춰 있는 무언가를 다시 움직일 수 있을 거야.'); }, 500);
+        } else { setTimeout(()=>{ shake(m); bellSeq = []; pips(); say('종소리가 엉켜서 탑에 웅웅 울리기만 해.'); }, 400); }
+      }
+    });
+    m.querySelector('#bclr').onclick = () => { bellSeq = []; pips(); };
+  });
+}
+
+function sceneClock(){
+  const f = S.f;
+  return `<defs>${DEFS}
+    <linearGradient id="wall9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a18"/><stop offset="1" stop-color="#1c140a"/></linearGradient></defs>
+  <rect width="1000" height="600" fill="url(#wall9)"/><rect y="460" width="1000" height="140" fill="#120c06"/>
+  ${[0,1,2,3,4,5].map(i=>`<circle cx="${80+i*150}" cy="560" r="${30+(i%3)*10}" fill="none" stroke="#5a4020" stroke-width="8" stroke-dasharray="6 6"/>`).join('')}
+  ${hs('clocks','네 개의 시계',`<rect x="40" y="110" width="330" height="320" fill="transparent"/>${CLOCKS.map((c,i)=>clockFace(110+(i%2)*170, 170+Math.floor(i/2)*170, 52, c.h, c.m, f.wound && c.run, c.s)).join('')}`)}
+  ${hs('bigclock','큰 시계',`<rect x="440" y="90" width="260" height="370" rx="20" fill="#3a2410" stroke="url(#gold)" stroke-width="5"/>${clockFace(570, 230, 100, S.clock[0], S.clock[1], f.clock, '')}
+    <rect x="530" y="360" width="80" height="80" rx="8" fill="#1c140a" stroke="#8f5d12" stroke-width="3"/>${f.clock ? '<circle cx="570" cy="400" r="20" fill="#0b0610"/>' : star(570,400,16,'#8f5d12')}`)}
+  ${hs('winder','태엽 구멍',`<circle cx="760" cy="300" r="34" fill="#2a1c0c" stroke="url(#gold)" stroke-width="5"/><rect x="752" y="284" width="16" height="32" rx="3" fill="#0b0610"/>
+    ${f.wound ? '<path d="M760 300l34-34" stroke="#e8b84f" stroke-width="8" stroke-linecap="round"/>' : ''}`)}`;
+}
+function openWinder(){
+  if (S.f.wound) { say('태엽은 끝까지 감겨 있어. 째깍째깍 소리가 방을 채워.'); return; }
+  if (!has('windKey')) { say('벽에 열쇠 구멍처럼 생긴 태엽 구멍이 있어. 방 안의 시계는 모두 멈춰 있어.'); return; }
+  S.f.wound = true; take('windKey'); save(); renderScene(); sfx.ok(); cheer();
+  say('태엽을 끝까지 감았어! 시계들이 째깍째깍… 그런데 하나는 여전히 꿈쩍도 안 해.');
+}
+function openClocks(){
+  openModal(`<h2>네 개의 시계</h2>
+    <svg class="art" viewBox="0 0 420 210" role="img" aria-label="네 개의 시계"><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d880"/><stop offset="1" stop-color="#ad7620"/></linearGradient></defs>
+      ${CLOCKS.map((c,i)=>clockFace(55+i*103, 85, 42, c.h, c.m, S.f.wound && c.run, c.s)).join('')}</svg>
+    <div class="page" style="white-space:normal">넷 중 <b>하나만</b> 정확하다. 하나는 <b>거울 속 시간</b>을 가리키고, 하나는 <b>10분 앞서</b> 가며, 하나는 <b>죽어 있다</b>.<br>큰 시계를 정확한 시간에 맞추면 심장이 열린다.</div>
+    <div class="row">${closeBtn}</div>`);
+  if (!S.f.wound) say('시계 넷이 전부 멈춰 있어. 어느 게 “죽은” 건지 알 수가 없네.');
+}
+function openBigClock(){
+  if (S.f.clock) { openModal(`<h2>큰 시계</h2><p>시계 아래 작은 문이 열려 있어. 안은 비었어.</p><div class="row">${closeBtn}</div>`); return; }
+  if (!S.f.wound) { say('큰 시계도 멈춰 있어. 바늘이 뻑뻑해서 돌아가지 않아.'); return; }
+  const c = S.clock;
+  openModal(`<h2>큰 시계</h2>
+    <svg class="art" viewBox="0 0 240 240" style="max-width:260px;margin:0 auto" id="bc" role="img" aria-label="큰 시계"></svg>
+    <div class="ringbtns"><button class="btn" data-c="h-">시침 ◀</button><button class="btn" data-c="h+">시침 ▶</button><button class="btn" data-c="m-">분침 ◀</button><button class="btn" data-c="m+">분침 ▶</button></div>
+    <div class="row">${closeBtn}<button class="btn primary" id="cset">맞추기</button></div>`, m => {
+    const draw = () => { m.querySelector('#bc').innerHTML = `<defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d880"/><stop offset="1" stop-color="#ad7620"/></linearGradient></defs>${clockFace(120,120,100,c[0],c[1],false,'')}`; save(); renderScene(); };
+    draw();
+    m.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+      const k = b.dataset.c; if (k==='h+') c[0]=c[0]%12+1; if (k==='h-') c[0]=(c[0]+10)%12+1;
+      if (k==='m+') c[1]=(c[1]+5)%60; if (k==='m-') c[1]=(c[1]+55)%60; sfx.tap(); draw();
+    });
+    m.querySelector('#cset').onclick = () => {
+      if (c[0]===CLOCK_ANSWER[0] && c[1]===CLOCK_ANSWER[1]) {
+        S.f.clock = true; save(); sfx.ok(); cheer(); give('gear'); renderScene();
+        m.innerHTML = `<h2>큰 시계</h2><p>댕— 큰 시계가 한 번 울리고, 아래 작은 문이 열렸어. 안에서 <b>시간의 톱니</b>를 꺼냈어.</p><div class="row">${closeBtn}</div>`;
+        say('시간의 톱니! 보물창고 출구 어딘가에 톱니 모양 홈이 있을 것 같아.');
+      } else { S.penalty += 120; save(); syncHud(); shake(m); say('시계가 덜컥 헛돌았어. 벌로 2분이 흘러가 버렸어.'); }
     };
   });
 }
@@ -1201,19 +1401,24 @@ const HINTS = {
   sockets:['출구의 네 홈에 넣을 모양은 투명 카드를 겹친 그림과 같아.','왼쪽부터 순서대로 넣어야 해.','정답: ★ → 육각형 → ▲ → ◆'],
   shadowSet:['출구 가운데의 검은 홈은 그림자 열쇠 자리야.'],
   key:['황금 열쇠를 출구의 황금 자물쇠에 꽂아.'],
+  statues:['서재 왼쪽 지하 수로. 석판 규칙: 다섯 중 진실은 딱 둘. 종추가 각 석상 아래에 있다고 가정하고 하나씩 따져 봐. 틀리면 5분 벌점!','사자의 말은 낙타와 전갈에 대한 거야. 진실 둘이 서로 모순 없이 짝지어지는 경우는 하나뿐이야.','정답: 사자 받침 (진실은 낙타와 사자)'],
+  bells:['종의 높낮이는 크기로 알 수 있어. 작은 종일수록 높은 소리야. 멜로디는 지하 수로의 물웅덩이에 있어.','물웅덩이는 천장 조각이 “비친” 거야. 거꾸로 매달린 종 그림을 봐. 위아래를 뒤집어야 진짜 멜로디야.','정답: 왼쪽부터 4번째 → 2번째 → 2번째 → 7번째 → 6번째 → 5번째 종'],
+  wind:['태엽 열쇠는 시계 장치실 벽의 태엽 구멍에 써.'],
+  clock:['시계 장치실 시계 넷: 하나는 정확, 하나는 거울(좌우 반전) 시간, 하나는 10분 빠름, 하나는 멈춤(태엽을 감아도 초침이 안 도는 것).','정확한 시간을 t라 하면 10분 빠른 시계는 t+10, 거울 시계는 12:00−t를 가리켜.','정답: 4시 35분 (✿ 시계). 틀리면 2분 벌점!'],
+  gearSet:['시간의 톱니는 출구의 톱니 모양 홈에 끼워.'],
   scale:['추에 새겨진 건 램프 문자 숫자야. 서재 책과 천문 일지에 반씩 적혀 있어.','석상은 ☆▲ = 17. 추를 골라 합이 17이 되게 올려.','정답: ●(2) △(3) ○(5) ▲(7) 네 개를 올려.'],
   gate:['저울 받침대의 글귀를 다시 읽어 봐. 그리고 『소원 장부』의 마지막 줄도.','접시 위 추를 가벼운 것부터: ●(2) 이 → △(3) 제 → ○(5) 자 → ▲(7) 유','정답: 이제자유'],
 };
 function currentStep(){
   const f = S.f;
   const order = [['gems',f.gems],['lens',f.lens],['rings',f.rings],['raven',f.raven],['mirror',f.mirror],['water',f.bloom],['chest',f.chest],['safe',f.safe],
-    ['stardoor',f.stardoor],['maze',f.maze],['overlay',f.overlay],['shadow',f.shadow],['pipe',f.pipe],['sockets',f.sockets],['shadowSet',f.shadowSet],['key',f.gateKey],['scale',f.scale]];
+    ['stardoor',f.stardoor],['maze',f.maze],['overlay',f.overlay],['shadow',f.shadow],['statues',f.statues],['bells',f.bells],['wind',f.wound],['clock',f.clock],['pipe',f.pipe],['sockets',f.sockets],['shadowSet',f.shadowSet],['gearSet',f.gearSet],['key',f.gateKey],['scale',f.scale]];
   const n = order.find(([,done]) => !done); return n ? n[0] : 'gate';
 }
 $('#hintBtn').onclick = () => {
   if (!S.started || S.ended) return;
   const step = currentStep(), list = HINTS[step], lv = S.hl[step] || 0;
-  S.hints++; S.penalty += 180; S.hl[step] = Math.min(lv+1, list.length-1); save(); syncHud();
+  S.hints++; S.penalty += 300; S.hl[step] = Math.min(lv+1, list.length-1); save(); syncHud();
   say(`(힌트 ${Math.min(lv+1,list.length)}/${list.length}) ${list[Math.min(lv,list.length-1)]}`);
 };
 
@@ -1226,7 +1431,7 @@ function win(){
   S.ended = true; save(); sfx.win();
   const total = S.elapsed + S.penalty;
   $('#endTime').textContent = fmt(total); $('#endHints').textContent = S.hints;
-  $('#endRank').textContent = S.hints === 0 && total < 3600 ? '전설의 대마법사' : S.hints === 0 ? '대마법사' : S.hints <= 4 ? '자유로운 정령' : '견습 지니';
+  $('#endRank').textContent = S.hints === 0 && total < 5400 ? '전설의 대마법사' : S.hints === 0 ? '대마법사' : S.hints <= 6 ? '자유로운 정령' : '견습 지니';
   $('#ending').hidden = false; $('#againBtn').focus();
 }
 function restart(){ const snd = S.sound; S = fresh(); S.sound = snd; S.started = true; save(); boot(); say('다시 램프 속 서재야. 이번엔 힌트 없이 가 보자!'); }
