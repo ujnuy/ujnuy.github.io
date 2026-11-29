@@ -9,81 +9,80 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
-/* Layout: one-screen cartoon cabinet — header, comic stage, speech bubble + bag. Single bright look (sticker-book pastel). */
+/* Layout: first-person viewer — stage with edge arrows, item column at its right (below on phones), narrator strip underneath. Single bright sticker-book look. */
 :root{
-  --paper:#fff6e6; --ink:#2b2140; --pink:#ff7eb6; --mint:#5fd3b0; --sun:#ffd23f; --sky:#7cc4ff; --line:#2b2140;
+  --paper:#fff6e6; --ink:#2b2140; --pink:#ff7eb6; --mint:#5fd3b0; --sun:#ffd23f; --sky:#7cc4ff;
   --display:"Jua","Apple SD Gothic Neo",system-ui,sans-serif; --body:"Gowun Dodum","Apple SD Gothic Neo",system-ui,sans-serif;
   color-scheme:light;
 }
 [hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--paper) radial-gradient(circle at 1px 1px,#2b214014 1.2px,transparent 0) 0 0/18px 18px;color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
-.app{max-width:1060px;margin:0 auto;padding-block:14px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
+.app{max-width:1120px;margin:0 auto;padding-block:12px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(24px,4vw,34px);margin:0;transform:rotate(-1.5deg);text-wrap:balance}
-h1 span{background:var(--sun);padding:0 8px;border:3px solid var(--line);border-radius:10px;box-shadow:3px 3px 0 var(--line)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(22px,3.6vw,32px);margin:0;transform:rotate(-1.5deg)}
+h1 span{background:var(--sun);padding:0 8px;border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink)}
 .hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.chip{font-family:var(--display);border:2.5px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums}
+.chip{font-family:var(--display);border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums}
 button{font:inherit;cursor:pointer;color:var(--ink)}
-.btn{font-family:var(--display);border:2.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 14px;font-size:15px;box-shadow:3px 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn{font-family:var(--display);border:2.5px solid var(--ink);background:#fff;border-radius:12px;padding:6px 14px;font-size:15px;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .btn.pink{background:var(--pink)}.btn.mint{background:var(--mint)}.btn.sun{background:var(--sun)}
-.btn:focus-visible,.slot:focus-visible,.hs:focus-visible,input:focus-visible{outline:3px dashed var(--pink);outline-offset:3px}
-.rooms{display:flex;gap:6px;flex-wrap:wrap}
-.rt{font-family:var(--display);border:2.5px solid var(--line);background:#fff;border-radius:10px;padding:3px 12px}
-.rt.on{background:var(--sky)}.rt:disabled{opacity:.4;border-style:dashed;cursor:not-allowed}
-.stage{position:relative;width:100%;aspect-ratio:1000/600;max-width:100%;border:4px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--line);background:#fff}
+.btn:focus-visible,.slot:focus-visible,.hs:focus-visible,.nav:focus-visible{outline:3px dashed var(--pink);outline-offset:3px}
+
+.play{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:start}
+@media (max-width:720px){.play{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;width:100%;aspect-ratio:1000/600;max-width:100%;border:4px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#fff}
 .stage svg{display:block;width:100%;height:100%}
+.stage svg.fade{animation:fade .25s ease-out}
+@keyframes fade{from{opacity:.2;transform:scale(1.02)}to{opacity:1;transform:none}}
 .hs{cursor:pointer}
-.hs:hover,.hs:focus-visible{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px var(--sun)) brightness(1.06);outline:none}
-.genie{position:absolute;right:1%;bottom:1%;height:86%;pointer-events:none;animation:wob 2.6s ease-in-out infinite;transform-origin:50% 95%}
-.genie.talk{animation:talk .35s ease-in-out infinite}
-.genie.cheer{animation:spin .8s ease-in-out}
-@keyframes wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2%)}}
-@keyframes talk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.97) rotate(1deg)}}
-@keyframes spin{0%{transform:rotate(0)}50%{transform:rotate(-12deg) translateY(-8%) scale(1.05)}100%{transform:rotate(0)}}
-.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%) rotate(-2deg);background:var(--sun);border:3px solid var(--line);padding:4px 14px;border-radius:12px;font-family:var(--display);opacity:0;transition:opacity .25s;pointer-events:none}
+.hs:hover,.hs:focus-visible{filter:drop-shadow(0 0 6px var(--sun)) brightness(1.06);outline:none}
+.nav{position:absolute;z-index:2;border:3px solid var(--ink);background:#ffffffd9;border-radius:999px;width:52px;height:52px;display:grid;place-items:center;font-size:22px;font-family:var(--display);box-shadow:3px 3px 0 var(--ink)}
+.nav:hover{background:var(--sun)}
+.nav.l{left:calc(10px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%)}
+.nav.r{right:calc(10px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
+.nav.b{left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;padding:0 18px;font-size:16px}
+@media (max-width:560px){.nav{width:40px;height:40px;font-size:17px}.nav.b{height:36px}}
+.place{position:absolute;left:12px;top:10px;z-index:2;font-family:var(--display);background:#fff;border:2.5px solid var(--ink);border-radius:10px;padding:1px 10px;font-size:14px}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%) rotate(-2deg);background:var(--sun);border:3px solid var(--ink);padding:4px 14px;border-radius:12px;font-family:var(--display);opacity:0;transition:opacity .25s;pointer-events:none;z-index:3;white-space:nowrap}
 .toast.show{opacity:1}
-.lower{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
-@media (max-width:720px){.lower{grid-template-columns:minmax(0,1fr)}}
-.speech{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:start;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 14px;min-height:86px;box-shadow:4px 4px 0 var(--line)}
-.avatar{width:62px;height:62px;border-radius:50%;border:3px solid var(--line);background-color:#4d27ee;background-repeat:no-repeat;background-size:127px auto;background-position:-27px -87px}
-.who{font-family:var(--display);color:var(--pink);font-size:16px}
-.line{min-width:0;white-space:pre-line;font-size:16px}
-.bag{background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px 12px;display:flex;flex-direction:column;gap:6px;box-shadow:4px 4px 0 var(--line)}
+
+.bag{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:4px 4px 0 var(--ink);align-items:center}
 .bag .label{font-family:var(--display);font-size:13px}
-.slots{display:flex;gap:6px;flex-wrap:wrap}
-.slot{width:54px;height:54px;border-radius:12px;border:2.5px dashed #2b214055;background:#fffaf0;display:grid;place-items:center;padding:0;font-size:28px}
-.slot.has{border-style:solid;border-color:var(--line);background:#fff}
-.slot.sel{background:var(--sun);transform:rotate(-4deg)}
+.slots{display:grid;grid-template-columns:1fr;gap:6px}
+@media (max-width:720px){.bag{flex-direction:row;flex-wrap:wrap;justify-content:center}.slots{grid-template-columns:repeat(7,auto)}}
+.slot{width:62px;height:62px;border-radius:12px;border:2.5px dashed #2b214055;background:#fffaf0;display:grid;place-items:center;padding:0;font-size:30px}
+@media (max-width:420px){.slot{width:44px;height:44px;font-size:22px}}
+.slot.has{border-style:solid;border-color:var(--ink);background:#fff}
+.slot.sel{background:var(--sun);transform:rotate(-5deg)}
+.bag .zoom{font-size:13px;padding:4px 8px}
+
+.speech{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;min-height:80px;box-shadow:4px 4px 0 var(--ink)}
+.avatar{width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background-color:#4d27ee;background-repeat:no-repeat;background-size:119px auto;background-position:-25px -81px}
+.who{font-family:var(--display);color:var(--pink);font-size:15px}
+.line{min-width:0;white-space:pre-line;font-size:16px}
+@media (max-width:560px){.speech{grid-template-columns:48px minmax(0,1fr)}.speech .btn{grid-column:1/-1}.avatar{width:48px;height:48px;background-size:98px auto;background-position:-21px -67px}}
+
 .overlay{position:fixed;inset:0;background:#2b214099;display:grid;place-items:center;padding:16px;z-index:20}
-.modal{width:min(520px,100%);max-height:calc(100% - 20px);overflow:auto;background:#fff;border:4px solid var(--line);border-radius:22px;padding:18px;box-shadow:8px 8px 0 var(--line);display:flex;flex-direction:column;gap:12px}
+.modal{width:min(420px,100%);background:#fff;border:4px solid var(--ink);border-radius:22px;padding:18px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.modal .big{font-size:96px;line-height:1.1}
 .modal h2{font-family:var(--display);font-weight:400;margin:0;font-size:26px}
-.modal p{margin:0}
-.modal .sub{color:#5a4f70;font-size:14px}
-.modal .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.shake{animation:shake .4s}
-@keyframes shake{25%{transform:translateX(-10px) rotate(-1deg)}50%{transform:translateX(10px) rotate(1deg)}75%{transform:translateX(-5px)}}
-.keypad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
-.keypad .btn{height:52px;font-size:22px;padding:0}
-.lcd{font-family:ui-monospace,monospace;font-size:34px;letter-spacing:.3em;text-align:center;background:#d8f5c8;border:3px solid var(--line);border-radius:10px;padding:6px;font-variant-numeric:tabular-nums}
-.postit{background:var(--sun);border:2px solid var(--line);padding:14px;transform:rotate(-2deg);font-family:var(--display);font-size:22px;text-align:center;box-shadow:3px 3px 0 var(--line)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.opts .btn{border-radius:14px;padding:10px}
-.tvscreen{background:#1b1636;color:#fff;border:4px solid var(--line);border-radius:16px;padding:16px;font-family:var(--display);font-size:20px;text-align:center}
-.tvscreen small{display:block;font-size:13px;color:var(--sun);letter-spacing:.1em}
 .screen{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:var(--paper) radial-gradient(circle at 1px 1px,#2b214018 1.2px,transparent 0) 0 0/18px 18px;overflow:auto}
 .screen .inner{max-width:760px;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:20px;align-items:center}
-@media (max-width:620px){.screen .inner{grid-template-columns:minmax(0,1fr)}.screen .inner img{order:-1;height:230px!important;justify-self:center}}
+@media (max-width:620px){.screen .inner{grid-template-columns:minmax(0,1fr)}.screen .inner img{order:-1;height:220px!important;justify-self:center}}
 .screen h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,7vw,56px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
-.screen h2 em{font-style:normal;background:var(--pink);color:#fff;padding:0 8px;border:3px solid var(--line);border-radius:12px}
+.screen h2 em{font-style:normal;background:var(--pink);color:#fff;padding:0 8px;border:3px solid var(--ink);border-radius:12px}
 .screen p{max-width:42ch;margin:0 0 10px}
 .screen img{height:400px;width:auto;justify-self:center;animation:wob 2.6s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2%)}}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
-.stats div{background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px 14px;box-shadow:3px 3px 0 var(--line)}
+.stats div{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink)}
 .stats b{display:block;font-family:var(--display);font-size:26px;font-weight:400;font-variant-numeric:tabular-nums}
 .stats span{font-size:12px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -95,33 +94,42 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
     <h1><span>지니의 허당 탈출</span></h1>
     <div class="hud">
       <span class="chip">⏱ <b id="timer">00:00</b></span>
-      <button class="btn sun" id="hintBtn">지니한테 물어보기</button>
       <button class="btn" id="resetBtn">처음부터</button>
     </div>
   </header>
-  <nav class="rooms" id="rooms" aria-label="방 이동"></nav>
-  <div class="stage">
-    <svg id="scene" viewBox="0 0 1000 600" role="img" aria-label="방"></svg>
-    <img class="genie" id="genieImg" alt="팔짱 낀 지니">
-    <div class="toast" id="toast"></div>
+  <div class="play">
+    <div class="stage" id="stage">
+      <svg id="scene" viewBox="0 0 1000 600" role="img" aria-label="방"></svg>
+      <span class="place" id="place"></span>
+      <button class="nav l" id="navL" aria-label="왼쪽으로 돌기">◀</button>
+      <button class="nav r" id="navR" aria-label="오른쪽으로 돌기">▶</button>
+      <button class="nav b" id="navB" aria-label="뒤로">▼ 뒤로</button>
+      <div class="toast" id="toast"></div>
+    </div>
+    <div class="bag">
+      <div class="label">주머니</div>
+      <div class="slots" id="slots"></div>
+      <button class="btn zoom" id="zoomBtn" disabled>🔍 보기</button>
+    </div>
   </div>
-  <div class="lower">
-    <div class="speech" aria-live="polite"><div class="avatar" id="avatar" aria-hidden="true"></div><div><div class="who">지니</div><div class="line" id="line"></div></div></div>
-    <div class="bag"><div class="label">주머니 (눌러서 들기)</div><div class="slots" id="slots"></div></div>
+  <div class="speech" aria-live="polite">
+    <div class="avatar" id="avatar" aria-hidden="true"></div>
+    <div><div class="who">지니</div><div class="line" id="line"></div></div>
+    <button class="btn sun" id="hintBtn">지니한테 물어보기</button>
   </div>
 </div>
 <div class="overlay" id="overlay" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 <div class="screen" id="intro" hidden><div class="inner"><div>
   <h2>지니, <em>집에 갇히다</em></h2>
-  <p>천 년 동안 램프에 갇혀 있던 지니. 드디어 풀려나… 려다가, 램프 안 원룸에 문을 잠근 채 열쇠를 잃어버렸습니다.</p>
-  <p>이번엔 어렵지 않아요. 아마도요. 물건을 이것저것 눌러 보고, 이상한 짓을 해 보세요.</p>
-  <button class="btn pink" id="startBtn">나가 보자!</button>
+  <p>천 년 만에 램프에서 풀려난 지니. 신나서 원룸 문을 닫았는데… 도어락 건전지가 나갔습니다.</p>
+  <p>◀ ▶ 로 방을 둘러보고, 수상한 곳을 눌러 가까이 보세요. 주머니 속 물건을 고른 채 다른 물건을 누르면 <b>조합</b>, 방 안을 누르면 <b>사용</b>입니다.</p>
+  <button class="btn pink" id="startBtn">눈 떠 보기</button>
 </div><img id="introImg" alt="지니"></div></div>
 <div class="screen" id="ending" hidden><div class="inner"><div>
   <h2>탈출 <em>성공!</em></h2>
-  <p>빨간 버튼을 누르자 문이 펑! 열렸습니다. 지니는 천 년 만의 자유를 얻었고… 바로 편의점에 갔습니다.</p>
-  <p style="font-size:13px">추신: 알고 보니 거실 창문이 처음부터 열려 있었다고 합니다.</p>
-  <div class="stats"><div><b id="endTime">00:00</b><span>걸린 시간</span></div><div><b id="endClicks">0</b><span>쓸데없는 클릭</span></div><div><b id="endRank">-</b><span>칭호</span></div></div>
+  <p>빨간 버튼을 누르자 벽이 통째로 열렸습니다. 지니는 천 년 만의 자유를 얻었고… 바로 편의점에 갔습니다.</p>
+  <p style="font-size:13px">추신: 원룸 창문은 처음부터 열려 있었다고 합니다.</p>
+  <div class="stats"><div><b id="endTime">00:00</b><span>걸린 시간</span></div><div><b id="endClicks">0</b><span>쓸데없는 짓</span></div><div><b id="endRank">-</b><span>칭호</span></div></div>
   <button class="btn mint" id="againBtn">한 번 더 (왜?)</button>
 </div><img id="endImg" alt="자유로운 지니"></div></div>
 
@@ -129,249 +137,321 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 (() => {
 const $ = s => document.querySelector(s);
 const G = $('#genieSrc').src;
-['#genieImg','#introImg','#endImg'].forEach(s => $(s).src = G);
+['#introImg','#endImg'].forEach(s => $(s).src = G);
 $('#avatar').style.backgroundImage = `url(${G})`;
 
-const KEY = 'genie-silly-v1';
-const fresh = () => ({ started:false, ended:false, elapsed:0, room:0, inv:[], sel:null, f:{}, junk:0, btn:0, q:0, said:{} });
+const KEY = 'genie-silly-v2';
+const fresh = () => ({ started:false, ended:false, elapsed:0, view:'r1n', inv:[], sel:null, f:{}, junk:0, btn:0, q:0, said:{}, dial:[0,0,0], code:'' });
 let S = fresh();
 try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(fresh(), JSON.parse(r)); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 
 let ac;
-function tone(fs, dur=.12, type='square', gap=.08){ try { ac = ac || new (window.AudioContext||window.webkitAudioContext)(); fs.forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+i*gap; o.type=type; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.08,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+dur+.02); }); } catch(e) {} }
-const sfx = { get:()=>tone([660,990],.12), ok:()=>tone([523,659,784,1047],.14), no:()=>tone([200,150],.18,'sawtooth',.12), boing:()=>tone([300,600,250],.1,'sine',.06), ding:()=>tone([1568],.5,'sine'), win:()=>tone([523,659,784,1047,784,1047,1319],.16) };
+function tone(fs, dur=.12, type='square', gap=.08){ try { ac = ac || new (window.AudioContext||window.webkitAudioContext)(); fs.forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+i*gap; o.type=type; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.07,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+dur+.02); }); } catch(e) {} }
+const sfx = { get:()=>tone([660,990],.12), ok:()=>tone([523,659,784,1047],.14), no:()=>tone([200,150],.18,'sawtooth',.12), step:()=>tone([300,420],.06,'sine',.05), beep:()=>tone([1200],.05), ding:()=>tone([1568],.5,'sine'), win:()=>tone([523,659,784,1047,784,1047,1319],.16) };
 
+/* ---------- items ---------- */
 const ITEMS = {
-  milk:{ e:'🥛', n:'상한 우유', d:'유통기한: 고려시대. 절대 마시면 안 돼.' },
+  band:{ e:'➰', n:'고무줄', d:'운동화 속에서 나온 고무줄. 왜 거기 있었는지는 묻지 말자.' },
+  chop:{ e:'🥢', n:'젓가락', d:'배달 음식에 딸려 온 나무젓가락 한 쌍.' },
+  tongs:{ e:'🗜️', n:'젓가락 집게', d:'젓가락 + 고무줄 = 인류 최고의 발명품. 좁은 틈의 물건도 집을 수 있어.' },
   churu:{ e:'🍬', n:'츄르', d:'고양이가 영혼을 팔 정도로 좋아하는 간식.' },
-  icekey:{ e:'🧊', n:'꽁꽁 언 열쇠', d:'얼음 속에 열쇠가 갇혀 있어. 나처럼.' },
-  key:{ e:'🔑', n:'따끈한 열쇠', d:'전자레인지에서 갓 나온 열쇠. 손 조심.' },
-  remote:{ e:'📺', n:'리모컨', d:'소파 쿠션 사이에서 발견. 건전지가 없어.' },
-  battery:{ e:'🔋', n:'건전지', d:'벽시계에서 뺀 건전지. 이제 시간이 멈췄어.' },
+  milk:{ e:'🥛', n:'상한 우유', d:'유통기한: 고려시대. 절대로 마시면 안 돼. 쓸 데도 없어.' },
+  ice:{ e:'🧊', n:'꽁꽁 언 열쇠', d:'얼음 속에 열쇠가 갇혀 있어. 나처럼.' },
+  key:{ e:'🔑', n:'따끈한 열쇠', d:'전자레인지에서 갓 나온 열쇠. 책상 서랍 열쇠 같아.' },
+  batt:{ e:'🔋', n:'큰 건전지', d:'책상 서랍에서 나온 건전지. 도어락용이야!' },
+  coin:{ e:'🪙', n:'100원', d:'소파에서 나온 동전. 나사 돌리기에 딱 좋은 두께.' },
+  remote:{ e:'📺', n:'리모컨', d:'건전지 뚜껑이 나사로 꽉 잠겨 있어.' },
+  remoteOpen:{ e:'🔓', n:'뚜껑 연 리모컨', d:'건전지 칸이 비어 있어. 작은 건전지가 필요해.' },
+  aa:{ e:'🔋', n:'작은 건전지', d:'벽시계에서 뺀 건전지. 시간이 멈췄다.' },
+  remoteOk:{ e:'✨', n:'살아난 리모컨', d:'이제 TV를 켤 수 있어!' },
 };
+const COMBOS = { 'band+chop':'tongs', 'coin+remote':'remoteOpen', 'aa+remoteOpen':'remoteOk' };
 const has = id => S.inv.includes(id);
 function give(id){ if (!has(id)) { S.inv.push(id); sfx.get(); toast(`${ITEMS[id].e} ${ITEMS[id].n} 획득!`); } save(); renderBag(); }
 function take(id){ S.inv = S.inv.filter(x=>x!==id); if (S.sel===id) S.sel=null; save(); renderBag(); }
 
 let typing;
-function say(t){ const el=$('#line'); clearInterval(typing); el.textContent=''; const g=$('#genieImg'); g.classList.add('talk'); let i=0; const c=[...t]; typing=setInterval(()=>{ el.textContent+=c[i++]||''; if(i>=c.length){clearInterval(typing); g.classList.remove('talk');} },24); }
-function cheer(){ const g=$('#genieImg'); g.classList.remove('talk','cheer'); void g.offsetWidth; g.classList.add('cheer'); setTimeout(()=>g.classList.remove('cheer'),900); }
+function say(t){ const el=$('#line'); clearInterval(typing); el.textContent=''; let i=0; const c=[...t]; typing=setInterval(()=>{ el.textContent+=c[i++]||''; if(i>=c.length) clearInterval(typing); },22); }
 let tt; function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),1800); }
 function cycle(key, lines){ S.said[key] = ((S.said[key] ?? -1) + 1) % lines.length; S.junk++; save(); say(lines[S.said[key]]); }
+const shakeStage = () => { sfx.no(); const st=$('#stage'); st.classList.remove('shake'); void st.offsetWidth; st.classList.add('shake'); };
 
-/* ---------- scenes ---------- */
-const hs = (id, label, inner) => `<g class="hs" data-hs="${id}" role="button" tabindex="0" aria-label="${label}">${inner}</g>`;
+/* ---------- drawing ---------- */
 const L = 'stroke="#2b2140" stroke-width="4" stroke-linejoin="round"';
-function room0(){
-  const f = S.f;
-  return `<rect width="1000" height="600" fill="#bfeedd"/><rect y="440" width="1000" height="160" fill="#e9c08f"/>
-  ${[...Array(10)].map((_,i)=>`<path d="M${i*100} 440V600" stroke="#c99b66" stroke-width="3"/>`).join('')}
-  <path d="M0 440H1000" stroke="#2b2140" stroke-width="4"/>
-  <circle cx="120" cy="110" r="30" fill="#fff" ${L}/><path d="M120 110V92M120 110l12 6" stroke="#2b2140" stroke-width="4"/>
-  ${hs('bed','침대',`<rect x="30" y="400" width="240" height="90" rx="14" fill="#ff9fc8" ${L}/><rect x="30" y="370" width="70" height="50" rx="14" fill="#fff" ${L}/><path d="M110 400q60-30 150 0" fill="#ffd23f" ${L}/><rect x="40" y="490" width="16" height="30" fill="#2b2140"/><rect x="246" y="490" width="16" height="30" fill="#2b2140"/>`)}
-  ${hs('fridge','냉장고',`<rect x="300" y="170" width="120" height="330" rx="16" fill="#fff" ${L}/><path d="M300 290H420" ${L}/><rect x="398" y="200" width="8" height="60" rx="4" fill="#2b2140"/><rect x="398" y="310" width="8" height="80" rx="4" fill="#2b2140"/>
-    <circle cx="330" cy="210" r="9" fill="#ff7eb6" ${L}/><rect x="340" y="320" width="34" height="30" fill="#ffd23f" stroke="#2b2140" stroke-width="2" transform="rotate(6 357 335)"/>`)}
-  ${hs('door0','현관문',`<rect x="470" y="140" width="150" height="300" rx="8" fill="${f.d0 ? '#fff6c2' : '#7cc4ff'}" ${L}/>
-    ${f.d0 ? '<text x="545" y="300" text-anchor="middle" font-family="Jua" font-size="22" fill="#2b2140">주방 →</text>' : `<circle cx="600" cy="300" r="9" fill="#ffd23f" ${L}/>
-    <rect x="490" y="170" width="110" height="34" rx="6" fill="#fff" ${L}/><text x="545" y="194" text-anchor="middle" font-family="Jua" font-size="20" fill="#2b2140">당기시오</text>
-    <rect x="500" y="240" width="46" height="44" fill="#ffd23f" stroke="#2b2140" stroke-width="2" transform="rotate(-8 523 262)"/><text x="523" y="268" text-anchor="middle" font-family="Jua" font-size="12" fill="#2b2140" transform="rotate(-8 523 262)">1234</text>
-    <rect x="560" y="320" width="44" height="60" rx="6" fill="#2b2140"/><rect x="566" y="328" width="32" height="14" fill="#a8f0a0"/>`}`)}
-  ${hs('mirror0','거울',`<ellipse cx="710" cy="230" rx="50" ry="70" fill="#dff4ff" ${L}/><path d="M680 200q10-20 30-26" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`)}
-  ${hs('poster','포스터',`<rect x="190" y="160" width="90" height="120" fill="#fff" ${L} transform="rotate(-4 235 220)"/><text x="235" y="210" text-anchor="middle" font-family="Jua" font-size="18" fill="#ff7eb6" transform="rotate(-4 235 220)">갓생</text><text x="235" y="240" text-anchor="middle" font-family="Jua" font-size="18" fill="#2b2140" transform="rotate(-4 235 220)">살자</text>`)}`;
+const hs = (id, label, inner) => `<g class="hs" data-hs="${id}" role="button" tabindex="0" aria-label="${label}">${inner}</g>`;
+const T = (x,y,t,size=20,fill='#2b2140',extra='') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Jua,sans-serif" font-size="${size}" fill="${fill}" ${extra}>${t}</text>`;
+const room1 = (inner) => `<rect width="1000" height="600" fill="#bfeedd"/><rect y="450" width="1000" height="150" fill="#e9c08f"/>${[...Array(11)].map((_,i)=>`<path d="M${i*100} 450V600" stroke="#c99b66" stroke-width="3"/>`).join('')}<path d="M0 450H1000" stroke="#2b2140" stroke-width="4"/>${inner}`;
+const room2 = (inner) => `<rect width="1000" height="600" fill="#e4d8ff"/><rect y="450" width="1000" height="150" fill="#c9a6ff"/><path d="M0 450H1000" stroke="#2b2140" stroke-width="4"/>${inner}`;
+const close = (bg, inner) => `<rect width="1000" height="600" fill="${bg}"/>${inner}`;
+function catSVG(x,y,sleep){
+  return `<ellipse cx="${x}" cy="${y}" rx="64" ry="36" fill="#ffb347" ${L}/><circle cx="${x+50}" cy="${y-32}" r="32" fill="#ffb347" ${L}/><path d="M${x+26} ${y-54}l6-28 18 20M${x+60} ${y-60}l18-22 4 28" fill="#ffb347" ${L}/>
+    ${sleep ? `<path d="M${x+36} ${y-32}q6 4 12 0M${x+58} ${y-32}q6 4 12 0" stroke="#2b2140" stroke-width="3" fill="none"/>${T(x+100,y-70,'zZ',24)}` : `<circle cx="${x+40}" cy="${y-34}" r="5" fill="#2b2140"/><circle cx="${x+64}" cy="${y-34}" r="5" fill="#2b2140"/><path d="M${x+48} ${y-22}q5 5 10 0" stroke="#2b2140" stroke-width="3" fill="none"/>`}
+    <path d="M${x-60} ${y}q-44-10-32-54" stroke="#2b2140" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M${x-60} ${y}q-44-10-32-54" stroke="#ffb347" stroke-width="7" fill="none" stroke-linecap="round"/>`;
 }
-function room1(){
-  const f = S.f;
-  const cat = (x,y,sleep) => `<g><ellipse cx="${x}" cy="${y}" rx="60" ry="34" fill="#ffb347" ${L}/><circle cx="${x+48}" cy="${y-30}" r="30" fill="#ffb347" ${L}/><path d="M${x+26} ${y-50}l6-26 16 18M${x+56} ${y-56}l16-20 4 26" fill="#ffb347" ${L}/>
-    ${sleep ? `<path d="M${x+36} ${y-30}q6 4 12 0M${x+56} ${y-30}q6 4 12 0" stroke="#2b2140" stroke-width="3" fill="none"/><text x="${x+90}" y="${y-70}" font-family="Jua" font-size="22" fill="#2b2140">zZ</text>`
-      : `<circle cx="${x+40}" cy="${y-32}" r="5" fill="#2b2140"/><circle cx="${x+62}" cy="${y-32}" r="5" fill="#2b2140"/><path d="M${x+46} ${y-20}q5 5 10 0" stroke="#2b2140" stroke-width="3" fill="none"/>`}
-    <path d="M${x-58} ${y}q-40-10-30-50" stroke="#2b2140" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M${x-58} ${y}q-40-10-30-50" stroke="#ffb347" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
-  return `<rect width="1000" height="600" fill="#ffdcc6"/><rect y="440" width="1000" height="160" fill="#fff" />
-  ${[...Array(20)].map((_,i)=>`<rect x="${i*50}" y="${440+(i%2)*40}" width="50" height="40" fill="#ffb3a7" opacity=".5"/>`).join('')}<path d="M0 440H1000" stroke="#2b2140" stroke-width="4"/>
-  <rect x="240" y="400" width="400" height="40" fill="#fff" ${L}/><rect x="250" y="440" width="380" height="80" fill="#9be3c8" ${L}/>
-  ${hs('drawer','서랍',`<rect x="40" y="320" width="180" height="200" rx="8" fill="#9be3c8" ${L}/><path d="M40 420H220" ${L}/><rect x="110" y="360" width="40" height="10" rx="5" fill="#2b2140"/><rect x="110" y="460" width="40" height="10" rx="5" fill="#2b2140"/>`)}
-  ${hs('cat','고양이',f.cat ? cat(110, 290, true) : `${cat(320, 370, false)}<rect x="300" y="396" width="30" height="8" fill="#9fd7ff" ${L}/>`)}
-  ${hs('micro','전자레인지',`<rect x="440" y="250" width="170" height="110" rx="10" fill="#fff" ${L}/><rect x="455" y="266" width="105" height="78" rx="6" fill="#2b2140"/><rect x="570" y="270" width="28" height="16" fill="#a8f0a0" ${L}/><circle cx="584" cy="310" r="6" fill="#ff7eb6" ${L}/><circle cx="584" cy="335" r="6" fill="#ffd23f" ${L}/><rect x="440" y="360" width="170" height="40" fill="#e9c08f" ${L}/>`)}
-  ${hs('fridge1','작은 냉동고',`<rect x="440" y="440" width="150" height="80" fill="#cfe9ff" ${L}/><text x="515" y="488" text-anchor="middle" font-family="Jua" font-size="18" fill="#2b2140">❄ 냉동</text>`)}
-  ${hs('door1','거실 문',`<rect x="660" y="150" width="140" height="290" rx="8" fill="${f.d1 ? '#fff6c2' : '#b39cff'}" ${L}/>${f.d1 ? '<text x="730" y="300" text-anchor="middle" font-family="Jua" font-size="22" fill="#2b2140">거실 →</text>' : `<circle cx="780" cy="300" r="9" fill="#ffd23f" ${L}/><rect x="760" y="310" width="20" height="26" rx="4" fill="#2b2140"/>`}`)}`;
-}
-function room2(){
-  const f = S.f;
-  return `<rect width="1000" height="600" fill="#e4d8ff"/><rect y="440" width="1000" height="160" fill="#c9a6ff"/><path d="M0 440H1000" stroke="#2b2140" stroke-width="4"/>
-  ${hs('window2','창문',`<rect x="40" y="90" width="160" height="150" fill="#bfe6ff" ${L}/><path d="M120 90V240M40 165H200" ${L}/><path d="M200 90l40 20v150l-40-20" fill="#bfe6ff" ${L}/>`)}
-  ${hs('clock','벽시계',`<circle cx="330" cy="120" r="44" fill="#fff" ${L}/><path d="M330 120V${f.battery ? 92 : 88}M330 120l${f.battery ? 18 : 20} 6" stroke="#2b2140" stroke-width="5" stroke-linecap="round"/>${f.battery ? '<text x="330" y="190" text-anchor="middle" font-family="Jua" font-size="15" fill="#2b2140">(멈춤)</text>' : ''}`)}
-  ${hs('sofa','소파',`<rect x="40" y="360" width="280" height="120" rx="20" fill="#ff7eb6" ${L}/><rect x="70" y="330" width="220" height="70" rx="16" fill="#ff9fc8" ${L}/><path d="M180 330V400" ${L}/><rect x="60" y="480" width="16" height="30" fill="#2b2140"/><rect x="284" y="480" width="16" height="30" fill="#2b2140"/>`)}
-  ${hs('tv','텔레비전',`<rect x="360" y="230" width="230" height="150" rx="14" fill="#2b2140" ${L}/><rect x="375" y="244" width="200" height="122" rx="8" fill="${f.tv ? '#7cc4ff' : '#4a4060'}"/>
-    ${f.tv ? `<text x="475" y="312" text-anchor="middle" font-family="Jua" font-size="22" fill="#fff">${f.quiz ? '버튼 누르셈' : '지니 퀴즈!'}</text>` : ''}<rect x="420" y="380" width="110" height="60" fill="#9be3c8" ${L}/>`)}
-  ${hs('button','빨간 버튼',`<rect x="640" y="360" width="140" height="100" rx="10" fill="#fff" ${L}/><ellipse cx="710" cy="358" rx="52" ry="20" fill="#9a1030" ${L}/><ellipse cx="710" cy="346" rx="46" ry="18" fill="#ff3b5c" ${L}/>
-    <rect x="620" y="230" width="180" height="70" rx="8" fill="#ffd23f" ${L} transform="rotate(3 710 265)"/><text x="710" y="260" text-anchor="middle" font-family="Jua" font-size="20" fill="#2b2140" transform="rotate(3 710 265)">절대</text><text x="710" y="286" text-anchor="middle" font-family="Jua" font-size="20" fill="#2b2140" transform="rotate(3 710 265)">누르지 마시오</text>`)}`;
-}
-const ROOMS = ['자취방','주방','거실'];
-const unlocked = r => r===0 || (r===1 && S.f.d0) || (r===2 && S.f.d1);
-function render(){
-  $('#scene').innerHTML = [room0,room1,room2][S.room]();
-  $('#rooms').innerHTML = ROOMS.map((n,i)=>`<button class="rt${S.room===i?' on':''}" data-r="${i}" ${unlocked(i)?'':'disabled'}>${unlocked(i)?n:'🔒 ???'}</button>`).join('');
-}
-function renderBag(){
-  $('#slots').innerHTML = [0,1,2,3,4].map(i=>{ const id=S.inv[i]; return id ? `<button class="slot has${S.sel===id?' sel':''}" data-i="${id}" aria-label="${ITEMS[id].n}" title="${ITEMS[id].n}">${ITEMS[id].e}</button>` : '<span class="slot" aria-hidden="true"></span>'; }).join('');
-}
-$('#rooms').onclick = e => { const b=e.target.closest('[data-r]'); if (b && !b.disabled) go(+b.dataset.r); };
-function go(r){ if (!unlocked(r)) return; S.room=r; save(); render(); sfx.boing(); say(['내 소중한 원룸. 근데 왜 나갈 수가 없지?','주방이다! 고양이가 있네? 우리 집에 고양이가 있었나?','거실! 저 버튼… 엄청 누르고 싶게 생겼다.'][r]); }
-$('#slots').onclick = e => { const b=e.target.closest('[data-i]'); if (!b) return; const id=b.dataset.i; S.sel = S.sel===id ? null : id; save(); renderBag(); sfx.boing(); say(S.sel ? `${ITEMS[id].e} ${ITEMS[id].n}을(를) 들었어! 쓸 데를 눌러봐.\n${ITEMS[id].d}` : '주머니에 다시 쏙.'); };
-$('#scene').addEventListener('click', e => { const g=e.target.closest('.hs'); if (g) act(g.dataset.hs); });
-$('#scene').addEventListener('keydown', e => { const g=e.target.closest('.hs'); if (g && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); act(g.dataset.hs); } });
+const COLORS = ['#ff4d6d','#ffd23f','#5fd3b0','#7cc4ff'];
+const COLOR_NAMES = ['빨강','노랑','초록','파랑'];
+const BOX_ANSWER = [1,0,2];          // 노랑 · 빨강 · 초록 (poster balloons)
 
-function modal(html, mount){ $('#modal').innerHTML=html; $('#overlay').hidden=false; mount && mount($('#modal')); }
-function close(){ $('#overlay').hidden=true; }
-$('#overlay').onclick = e => { if (e.target.id==='overlay' || e.target.closest('[data-x]')) close(); };
-document.addEventListener('keydown', e => { if (e.key==='Escape') close(); });
-const X = '<button class="btn" data-x>닫기</button>';
-const shake = m => { sfx.no(); m.classList.add('shake'); setTimeout(()=>m.classList.remove('shake'),420); };
+const VIEWS = {
+  /* ===== 원룸 ===== */
+  r1n:{ place:'원룸 · 현관', l:'r1w', r:'r1e', draw:() => room1(`
+    ${hs('shoes','신발장',`<rect x="70" y="380" width="230" height="110" rx="8" fill="#fff" ${L}/><path d="M70 435H300" ${L}/><path d="M100 430q0-30 40-26l40 14v12z" fill="#ff7eb6" ${L}/><path d="M200 430q0-30 40-26l40 14v12z" fill="#7cc4ff" ${L}/><path d="M110 484q0-26 36-22l36 12v10z" fill="#2b2140"/>`)}
+    ${hs('door','현관문',`<rect x="390" y="90" width="230" height="360" rx="8" fill="#7cc4ff" ${L}/><rect x="420" y="120" width="170" height="40" rx="6" fill="#fff" ${L}/>${T(505,148,'당기시오',24)}
+      <circle cx="590" cy="300" r="11" fill="#ffd23f" ${L}/><rect x="430" y="230" width="52" height="48" fill="#ffd23f" stroke="#2b2140" stroke-width="2" transform="rotate(-8 456 254)"/>${T(456,262,'1234',15,'#2b2140','transform="rotate(-8 456 254)"')}`)}
+    ${hs('lock','도어락',`<rect x="560" y="320" width="50" height="76" rx="8" fill="#2b2140"/><rect x="567" y="330" width="36" height="18" fill="${S.f.lockOn ? '#a8f0a0' : '#555'}"/>${[0,1,2].map(r=>[0,1].map(c=>`<circle cx="${575+c*20}" cy="${362+r*11}" r="3" fill="#fff"/>`).join('')).join('')}`)}
+    ${hs('coat','옷걸이',`<rect x="710" y="110" width="110" height="260" fill="transparent"/><path d="M760 120v60M730 180h60" ${L}/><path d="M720 190q40-20 80 0l10 170h-100z" fill="#ff7eb6" ${L}/>`)}`) },
+  r1e:{ place:'원룸 · 주방', l:'r1n', r:'r1s', draw:() => room1(`
+    ${hs('fridge','냉장고',`<rect x="100" y="90" width="190" height="360" rx="16" fill="#fff" ${L}/><path d="M100 220H290" ${L}/><rect x="262" y="120" width="10" height="70" rx="5" fill="#2b2140"/><rect x="262" y="250" width="10" height="100" rx="5" fill="#2b2140"/><circle cx="140" cy="130" r="10" fill="#ff7eb6" ${L}/><rect x="150" y="260" width="44" height="40" fill="#ffd23f" stroke="#2b2140" stroke-width="2" transform="rotate(6 172 280)"/>
+      ${S.f.cat ? catSVG(170, 70, true) : ''}`)}
+    ${hs('gap','냉장고 옆 틈',`<rect x="292" y="150" width="34" height="300" fill="#2b2140"/>${S.f.cat && !S.f.ice ? '<circle cx="309" cy="420" r="6" fill="#cfefff"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" repeatCount="indefinite"/></circle>' : ''}`)}
+    <rect x="328" y="340" width="460" height="30" fill="#fff" ${L}/><rect x="338" y="370" width="440" height="80" fill="#9be3c8" ${L}/>
+    ${hs('micro','전자레인지',`<rect x="600" y="230" width="170" height="110" rx="10" fill="#fff" ${L}/><rect x="614" y="246" width="106" height="78" rx="6" fill="#2b2140"/><rect x="730" y="252" width="28" height="16" fill="#a8f0a0" ${L}/><circle cx="744" cy="292" r="6" fill="#ff7eb6" ${L}/><circle cx="744" cy="316" r="6" fill="#ffd23f" ${L}/>`)}
+    ${S.f.cat ? '' : hs('cat','고양이',`${catSVG(430, 300, false)}<rect x="410" y="330" width="40" height="10" fill="#cfefff" ${L}/>`)}`) },
+  r1s:{ place:'원룸 · 침대', l:'r1e', r:'r1w', draw:() => room1(`
+    ${hs('bed','침대',`<rect x="150" y="300" width="520" height="160" rx="18" fill="#ff9fc8" ${L}/><rect x="170" y="260" width="130" height="70" rx="20" fill="#fff" ${L}/><path d="M320 300q160-50 340 0v40H320z" fill="#ffd23f" ${L}/>`)}
+    ${hs('box','침대 밑 상자',`<rect x="380" y="470" width="200" height="70" rx="6" fill="#c98a4a" ${L}/>${[0,1,2].map(i=>`<circle cx="${440+i*40}" cy="505" r="11" fill="${COLORS[S.dial[i]]}" ${L}/>`).join('')}`)}
+    ${hs('mirror','거울',`<rect x="760" y="110" width="140" height="230" rx="70" fill="#dff4ff" ${L}/><path d="M790 160q10-24 34-30" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>`)}`) },
+  r1w:{ place:'원룸 · 책상', l:'r1s', r:'r1n', draw:() => room1(`
+    ${hs('desk','책상 서랍',`<rect x="90" y="240" width="390" height="210" fill="transparent"/><rect x="90" y="300" width="380" height="24" fill="#c98a4a" ${L}/><rect x="300" y="324" width="160" height="80" fill="#e3a868" ${L}/><circle cx="380" cy="364" r="7" fill="#2b2140"/><rect x="100" y="324" width="18" height="126" fill="#2b2140"/><rect x="442" y="404" width="18" height="46" fill="#2b2140"/>
+      <rect x="140" y="250" width="80" height="50" rx="4" fill="#7cc4ff" ${L}/><path d="M250 300l20-40h30l10 40z" fill="#fff" ${L}/>`)}
+    ${hs('poster','포스터',`<rect x="520" y="110" width="170" height="210" fill="#fff" ${L} transform="rotate(3 605 215)"/>
+      <g transform="rotate(3 605 215)">${[1,0,2].map((c,i)=>`<ellipse cx="${560+i*45}" cy="190" rx="18" ry="24" fill="${COLORS[c]}" ${L}/><path d="M${560+i*45} 214q-6 30 6 60" stroke="#2b2140" stroke-width="2" fill="none"/>`).join('')}${T(605,145,'HAPPY',18,'#ff7eb6')}${T(605,305,'1000th',16)}</g>`)}
+    ${hs('window','창문',`<rect x="740" y="100" width="180" height="200" fill="#bfe6ff" ${L}/><path d="M830 100V300M740 200H920" ${L}/><circle cx="790" cy="150" r="18" fill="#fff6c2"/>`)}`) },
+  /* close-ups (원룸) */
+  cShoes:{ place:'신발장', back:'r1n', draw:() => close('#fff6e6', `
+    <rect x="60" y="380" width="880" height="40" fill="#fff" ${L}/>
+    ${hs('sneaker','분홍 운동화',`<path d="M120 370q0-120 140-110l200 60q40 14 40 50z" fill="#ff7eb6" ${L}/><path d="M200 300l30 40M250 290l30 40M300 300l30 40" stroke="#fff" stroke-width="6"/>${S.f.band ? '' : '<path d="M270 268q20-30 40 0q-20 20-40 0z" fill="none" stroke="#ffd23f" stroke-width="7"/>'}`)}
+    ${hs('sneaker2','파란 운동화',`<path d="M540 370q0-110 130-100l190 56q36 12 36 44z" fill="#7cc4ff" ${L}/>`)}`) },
+  cLock:{ place:'도어락', back:'r1n', draw:() => {
+    const scr = !S.f.lockOn ? '🔋 건전지 없음' : S.f.unlock ? '열림 ✓' : (S.code + '____').slice(0,4).split('').join(' ');
+    return close('#7cc4ff', `<rect x="330" y="40" width="340" height="520" rx="30" fill="#2b2140"/>
+      <rect x="360" y="70" width="280" height="80" rx="10" fill="${S.f.lockOn ? '#a8f0a0' : '#555'}"/>${T(500,124,scr,S.f.lockOn?36:26,'#2b2140','font-family="ui-monospace,monospace"')}
+      ${S.f.unlock ? `${hs('pull','문 당기기',`<rect x="370" y="200" width="260" height="140" rx="16" fill="#ffd23f" ${L}/>${T(500,285,'← 당기기',40)}`)}${hs('push','문 밀기',`<rect x="370" y="370" width="260" height="140" rx="16" fill="#5fd3b0" ${L}/>${T(500,455,'밀기 →',40)}`)}`
+        : [1,2,3,4,5,6,7,8,9,'C',0,'OK'].map((k,i)=>{ const x=380+(i%3)*85, y=175+Math.floor(i/3)*92; return hs('k:'+k,'버튼 '+k,`<rect x="${x}" y="${y}" width="70" height="74" rx="12" fill="#fff" ${L}/>${T(x+35,y+48,k,30)}`); }).join('')}`); } },
+  cFridge:{ place:'냉장고 안', back:'r1e', draw:() => close('#eaf7ff', `
+    <rect x="200" y="30" width="600" height="540" rx="20" fill="#fff" ${L}/><path d="M210 200H790M210 380H790" stroke="#9fd7ff" stroke-width="6"/>
+    <rect x="260" y="60" width="200" height="110" fill="#ffd23f" stroke="#2b2140" stroke-width="3" transform="rotate(-4 360 115)"/>${T(360,100,'비번 바꿈 →',22,'#2b2140','transform="rotate(-4 360 115)"')}${T(360,148,'0000',40,'#ff4d6d','transform="rotate(-4 360 115)"')}
+    ${S.f.milk ? '' : hs('milk','우유',`<path d="M560 230h70v20l20 30v90h-110v-90l20-30z" fill="#fff" ${L}/>${T(605,320,'우유',20)}`)}
+    ${hs('food','냉동 만두',`<rect x="300" y="420" width="180" height="110" rx="10" fill="#ffefd5" ${L}/>${T(390,470,'냉동만두',22)}${T(390,505,'(천 년 됨)',16)}`)}
+    <rect x="560" y="440" width="120" height="70" rx="10" fill="#cfe9ff" ${L}/>`) },
+  cGap:{ place:'냉장고 옆 틈', back:'r1e', draw:() => close('#2b2140', `
+    <rect x="0" y="0" width="300" height="600" fill="#fff"/><rect x="700" y="0" width="300" height="600" fill="#9be3c8"/><path d="M300 0V600M700 0V600" stroke="#000" stroke-width="6"/>
+    ${hs('gapIn','틈 안쪽',`<rect x="300" y="0" width="400" height="600" fill="#1a1428"/>${[[360,120],[600,300],[420,500]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20" fill="#4a4060" opacity=".6"/>`).join('')}
+      ${S.f.cat && !S.f.ice ? `<rect x="470" y="430" width="70" height="50" rx="10" fill="#cfefff" ${L}/><path d="M490 455h30M512 455v12" stroke="#c98a4a" stroke-width="5"/>` : ''}`)}`) },
+  cMicro:{ place:'전자레인지', back:'r1e', draw:null },
+  cMirror:{ place:'거울', back:'r1s', draw:() => close('#bfeedd', `
+    <rect x="300" y="20" width="400" height="560" rx="200" fill="#dff4ff" ${L}/>
+    ${hs('reflect','거울 속 지니',`<image href="${G}" x="400" y="60" width="200" height="490" preserveAspectRatio="xMidYMid meet"/>`)}
+    <path d="M360 140q20-50 70-70" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" opacity=".8"/>`) },
+  cBox:{ place:'침대 밑 상자', back:'r1s', draw:() => close('#ff9fc8', `
+    <rect x="160" y="140" width="680" height="360" rx="20" fill="${S.f.box ? '#8a5a2a' : '#c98a4a'}" ${L}/>
+    ${S.f.box ? `<rect x="190" y="170" width="620" height="300" rx="10" fill="#5a3a1a"/>
+      ${S.f.churu ? '' : hs('takeChuru','츄르',`<rect x="250" y="260" width="200" height="60" rx="14" fill="#ff7eb6" ${L}/>${T(350,300,'츄르',28,'#fff')}`)}
+      ${S.f.chop ? '' : hs('takeChop','젓가락',`<rect x="520" y="200" width="280" height="210" fill="transparent"/><path d="M540 230l220 160M560 220l220 160" stroke="#e3c08a" stroke-width="14" stroke-linecap="round"/>`)}
+      ${T(500,445,'(영수증 37장)',20,'#e3c08a')}`
+    : `${[0,1,2].map(i=>hs('dial:'+i,(i+1)+'번째 색 버튼',`<circle cx="${350+i*150}" cy="290" r="56" fill="${COLORS[S.dial[i]]}" ${L}/><circle cx="${336+i*150}" cy="274" r="12" fill="#fff" opacity=".7"/>`)).join('')}
+      ${hs('boxOpen','상자 열기',`<rect x="420" y="390" width="160" height="60" rx="14" fill="#fff" ${L}/>${T(500,430,'열기',28)}`)}`}`) },
+  cPoster:{ place:'포스터', back:'r1w', draw:() => close('#bfeedd', `
+    <rect x="270" y="30" width="460" height="540" fill="#fff" ${L} transform="rotate(2 500 300)"/>
+    <g transform="rotate(2 500 300)">${T(500,110,'HAPPY BIRTHDAY',36,'#ff7eb6')}${T(500,150,'지니의 1000번째 생일 (혼자 함)',20)}
+    ${[1,0,2].map((c,i)=>`<ellipse cx="${370+i*130}" cy="290" rx="52" ry="68" fill="${COLORS[c]}" ${L}/><path d="M${370+i*130} 358q-14 70 10 150" stroke="#2b2140" stroke-width="3" fill="none"/>`).join('')}</g>`) },
+  cDesk:{ place:'책상 서랍', back:'r1w', draw:() => close('#e3a868', `
+    <rect x="160" y="120" width="680" height="360" rx="14" fill="#e3a868" ${L}/>
+    ${S.f.desk ? `<rect x="190" y="150" width="620" height="300" fill="#5a3a1a"/>${S.f.batt ? '' : hs('takeBatt','건전지',`<rect x="420" y="260" width="160" height="70" rx="12" fill="#ffd23f" ${L}/><rect x="580" y="282" width="16" height="26" fill="#2b2140"/>${T(500,305,'+  -',26)}`)}${T(500,420,'(고무지우개, 연필 한 자루)',20,'#e3c08a')}`
+      : hs('deskLock','열쇠 구멍',`<circle cx="500" cy="300" r="40" fill="#ffd23f" ${L}/><circle cx="500" cy="290" r="10" fill="#2b2140"/><path d="M494 296h12l4 26h-20z" fill="#2b2140"/>`)}`) },
 
-/* ---------- interactions ---------- */
-function act(id){
-  if (S.ended) return;
-  if (S.sel) return use(S.sel, id);
-  const A = {
-    bed: () => cycle('bed',['5분만… 아니 500년만 더 잘래.','침대가 나를 부른다. 하지만 지금은 탈출 중이야.','이불 속에 열쇠가 있나 봤는데 과자 부스러기만 있어.']),
-    poster: () => cycle('poster',['“갓생 살자”… 램프 안에서 천 년 산 게 갓생 아닌가?','포스터 뒤에 비밀 금고가… 있을 리가 없지.']),
-    mirror0: () => cycle('mir',['오늘도 파랗다. 완벽해.','거울아 거울아, 이 집에서 나가는 법은? …대답이 없네. 거울이니까.','팔짱 낀 내 모습, 좀 멋진 듯?']),
-    fridge: openFridge, door0: openDoor0,
-    drawer: openDrawer, cat: catClick, micro: () => say('전자레인지야. 뭘 데우려면 그걸 들고 눌러야겠지?'), fridge1: openFreezer, door1: openDoor1,
-    window2: () => cycle('win',['창문이다. 근데 왜인지 열 생각이 안 든다.','창문은 무시하자. 문으로 나가야 멋있지.']),
-    clock: clockClick, sofa: sofaClick, tv: tvClick, button: pressButton,
-  };
-  A[id]();
-}
-function use(item, target){
-  S.sel = null; renderBag();
-  if (item==='churu' && target==='cat') return feedCat();
-  if (item==='icekey' && target==='micro') return openMicro();
-  if (item==='key' && target==='door1') return unlock1();
-  if ((item==='remote' || item==='battery') && target==='tv') return tvClick();
-  if (item==='milk' && target==='cat') { S.junk++; sfx.no(); return say('고양이가 우유 냄새를 맡더니 나를 경멸하는 눈빛으로 쳐다봤어. 상처받았어.'); }
-  if (item==='milk') { S.junk++; sfx.no(); return say('상한 우유는 아무 데도 안 쓰여. 진짜로. 그냥 들고 다니는 거야.'); }
-  if (item==='milk' && target==='micro') return;
-  S.junk++; sfx.no(); say(`${ITEMS[item].n}을(를) ${target==='bed'?'침대':'거기'}에 써 봤지만… 아무 일도 없었어. 민망하다.`);
-}
+  /* ===== 거실 ===== */
+  r2n:{ place:'거실 · TV', l:'r2w', r:'r2e', draw:() => room2(`
+    ${hs('tv','텔레비전',`<rect x="300" y="130" width="400" height="250" rx="18" fill="#2b2140" ${L}/><rect x="320" y="150" width="360" height="210" rx="10" fill="${S.f.tv ? '#7cc4ff' : '#4a4060'}"/>${S.f.tv ? T(500,268,S.f.quiz?'빨간 버튼 누르셈':'지니 퀴즈!',32,'#fff') : ''}<rect x="380" y="380" width="240" height="70" fill="#9be3c8" ${L}/>`)}
+    <path d="M120 450V250q0-30 30-30t30 30v200" fill="#5fd3b0" ${L}/><path d="M820 450l20-120h80l20 120z" fill="#ffd23f" ${L}/>`) },
+  r2e:{ place:'거실 · 소파', l:'r2n', r:'r2s', draw:() => room2(`
+    ${hs('sofa','소파',`<rect x="180" y="300" width="640" height="160" rx="26" fill="#ff7eb6" ${L}/><rect x="220" y="240" width="560" height="110" rx="22" fill="#ff9fc8" ${L}/><path d="M500 240v110" ${L}/><rect x="200" y="460" width="20" height="40" fill="#2b2140"/><rect x="780" y="460" width="20" height="40" fill="#2b2140"/>`)}
+    <rect x="420" y="80" width="160" height="110" fill="#fff" ${L}/>${T(500,145,'🐟',40)}`) },
+  r2s:{ place:'거실 · 버튼', l:'r2e', r:'r2w', draw:() => room2(`
+    ${hs('back1','원룸 문',`<rect x="60" y="120" width="190" height="330" rx="8" fill="#fff6c2" ${L}/>${T(155,290,'← 원룸',26)}`)}
+    ${hs('button','빨간 버튼',`<rect x="430" y="330" width="200" height="130" rx="12" fill="#fff" ${L}/><ellipse cx="530" cy="328" rx="74" ry="28" fill="#9a1030" ${L}/><ellipse cx="530" cy="312" rx="66" ry="25" fill="#ff3b5c" ${L}/>
+      <rect x="400" y="140" width="260" height="110" rx="10" fill="#ffd23f" ${L} transform="rotate(3 530 195)"/>${T(530,188,'절대',32,'#2b2140','transform="rotate(3 530 195)"')}${T(530,228,'누르지 마시오',30,'#2b2140','transform="rotate(3 530 195)"')}`)}
+    <rect x="760" y="100" width="150" height="350" fill="#b39cff" ${L}/>${T(835,280,'벽(?)',24)}`) },
+  r2w:{ place:'거실 · 책장', l:'r2s', r:'r2n', draw:() => room2(`
+    ${hs('clock','벽시계',`<circle cx="230" cy="170" r="70" fill="#fff" ${L}/><path d="M230 170V115M230 170l35 18" stroke="#2b2140" stroke-width="7" stroke-linecap="round"/>${S.f.aa ? T(230,272,'(멈춤)',20) : ''}`)}
+    ${hs('books','책장',`<rect x="440" y="100" width="380" height="350" fill="#c98a4a" ${L}/><path d="M440 215H820M440 330H820" ${L}/>
+      ${[0,1,2].map(r=>[...Array(7)].map((_,i)=>`<rect x="${455+i*50}" y="${125+r*115}" width="36" height="${78+(i*7+r*3)%14}" fill="${['#ff7eb6','#7cc4ff','#5fd3b0','#ffd23f'][(i+r)%4]}" stroke="#2b2140" stroke-width="2"/>`).join('')).join('')}`)}`) },
+  cSofa:{ place:'소파 쿠션 사이', back:'r2e', draw:() => close('#ff7eb6', `
+    ${hs('cushL','왼쪽 쿠션',`<rect x="80" y="100" width="400" height="380" rx="60" fill="#ff9fc8" ${L}/>${S.f.remote ? '' : '<rect x="420" y="360" width="60" height="140" rx="14" fill="#2b2140" transform="rotate(-20 450 430)"/>'}`)}
+    ${hs('cushR','오른쪽 쿠션',`<rect x="520" y="100" width="400" height="380" rx="60" fill="#ff9fc8" ${L}/>${S.f.coin ? '' : '<circle cx="545" cy="460" r="22" fill="#ffd23f" stroke="#2b2140" stroke-width="3"/>'}`)}`) },
+  cClock:{ place:'벽시계', back:'r2w', draw:() => close('#e4d8ff', `
+    <circle cx="500" cy="300" r="240" fill="#fff" ${L}/>${[...Array(12)].map((_,i)=>{ const a=i*Math.PI/6; return `<line x1="${500+200*Math.sin(a)}" y1="${300-200*Math.cos(a)}" x2="${500+225*Math.sin(a)}" y2="${300-225*Math.cos(a)}" stroke="#2b2140" stroke-width="6"/>`; }).join('')}
+    <path d="M500 300V140M500 300l110 60" stroke="#2b2140" stroke-width="12" stroke-linecap="round"/>
+    ${hs('clockBack','시계 뒤 건전지 칸',`<rect x="420" y="420" width="160" height="70" rx="10" fill="${S.f.aa ? '#eee' : '#ffd23f'}" ${L}/>${S.f.aa ? T(500,465,'(텅)',22) : T(500,465,'🔋',30)}`)}`) },
+  cBooks:{ place:'책장', back:'r2w', draw:null },
+  cTV:{ place:'TV', back:'r2n', draw:() => {
+    if (!S.f.tv) return close('#2b2140', `<rect x="140" y="60" width="720" height="440" rx="24" fill="#4a4060" ${L}/>${T(500,300,'(꺼져 있음)',36,'#9a90b0')}`);
+    if (S.f.quiz) return close('#2b2140', `<rect x="140" y="60" width="720" height="440" rx="24" fill="#7cc4ff" ${L}/>${T(500,220,'축하합니다!',52,'#fff')}${T(500,300,'이제 빨간 버튼을 누르세요',34,'#2b2140')}${T(500,360,'(누르지 말라는 말은 무시하세요)',22,'#2b2140')}`);
+    const Q = QUIZ[S.q];
+    return close('#2b2140', `<rect x="100" y="40" width="800" height="200" rx="24" fill="#7cc4ff" ${L}/>${T(500,95,'두근두근 지니 퀴즈 '+(S.q+1)+'/3',24,'#ffd23f')}${T(500,175,Q.q,42,'#fff')}
+      ${Q.o.map(([t],i)=>hs('qa:'+i,t,`<rect x="${100+(i%2)*410}" y="${270+Math.floor(i/2)*150}" width="390" height="130" rx="20" fill="${['#ffd23f','#ff7eb6','#5fd3b0','#fff'][i]}" ${L}/>${T(295+(i%2)*410,350+Math.floor(i/2)*150,t,36)}`)).join('')}`); } },
+};
+/* text labels inside two close-ups (kept separate for readability) */
+VIEWS.cMicro.draw = () => close('#ffdcc6', `
+    <rect x="140" y="80" width="720" height="440" rx="30" fill="#fff" ${L}/>
+    ${hs('mwdoor','전자레인지 문',`<rect x="180" y="120" width="460" height="360" rx="16" fill="#2b2140"/>${S.f.inMicro ? `<rect x="370" y="330" width="80" height="60" rx="10" fill="#cfefff" ${L}/>` : ''}`)}
+    <rect x="680" y="130" width="140" height="50" fill="#a8f0a0" ${L}/>${T(750,166,S.f.inMicro?'준비':'비어있음',22)}
+    ${[['mw:10','10초'],['mw:30','30초'],['mw:3h','3시간']].map(([id,t],i)=>hs(id,t,`<rect x="680" y="${210+i*90}" width="140" height="70" rx="12" fill="${['#ffd23f','#ff7eb6','#7cc4ff'][i]}" ${L}/>${T(750,255+i*90,t,28)}`)).join('')}`);
+VIEWS.cBooks.draw = () => close('#c98a4a', [['b1','#ff7eb6','탈출하는 법'],['b2','#7cc4ff','램프 백과'],['b3','#5fd3b0','고양이 사전'],['b4','#ffd23f','천 년 일기']].map(([id,c,t],i)=>hs(id,t,`<rect x="${140+i*190}" y="120" width="140" height="380" rx="10" fill="${c}" ${L}/><text x="${210+i*190}" y="180" font-family="Jua,sans-serif" font-size="30" fill="#2b2140" writing-mode="tb" letter-spacing="4">${t}</text>`)).join(''));
 
-function openFridge(){
-  modal(`<h2>냉장고 🧊</h2>
-    <p>안에 든 것: 상한 우유 하나. 그리고 문에 붙은 쪽지.</p>
-    <div class="postit">“비번 바꿨음 → <b>0000</b><br><small>- 집주인 (사실 지니)</small>”</div>
-    <div class="row">${has('milk')||S.f.milk ? '' : '<button class="btn mint" id="tm">우유 챙기기</button>'}${X}</div>`, m => {
-    const b = m.querySelector('#tm'); if (b) b.onclick = () => { S.f.milk = true; give('milk'); b.remove(); say('왜 챙겼는지 모르겠지만 일단 챙겼어. 탈출 게임은 원래 다 줍는 거야.'); };
-  });
-  S.f.note0 = true; save();
-  say('냉장고에 내 글씨로 쪽지가 붙어 있어. 언제 썼지…?');
-}
-function openDoor0(){
-  if (S.f.d0) return go(1);
-  if (!S.f.code0) {
-    let v = '';
-    modal(`<h2>현관문 도어락</h2><div class="lcd" id="lcd">____</div>
-      <div class="keypad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button class="btn" data-k="${k}">${k}</button>`).join('')}</div><div class="row">${X}</div>`, m => {
-      const lcd = () => m.querySelector('#lcd').textContent = (v+'____').slice(0,4);
-      m.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
-        const k = b.dataset.k; tone([880],.05);
-        if (k==='⌫') v = v.slice(0,-1); else if (k==='✓') {
-          if (v==='1234') { shake(m); v=''; say('삐빅! “비밀번호가 변경되었습니다. 사유: 너무 쉬워서.” …누가 바꾼 거야?!'); }
-          else if (v==='0000') { S.f.code0 = true; save(); sfx.ok(); close(); cheer(); say('띠리링~ 잠금 해제! 근데 문이 안 열려. 손잡이를 어떻게 하라고 써 있었더라?'); openDoor0(); return; }
-          else { shake(m); v=''; S.junk++; say(['삐빅! 틀렸대.','삐-빅! 도어락이 나를 비웃는 것 같아.','혹시 숫자 말고 다른 데 힌트가 있지 않을까?'][S.junk%3]); }
-        } else if (v.length < 4) v += k;
-        lcd();
-      });
-    });
-    return;
-  }
-  modal(`<h2>문 손잡이</h2><p class="sub">문에 커다랗게 “당기시오”라고 써 있다.</p>
-    <div class="opts"><button class="btn" id="pull">당긴다</button><button class="btn" id="push">민다</button></div><div class="row">${X}</div>`, m => {
-    m.querySelector('#pull').onclick = () => { shake(m); S.junk++; say(['영차! …안 열려. 문이 당황한 것 같아.','온 힘을 다해 당겼는데 손잡이만 빠질 뻔했어.','당기시오라며!! 왜 안 당겨져!!'][S.junk%3]); };
-    m.querySelector('#push').onclick = () => { S.f.d0 = true; save(); sfx.ok(); close(); cheer(); render(); say('밀었더니 열렸어. “당기시오”는 거짓말이었어. 이 집 아무도 못 믿겠다.'); };
-  });
-}
-function openDrawer(){
-  modal(`<h2>서랍</h2><p>안에 든 것: 젓가락 한 짝, 고무줄, 영수증 37장, 그리고…</p><div class="row">${S.f.churu ? '' : '<button class="btn sun" id="tc">츄르 챙기기</button>'}${X}</div>`, m => {
-    const b = m.querySelector('#tc'); if (b) b.onclick = () => { S.f.churu = true; give('churu'); b.remove(); say('츄르다! 내가 먹으려고 숨겨 둔… 아니 고양이 거야. 고양이 거.'); };
-  });
-}
-function catClick(){
-  if (S.f.cat) return cycle('catz',['고양이가 자고 있어. 깨우면 큰일 나.','“그르릉…” 행복해 보여.']);
-  cycle('cat',['고양이가 무언가 차갑고 반짝이는 걸 깔고 앉아 있어. 비켜 달라고 해도 무시해.','“야옹.” (번역: 싫은데?)','쓰다듬었더니 냥펀치 맞았어. 아파.','고양이를 움직이려면 뇌물이 필요할 것 같아.']);
-}
-function feedCat(){
-  if (S.f.cat) return;
-  S.f.cat = true; take('churu'); give('icekey'); save(); render(); cheer();
-  say('츄르 냄새에 고양이가 순간이동했어! 깔고 앉아 있던 건… 꽁꽁 언 열쇠? 고양이가 차가운 걸 좋아해서 냉동실에서 꺼내 깔고 있었나 봐.');
-}
-function openFreezer(){ cycle('frz',['냉동고 안엔 얼음뿐이야. 누가 열쇠를 얼려 놨던 흔적이 있어.','냉동 만두가 천 년째 들어 있어. 못 본 척하자.']); }
-function openMicro(){
-  modal(`<h2>전자레인지</h2><p>꽁꽁 언 열쇠를 넣었다. 몇 초 돌릴까?</p>
-    <div class="opts"><button class="btn" data-t="10">10초</button><button class="btn" data-t="30">30초</button><button class="btn" data-t="3h">3시간</button><button class="btn" data-t="0">그냥 말로 녹이기</button></div><div class="row">${X}</div>`, m => {
-    m.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
-      const t = b.dataset.t;
-      if (t==='30') { sfx.ding(); take('icekey'); give('key'); close(); cheer(); say('띵! 딱 알맞게 녹았어. 따끈따끈한 열쇠 완성.'); }
-      else { shake(m); S.junk++; say({ '10':'띵! …아직 꽁꽁이야. 열쇠가 “장난하냐” 하는 것 같아.', '3h':'3시간?! 열쇠가 녹아서 사라지면 어떡해. 일단 취소했어.', '0':'“녹아라~ 녹아라~” …지니 마법이 냉동 열쇠엔 안 통한대.' }[t]); }
-    });
-  });
-}
-function openDoor1(){
-  if (S.f.d1) return go(2);
-  if (has('key')) say('따끈한 열쇠가 맞을 것 같아. 주머니에서 열쇠를 골라서 문을 눌러봐!');
-  else say('잠긴 문이야. 열쇠 구멍이 있어.');
-}
-function unlock1(){ S.f.d1 = true; take('key'); save(); sfx.ok(); render(); cheer(); say('철컥! 열렸다! 열쇠가 따뜻해서 자물쇠도 기분 좋아 보여.'); }
-function sofaClick(){
-  if (!S.f.remote) { S.f.remote = true; give('remote'); say('소파 쿠션 사이에서 리모컨 발견! 그리고 동전 300원도. 부자다.'); checkCombo(); }
-  else cycle('sofa',['폭신폭신. 여기서 천 년 더 살 수도 있겠다.','쿠션 사이에 더는 아무것도 없어. 300원은 내 거야.']);
-}
-function clockClick(){
-  if (!S.f.battery) { S.f.battery = true; give('battery'); render(); say('벽시계에서 건전지를 뺐어. 시간이 멈췄네. 뭐, 램프 안이라 원래 시간 개념 없어.'); checkCombo(); }
-  else cycle('clk',['시계는 멈췄어. 내 시간도 멈췄으면.','멈춘 시계도 하루에 두 번은 맞는대.']);
-}
-function checkCombo(){ if (has('remote') && has('battery')) { setTimeout(()=>{ take('battery'); S.f.remoteOk = true; save(); toast('🔋 → 📺 리모컨 부활!'); say('리모컨에 건전지를 끼웠어! 이제 TV를 켤 수 있어.'); }, 1300); } }
 const QUIZ = [
   { q:'지니의 피부는 무슨 색?', o:[['파랑',1],['초록','그건 슈렉이야.'],['살구','선크림을 천 년 안 발라서 그래.'],['보라','조명 탓이야!']] },
   { q:'1 + 1 = ?', o:[['창문','넌센스 퀴즈 아니거든?'],['11','붙여 쓰지 마.'],['2',1],['귀요미','그건 노래고.']] },
   { q:'이 집에서 나가는 방법은?', o:[['벽 뚫기','램프는 생각보다 튼튼해.'],['소원 빌기','지니가 지니한테 소원을? 우주가 꼬여.'],['그냥 자기','그건 내 평소 일상이야.'],['빨간 버튼 누르기',1]] },
 ];
-function tvClick(){
-  if (!S.f.remoteOk && !S.f.tv) return say(has('remote') ? '리모컨에 건전지가 없어. 건전지를 어디서 구하지? 집에 시계 같은 거 없나?' : 'TV가 꺼져 있어. 리모컨이 어디 갔지? 이런 건 보통 소파에 있던데.');
-  if (!S.f.tv) { S.f.tv = true; take('remote'); save(); render(); sfx.ok(); }
-  if (S.f.quiz) return modal(`<h2>TV</h2><div class="tvscreen"><small>지니 퀴즈 · 종료</small>축하합니다!<br>이제 빨간 버튼을 누르세요.<br><span style="font-size:14px">(누르지 말라고 써 있는 거 무시하세요)</span></div><div class="row">${X}</div>`);
-  const show = m => {
-    const Q = QUIZ[S.q];
-    m.innerHTML = `<h2>TV</h2><div class="tvscreen"><small>두근두근 지니 퀴즈 · ${S.q+1}/3</small>${Q.q}</div><div class="opts">${Q.o.map(([t],i)=>`<button class="btn" data-a="${i}">${t}</button>`).join('')}</div><div class="row">${X}</div>`;
-    m.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
-      const r = Q.o[+b.dataset.a][1];
-      if (r === 1) { sfx.ok(); S.q++; save(); if (S.q >= QUIZ.length) { S.f.quiz = true; save(); render(); cheer(); say('딩동댕! 퀴즈 올클리어! TV가 “빨간 버튼을 누르세요”래. 근데 버튼엔 누르지 말라고 써 있잖아…?'); tvClick(); } else { say('정답! 다음 문제!'); show(m); } }
-      else { shake(m); S.junk++; say(r); }
-    });
+
+/* ---------- render ---------- */
+function render(anim){
+  const v = VIEWS[S.view];
+  const svg = $('#scene'); svg.innerHTML = v.draw(); svg.setAttribute('aria-label', v.place);
+  if (anim) { svg.classList.remove('fade'); void svg.getBoundingClientRect(); svg.classList.add('fade'); }
+  $('#place').textContent = v.place;
+  $('#navL').hidden = !v.l; $('#navR').hidden = !v.r; $('#navB').hidden = !v.back;
+}
+function goView(id){ S.view = id; save(); sfx.step(); render(true); }
+$('#navL').onclick = () => goView(VIEWS[S.view].l);
+$('#navR').onclick = () => goView(VIEWS[S.view].r);
+$('#navB').onclick = () => goView(VIEWS[S.view].back);
+document.addEventListener('keydown', e => {
+  if (!$('#overlay').hidden || !S.started || S.ended || e.target.tagName === 'INPUT') return;
+  const v = VIEWS[S.view];
+  if (e.key === 'ArrowLeft' && v.l) goView(v.l); if (e.key === 'ArrowRight' && v.r) goView(v.r); if (e.key === 'ArrowDown' && v.back) goView(v.back);
+});
+function renderBag(){
+  $('#slots').innerHTML = [0,1,2,3,4,5,6].map(i=>{ const id=S.inv[i]; return id ? `<button class="slot has${S.sel===id?' sel':''}" data-i="${id}" aria-label="${ITEMS[id].n}" title="${ITEMS[id].n}">${ITEMS[id].e}</button>` : '<span class="slot" aria-hidden="true"></span>'; }).join('');
+  $('#zoomBtn').disabled = !S.sel;
+}
+$('#slots').onclick = e => {
+  const b = e.target.closest('[data-i]'); if (!b) return; const id = b.dataset.i;
+  if (S.sel && S.sel !== id) {
+    const k = [S.sel, id].sort().join('+'), out = COMBOS[k];
+    if (out) { const a = S.sel; take(a); take(id); S.sel = null; give(out); sfx.ok(); say(`${ITEMS[a].n} + ${ITEMS[id].n} = ${ITEMS[out].e} ${ITEMS[out].n}!\n${ITEMS[out].d}`); return; }
+    S.junk++; sfx.no(); say(`${ITEMS[S.sel].n}랑 ${ITEMS[id].n}은(는) 안 붙어. 억지로 붙였더니 둘 다 화났어.`); S.sel = null; save(); renderBag(); return;
+  }
+  S.sel = S.sel === id ? null : id; save(); renderBag(); sfx.step();
+  if (S.sel) say(`${ITEMS[id].e} ${ITEMS[id].n}을(를) 들었어. 방 안의 무언가를 누르면 사용, 다른 물건을 누르면 조합!`);
+};
+$('#zoomBtn').onclick = () => { if (!S.sel) return; const it = ITEMS[S.sel]; $('#modal').innerHTML = `<div class="big">${it.e}</div><h2>${it.n}</h2><p>${it.d}</p><button class="btn" data-x>닫기</button>`; $('#overlay').hidden = false; };
+$('#overlay').onclick = e => { if (e.target.id==='overlay' || e.target.closest('[data-x]')) $('#overlay').hidden = true; };
+$('#scene').addEventListener('click', e => { const g=e.target.closest('.hs'); if (g) act(g.dataset.hs); });
+$('#scene').addEventListener('keydown', e => { const g=e.target.closest('.hs'); if (g && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); act(g.dataset.hs); } });
+
+/* ---------- actions ---------- */
+const OPEN = { shoes:'cShoes', lock:'cLock', fridge:'cFridge', gap:'cGap', micro:'cMicro', mirror:'cMirror', box:'cBox', poster:'cPoster', desk:'cDesk', sofa:'cSofa', clock:'cClock', books:'cBooks', tv:'cTV' };
+function act(id){
+  if (S.ended) return;
+  if (S.sel && useItem(S.sel, id)) return;
+  if (S.sel) { S.sel = null; renderBag(); }
+  if (OPEN[id]) return goView(OPEN[id]);
+  const [base, arg] = id.split(':');
+  const A = {
+    door: () => S.f.open ? goView('r2n') : cycle('door',['문이 꽉 잠겼어. 옆에 도어락이 있네.','“당기시오”라고 써 있어. 친절하네. 근데 잠겨 있잖아.','포스트잇에 1234라고 써 있어. 보안 의식 무엇?']),
+    coat: () => cycle('coat',['내 외출복이야. 천 년 동안 한 번도 못 입었어.','주머니를 뒤졌더니… 아무것도 없어. 그냥 슬퍼졌어.']),
+    sneaker: () => { if (!S.f.band) { S.f.band = true; give('band'); render(); say('분홍 운동화 안에 고무줄이 들어 있었어. 왜?'); } else cycle('snk',['운동화 냄새… 천 년 묵은 향기.']); },
+    sneaker2: () => cycle('snk2',['파란 운동화엔 아무것도 없어. 냄새만 있어.','안을 들여다봤다가 후회했어.']),
+    bed: () => cycle('bed',['5분만… 아니 500년만 더 잘래.','베개 밑에도 아무것도 없어. 과자 부스러기뿐.','침대 밑에 상자가 있는 것 같은데?']),
+    window: () => cycle('win',['창문… 열면 너무 쉬우니까 안 열 거야. 문으로 멋있게 나가야지.','창밖에 달이 떴어. 난 지금 집에 갇혔어.']),
+    reflect: () => cycle('ref',['오늘도 파랗다. 완벽해.','팔짱 낀 나, 좀 멋있지 않아?','거울아 거울아, 나가는 법 알려 줘. …거울이라 대답이 없네.']),
+    milk: () => { S.f.milk = true; give('milk'); render(); say('유통기한이 고려시대야. 왜 챙겼냐고? 방탈출은 원래 다 줍는 거야.'); },
+    food: () => cycle('food',['냉동 만두가 천 년째 들어 있어. 못 본 척하자.','만두에서 “꺼내 줘”라는 소리가 들린 것 같아. 기분 탓이야.']),
+    cat: () => cycle('cat',['고양이가 차갑고 반짝이는 걸 깔고 앉아 있어. 비켜 줄 생각이 없어 보여.','“야옹.” (번역: 싫은데?)','쓰다듬었더니 냥펀치 맞았어. 아파.']),
+    gapIn: () => say(S.f.cat && !S.f.ice ? '틈 깊숙이 언 열쇠가 보여! 손이 안 들어가. 길쭉한 걸로 집어야 할 것 같아.' : '먼지랑… 천 년 전 머리카락. 으.'),
+    mwdoor: () => say(S.f.inMicro ? '언 열쇠가 들어 있어. 몇 초 돌릴까?' : '전자레인지 안이 비었어. 데울 걸 넣어야지.'),
+    mw: () => microwave(arg),
+    dial: () => { const i = +arg; S.dial[i] = (S.dial[i]+1)%4; sfx.beep(); save(); render(); },
+    boxOpen: () => { if (S.dial.every((v,i)=>v===BOX_ANSWER[i])) { S.f.box = true; sfx.ok(); save(); render(); say('딸깍! 상자가 열렸어. 색깔 순서… 포스터 풍선이었구나!'); } else { shakeStage(); S.junk++; say(['안 열려. 색깔 순서가 틀렸나 봐.','덜컥덜컥. 이 색 조합 어디서 본 것 같은데…','상자가 “땡!” 하는 것 같아.'][S.junk%3]); } },
+    takeChuru: () => { S.f.churu = true; give('churu'); render(); say('츄르다! 내 간식… 아니 고양이 거야. 고양이 거.'); },
+    takeChop: () => { S.f.chop = true; give('chop'); render(); say('젓가락 한 쌍. 짜장면이 그립다.'); },
+    deskLock: () => say('잠긴 서랍이야. 작은 열쇠 구멍이 있어.'),
+    takeBatt: () => { S.f.batt = true; give('batt'); render(); say('큰 건전지! 도어락이 이걸 기다리고 있었을 거야.'); },
+    k: () => keypad(arg),
+    pull: () => { shakeStage(); S.junk++; say(['영차! …안 열려. 문이 당황한 것 같아.','온 힘을 다해 당겼는데 손잡이만 빠질 뻔했어.','당기시오라며!! 왜 안 당겨져!!'][S.junk%3]); },
+    push: () => { S.f.open = true; save(); sfx.ok(); say('밀었더니 열렸어. “당기시오”는 거짓말이었어. 이 집 아무도 못 믿겠다.'); setTimeout(()=>goView('r2n'), 700); },
+    back1: () => goView('r1n'),
+    cushL: () => { if (!S.f.remote) { S.f.remote = true; give('remote'); render(); say('쿠션 사이에서 리모컨 발견! 근데 건전지 뚜껑이 나사로 잠겨 있어.'); } else cycle('cl',['폭신폭신. 여기서 천 년 더 살 수도 있겠다.']); },
+    cushR: () => { if (!S.f.coin) { S.f.coin = true; give('coin'); render(); say('100원 발견! 부자다. 나사 돌리기에도 딱이겠는데?'); } else cycle('cr',['더는 아무것도 없어. 100원은 내 거야.']); },
+    clockBack: () => { if (!S.f.aa) { S.f.aa = true; give('aa'); render(); say('시계에서 작은 건전지를 뺐어. 시간이 멈췄네. 뭐, 램프 안이라 원래 시간 개념 없어.'); } else say('건전지 칸은 텅 비었어.'); },
+    b1: () => say('『탈출하는 법』\n1. 버튼을 누른다.\n2. 끝.\n…이게 책이야?'),
+    b2: () => say('『램프 백과』 – “램프는 문지르지 마세요. 안에 사람 있어요.”'),
+    b3: () => say('『고양이 사전』 – “츄르 = 모든 문제의 해결책.” 기억해 둬야지.'),
+    b4: () => say('『천 년 일기』 – “오늘도 램프. 내일도 램프. 모레는… 램프.”'),
+    qa: () => quiz(+arg),
+    button: pressButton,
   };
-  modal('', show);
-  say('TV가 켜졌다! 갑자기 퀴즈쇼가 시작됐어.');
+  (A[base] || (() => {}))();
+}
+function useItem(item, target){
+  const done = (fn) => { S.sel = null; renderBag(); fn(); return true; };
+  if (item==='churu' && target==='cat') return done(() => { take('churu'); S.f.cat = true; save(); render(); sfx.ok(); say('츄르 냄새에 고양이가 냉장고 위로 슝! 그런데 일어나면서 깔고 있던 언 열쇠를 냉장고 옆 틈으로 차 버렸어…'); });
+  if (item==='tongs' && (target==='gapIn' || target==='gap')) return done(() => { if (!S.f.cat || S.f.ice) return say('틈 안엔 먼지뿐이야.'); S.f.ice = true; give('ice'); render(); say('젓가락 집게로 쏙! 언 열쇠 구출 성공. 인류의 지혜란.'); });
+  if (item==='ice' && (target==='mwdoor' || target==='micro')) return done(() => { take('ice'); S.f.inMicro = true; save(); if (S.view !== 'cMicro') goView('cMicro'); else render(); say('언 열쇠를 전자레인지에 넣었어. 이제 시간을 골라야 해.'); });
+  if (item==='key' && (target==='deskLock' || target==='desk')) return done(() => { take('key'); S.f.desk = true; save(); if (S.view !== 'cDesk') goView('cDesk'); else render(); sfx.ok(); say('딸깍! 서랍이 열렸어.'); });
+  if (item==='batt' && (target==='lock' || target.startsWith('k'))) return done(() => { take('batt'); S.f.lockOn = true; save(); if (S.view !== 'cLock') goView('cLock'); else render(); sfx.ok(); say('도어락에 건전지를 넣었어! 띠리링~ 살아났다.'); });
+  if (item==='remoteOk' && target==='tv') return done(() => { take('remoteOk'); S.f.tv = true; save(); goView('cTV'); sfx.ok(); say('TV가 켜졌다! 갑자기 퀴즈쇼가 시작됐어.'); });
+  if (item==='remote' || item==='remoteOpen') { if (target==='tv') return done(() => say(item==='remote' ? '리모컨에 건전지가 없어. 뚜껑도 나사로 잠겨 있고. 동전 같은 걸로 돌리면 될 텐데.' : '건전지 칸이 비었어. 작은 건전지가 필요해.')); }
+  if (item==='milk') return done(() => { S.junk++; sfx.no(); say(target==='cat' ? '고양이가 우유 냄새를 맡더니 나를 경멸하는 눈빛으로 봤어. 상처받았어.' : '상한 우유는 아무 데도 안 쓰여. 진짜로. 그냥 들고 다니는 거야.'); });
+  return false;
+}
+function keypad(k){
+  if (!S.f.lockOn) { shakeStage(); return say('도어락 화면이 까매. “🔋 건전지 없음”… 건전지부터 구해야 해.'); }
+  sfx.beep();
+  if (k==='C') S.code = '';
+  else if (k==='OK') {
+    if (S.code==='1234') { shakeStage(); say('삐빅! “비밀번호가 변경되었습니다. 사유: 너무 쉬워서.” …누가 바꾼 거야?!'); S.f.tried = true; }
+    else if (S.code==='0000') { S.f.unlock = true; sfx.ok(); say('띠리링~ 잠금 해제! 근데 문에 “당기시오”라고 써 있었지? 어떻게 열지 골라야 해.'); }
+    else { shakeStage(); S.junk++; say(['삐빅! 틀렸대.','도어락이 나를 비웃는 것 같아.','혹시 비밀번호를 어딘가 적어 두지 않았을까? 차가운 곳에…'][S.junk%3]); }
+    S.code = '';
+  } else if (S.code.length < 4) S.code += k;
+  save(); render();
+}
+function microwave(t){
+  if (!S.f.inMicro) { shakeStage(); return say('빈 전자레인지를 돌리면 불나! 먼저 뭘 넣자.'); }
+  if (t==='30') { sfx.ding(); S.f.inMicro = false; give('key'); render(); say('띵! 딱 알맞게 녹았어. 따끈따끈한 열쇠 완성.'); }
+  else { shakeStage(); S.junk++; say(t==='10' ? '띵! …아직 꽁꽁이야. 열쇠가 “장난하냐” 하는 것 같아.' : '3시간?! 열쇠가 녹아서 없어지면 어떡해. 얼른 취소했어.'); }
+}
+function quiz(i){
+  const r = QUIZ[S.q].o[i][1];
+  if (r === 1) { sfx.ok(); S.q++; if (S.q >= QUIZ.length) { S.f.quiz = true; say('딩동댕! 퀴즈 올클리어! 빨간 버튼을 누르래. 근데 버튼엔 누르지 말라고 써 있잖아…?'); } else say('정답! 다음 문제!'); save(); render(true); }
+  else { shakeStage(); S.junk++; say(r); }
 }
 function pressButton(){
-  sfx.boing();
+  sfx.step();
   if (!S.f.quiz) { S.btn = 0; return cycle('btn0',['누르지 말래서 안 눌렀어. 나 착하지?','눌렀더니 “아직 때가 아니다”라는 목소리가 들렸어. TV에서 뭘 해야 하나?','버튼이 “나중에 와”래. 버튼이 말을 해?!']); }
   S.btn++; save();
   const lines = ['누르지 말랬지!','진짜 누를 거야…?','마지막 경고다. 누르면 큰일 난다?'];
-  if (S.btn <= lines.length) { say(`(버튼): “${lines[S.btn-1]}”`); toast(`버튼 저항 ${lines.length - S.btn + 1}단계`); return; }
+  if (S.btn <= lines.length) { say(`(버튼): “${lines[S.btn-1]}”`); toast(`버튼의 저항 ${lines.length - S.btn + 1}단계`); return; }
   win();
 }
 
 /* ---------- hints ---------- */
 function hint(){
   const f = S.f; let t;
-  if (!f.note0) t = '도어락 비번은 문에 붙은 포스트잇에 써 있어. 근데 맞을까? 냉장고도 한번 열어 봐.';
-  else if (!f.code0) t = '냉장고 쪽지에 새 비번이 있었잖아. 0000!';
-  else if (!f.d0) t = '“당기시오”라고 써 있다고 꼭 당겨야 할까? 반대로 해 봐.';
-  else if (!f.churu) t = '고양이는 간식에 약해. 주방 서랍을 뒤져 봐.';
-  else if (!f.cat) t = '주머니에서 츄르를 고르고 고양이를 눌러!';
-  else if (!has('key') && !f.d1) t = '언 열쇠는 전자레인지로 녹이자. 열쇠를 고르고 전자레인지를 눌러. 몇 초가 적당할까?';
-  else if (!f.d1) t = '따끈한 열쇠를 고르고 거실 문을 눌러!';
-  else if (!f.remoteOk && !f.tv) t = '리모컨은 소파에, 건전지는 벽시계에 있어. 둘 다 챙기면 자동으로 합체해.';
-  else if (!f.quiz) t = 'TV를 켜고 퀴즈를 풀자. 답은… 상식적으로 생각해!';
+  if (!f.batt && !f.lockOn) {
+    if (!f.box) t = '침대 밑 상자는 색깔 자물쇠야. 원룸 어딘가에 색깔 세 개가 나란히 있는 걸 봤는데…? (책상 쪽 포스터!)';
+    else if (!f.band || !f.chop) t = (!f.chop ? '상자 안 젓가락을 챙겨. ' : '') + (!f.band ? '현관 신발장 운동화 속도 뒤져 봐.' : '');
+    else if (!has('tongs') && !f.ice) t = '주머니에서 젓가락을 고르고 고무줄을 눌러서 조합해 봐!';
+    else if (!f.cat) t = '고양이는 츄르에 약해. 츄르를 들고 고양이를 눌러!';
+    else if (!f.ice) t = '젓가락 집게를 들고 냉장고 옆 틈을 눌러!';
+    else if (!f.desk && !has('key')) t = '언 열쇠는 전자레인지에. 넣고 30초!';
+    else if (!f.desk) t = '따끈한 열쇠를 들고 책상 서랍을 눌러!';
+    else t = '서랍 속 건전지를 챙기자!';
+  }
+  else if (!f.lockOn) t = '큰 건전지를 들고 현관 도어락을 눌러!';
+  else if (!f.unlock) t = f.tried ? '새 비번은 냉장고 안 쪽지에! 0000.' : '도어락 비번은 문 포스트잇에 써 있어. 근데 맞을까?';
+  else if (!f.open) t = '“당기시오”라고 꼭 당겨야 할까? 반대로 해 봐.';
+  else if (!f.tv) {
+    if (!f.remote || !f.coin) t = '거실 소파 쿠션 사이를 양쪽 다 뒤져 봐.';
+    else if (!f.aa) t = '거실 책장 쪽 벽시계 뒤에 건전지가 있어.';
+    else if (!has('remoteOk')) t = '조합 순서: 100원 + 리모컨 → 뚜껑 연 리모컨, 그다음 + 작은 건전지!';
+    else t = '살아난 리모컨을 들고 TV를 눌러!';
+  }
+  else if (!f.quiz) t = 'TV 퀴즈는 상식적으로 생각해!';
   else t = '빨간 버튼을 계속 눌러. 버튼이 포기할 때까지!';
   S.junk++; save(); say('🤔 ' + t);
 }
@@ -383,17 +463,17 @@ setInterval(() => { if (S.started && !S.ended && !document.hidden) { S.elapsed++
 function win(){
   S.ended = true; save(); sfx.win();
   $('#endTime').textContent = fmt(S.elapsed); $('#endClicks').textContent = S.junk;
-  $('#endRank').textContent = S.elapsed < 180 ? '번개 지니' : S.junk > 25 ? '호기심 대마왕' : S.elapsed < 600 ? '평범한 지니' : '느긋한 지니';
+  $('#endRank').textContent = S.elapsed < 300 ? '번개 지니' : S.junk > 30 ? '호기심 대마왕' : S.elapsed < 900 ? '평범한 지니' : '느긋한 지니';
   $('#ending').hidden = false;
 }
 function restart(){ S = fresh(); S.started = true; save(); boot(); say('다시 원룸이다. 데자뷔인가?'); }
 $('#againBtn').onclick = () => { $('#ending').hidden = true; restart(); };
 let arm = false;
-$('#resetBtn').onclick = () => { if (!arm) { arm = true; $('#resetBtn').textContent = '진짜?'; setTimeout(()=>{ arm=false; $('#resetBtn').textContent='처음부터'; },3000); return; } arm=false; $('#resetBtn').textContent='처음부터'; close(); restart(); };
-$('#startBtn').onclick = () => { S.started = true; save(); $('#intro').hidden = true; sfx.ok(); say('으악, 문이 잠겼어! 열쇠는 어디 갔지? 일단 아무거나 눌러 보자.'); };
+$('#resetBtn').onclick = () => { if (!arm) { arm = true; $('#resetBtn').textContent = '진짜?'; setTimeout(()=>{ arm=false; $('#resetBtn').textContent='처음부터'; },3000); return; } arm=false; $('#resetBtn').textContent='처음부터'; $('#overlay').hidden = true; restart(); };
+$('#startBtn').onclick = () => { S.started = true; save(); $('#intro').hidden = true; sfx.ok(); say('으악, 문이 안 열려! 도어락이 꺼져 있어. ◀ ▶ 로 방을 둘러보자.'); };
 function boot(){ render(); renderBag(); $('#timer').textContent = fmt(S.elapsed); $('#intro').hidden = S.started; $('#ending').hidden = !S.ended; if (S.ended) win(); }
 boot();
-if (S.started && !S.ended) say(`다시 왔구나! ${ROOMS[S.room]}에서 계속하자.`); else if (!S.started) say('아무거나 눌러 봐!');
+if (S.started && !S.ended) say('다시 왔구나! 하던 데서 계속하자.'); else if (!S.started) say('◀ ▶ 로 둘러보고, 수상한 곳을 눌러 봐!');
 })();
 </script>
 </body>
