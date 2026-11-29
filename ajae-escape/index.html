@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}</style>
+<title>삼교대 호프 탈출</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: first-person viewer — stage with edge arrows, item column at its right (below on phones), narrator strip underneath. Single look: old pocha signage — mustard, beer-crate green, plastic-stool red. */
+:root{
+  --paper:#f6ecd2; --ink:#231a12; --red:#e63b2e; --green:#2f8f5b; --mustard:#f2b632; --tile:#cfe3c8;
+  --display:"Black Han Sans","Apple SD Gothic Neo",system-ui,sans-serif; --body:"Gowun Dodum","Apple SD Gothic Neo",system-ui,sans-serif;
+  color-scheme:light;
+}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--paper) repeating-linear-gradient(0deg,#231a1208 0 2px,transparent 2px 22px);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.app{max-width:1120px;margin:0 auto;padding-block:12px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(24px,4vw,36px);margin:0;letter-spacing:.02em}
+h1 span{background:var(--red);color:#fff7d6;padding:2px 12px;border:3px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink);display:inline-block;transform:rotate(-1deg)}
+h1 small{font-family:var(--body);font-size:13px;margin-left:8px}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{font-family:var(--display);border:2.5px solid var(--ink);background:#fff;border-radius:6px;padding:3px 12px;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.btn{font-family:var(--display);font-weight:400;border:2.5px solid var(--ink);background:#fff;border-radius:8px;padding:6px 14px;font-size:15px;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff7d6}.btn.green{background:var(--green);color:#fff7d6}.btn.mustard{background:var(--mustard)}
+.btn:focus-visible,.slot:focus-visible,.hs:focus-visible,.nav:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:start}
+@media (max-width:720px){.play{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;width:100%;aspect-ratio:1000/600;max-width:100%;border:4px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#fff}
+.stage svg{display:block;width:100%;height:100%}
+.stage svg.fade{animation:fade .25s ease-out}
+@keyframes fade{from{opacity:.2;transform:scale(1.02)}to{opacity:1;transform:none}}
+.hs{cursor:pointer}
+.hs:hover,.hs:focus-visible{filter:drop-shadow(0 0 7px var(--mustard)) brightness(1.06);outline:none}
+.nav{position:absolute;z-index:2;border:3px solid var(--ink);background:#fff7d6e6;border-radius:999px;width:52px;height:52px;display:grid;place-items:center;font-size:22px;box-shadow:3px 3px 0 var(--ink)}
+.nav:hover{background:var(--mustard)}
+.nav.l{left:calc(10px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%)}
+.nav.r{right:calc(10px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
+.nav.b{left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;padding:0 18px;font-size:16px;font-family:var(--display)}
+@media (max-width:560px){.nav{width:40px;height:40px;font-size:17px}.nav.b{height:36px}}
+.place{position:absolute;left:12px;top:10px;z-index:2;font-family:var(--display);background:#fff7d6;border:2.5px solid var(--ink);border-radius:6px;padding:1px 10px;font-size:14px}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%) rotate(-2deg);background:var(--mustard);border:3px solid var(--ink);padding:4px 14px;border-radius:8px;font-family:var(--display);opacity:0;transition:opacity .25s;pointer-events:none;z-index:3;white-space:nowrap}
+.toast.show{opacity:1}
+.bag{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:4px 4px 0 var(--ink);align-items:center}
+.bag .label{font-family:var(--display);font-size:13px}
+.slots{display:grid;grid-template-columns:1fr;gap:6px}
+@media (max-width:720px){.bag{flex-direction:row;flex-wrap:wrap;justify-content:center}.slots{grid-template-columns:repeat(7,auto)}}
+.slot{width:62px;height:62px;border-radius:10px;border:2.5px dashed #231a1255;background:#fffaf0;display:grid;place-items:center;padding:0;font-size:30px}
+@media (max-width:420px){.slot{width:44px;height:44px;font-size:22px}}
+.slot.has{border-style:solid;border-color:var(--ink);background:#fff}
+.slot.sel{background:var(--mustard);transform:rotate(-5deg)}
+.bag .zoom{font-size:13px;padding:4px 8px}
+.speech{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 14px;min-height:80px;box-shadow:4px 4px 0 var(--ink)}
+.avatar{width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background:#f2b632 center 30%/120% auto no-repeat}
+.who{font-family:var(--display);color:var(--red);font-size:15px}
+.line{min-width:0;white-space:pre-line;font-size:16px}
+@media (max-width:560px){.speech{grid-template-columns:48px minmax(0,1fr)}.speech .btn{grid-column:1/-1}.avatar{width:48px;height:48px}}
+.overlay{position:fixed;inset:0;background:#231a1299;display:grid;place-items:center;padding:16px;z-index:20}
+.modal{width:min(420px,100%);background:#fff;border:4px solid var(--ink);border-radius:14px;padding:18px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.modal .big{font-size:96px;line-height:1.1}
+.modal h2{font-family:var(--display);font-weight:400;margin:0;font-size:26px}
+.screen{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:var(--paper) repeating-linear-gradient(0deg,#231a1208 0 2px,transparent 2px 22px);overflow:auto}
+.screen .inner{max-width:780px;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:center}
+@media (max-width:620px){.screen .inner{grid-template-columns:minmax(0,1fr)}.screen .inner svg{order:-1;height:240px!important;justify-self:center}}
+.screen h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,7vw,58px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+.screen h2 em{font-style:normal;background:var(--red);color:#fff7d6;padding:0 10px;border:3px solid var(--ink);border-radius:8px}
+.screen p{max-width:42ch;margin:0 0 10px}
+.screen svg.hero{height:380px;width:auto;justify-self:center;animation:sway 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.stats div{background:#fff;border:3px solid var(--ink);border-radius:10px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink)}
+.stats b{display:block;font-family:var(--display);font-size:26px;font-weight:400;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<img id="faceSrc" src="data:image/webp;base64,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" alt="" hidden>
+<div class="app">
+  <header>
+    <h1><span>삼교대 호프 탈출</span><small>내일 주간조 06:00 출근</small></h1>
+    <div class="hud"><span class="chip">⏱ <b id="timer">00:00</b></span><button class="btn" id="resetBtn">처음부터</button></div>
+  </header>
+  <div class="play">
+    <div class="stage" id="stage">
+      <svg id="scene" viewBox="0 0 1000 600" role="img" aria-label="술집"></svg>
+      <span class="place" id="place"></span>
+      <button class="nav l" id="navL" aria-label="왼쪽으로 돌기">◀</button>
+      <button class="nav r" id="navR" aria-label="오른쪽으로 돌기">▶</button>
+      <button class="nav b" id="navB" aria-label="뒤로">▼ 뒤로</button>
+      <div class="toast" id="toast"></div>
+    </div>
+    <div class="bag"><div class="label">주머니</div><div class="slots" id="slots"></div><button class="btn zoom" id="zoomBtn" disabled>🔍 보기</button></div>
+  </div>
+  <div class="speech" aria-live="polite">
+    <div class="avatar" id="avatar" aria-hidden="true"></div>
+    <div><div class="who">아재</div><div class="line" id="line"></div></div>
+    <button class="btn mustard" id="hintBtn">혼잣말로 정리하기</button>
+  </div>
+</div>
+<div class="overlay" id="overlay" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="screen" id="intro" hidden><div class="inner"><div>
+  <h2>회식 2차, <em>셔터가 내려갔다</em></h2>
+  <p>공장 앞 '삼교대 호프'. 반장님 손에 끌려 온 회식 2차가 새벽 2시를 넘겼다. 사장님은 셔터를 내리고 주방에서 곯아떨어졌고, 취객들은 집에 갈 생각이 없다.</p>
+  <p>내일 아침 6시 주간조 출근. 아재는 무사히 탈출할 수 있을까?</p>
+  <p style="font-size:13px">◀ ▶ 로 둘러보고, 수상한 곳을 눌러 가까이 보세요. 주머니 물건을 고른 채 방 안을 누르면 사용, 다른 물건을 누르면 조합.</p>
+  <button class="btn red" id="startBtn">정신 차리기</button>
+</div><svg class="hero" id="introHero" viewBox="0 0 220 420" aria-label="아재"></svg></div></div>
+<div class="screen" id="ending" hidden><div class="inner"><div>
+  <h2>탈출 <em>성공!</em></h2>
+  <p>뒷마당 철문을 나서자 새벽 공기가 시원하다. 저 멀리 공장 굴뚝이 보인다. 출근까지 남은 시간은… 생각하지 말자.</p>
+  <p style="font-size:13px" id="endNote">추신: 김반장님은 아직 테이블에서 자고 있다.</p>
+  <div class="stats"><div><b id="endTime">00:00</b><span>걸린 시간</span></div><div><b id="endClicks">0</b><span>쓸데없는 짓</span></div><div><b id="endRank">-</b><span>칭호</span></div></div>
+  <button class="btn green" id="againBtn">한 잔 더 (다시 하기)</button>
+</div><svg class="hero" id="endHero" viewBox="0 0 220 420" aria-label="탈출한 아재"></svg></div></div>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const FACE = $('#faceSrc').src;
+$('#avatar').style.backgroundImage = `url(${FACE})`;
+
+const KEY = 'ajae-escape-v1';
+const fresh = () => ({ started:false, ended:false, elapsed:0, view:'h_e', inv:[], sel:null, f:{}, junk:0, said:{}, kd:[0,0,0,0], gd:[0,0,0,0] });
+let S = fresh();
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(fresh(), JSON.parse(r)); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+
+let ac;
+function tone(fs, dur=.12, type='square', gap=.08){ try { ac = ac || new (window.AudioContext||window.webkitAudioContext)(); fs.forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+i*gap; o.type=type; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.07,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+dur+.02); }); } catch(e) {} }
+const sfx = { get:()=>tone([660,990],.12), ok:()=>tone([523,659,784,1047],.14), no:()=>tone([200,150],.18,'sawtooth',.12), step:()=>tone([300,420],.06,'sine',.05), beep:()=>tone([1200],.05), alarm:()=>tone([880,660,880,660,880,660],.12,'square',.13), clink:()=>tone([2093,2637],.12,'sine',.05), bark:()=>tone([300,240],.12,'sawtooth',.14), win:()=>tone([523,659,784,1047,784,1047,1319],.16) };
+
+const ITEMS = {
+  glass:{ e:'🥃', n:'소주잔', d:'계산대에 쌓여 있던 소주잔. 이 가게의 기본 장비.' },
+  soju:{ e:'🍾', n:'소주 한 병', d:'술 냉장고에서 꺼낸 초록병. 아재는 이미 충분히 마셨다.' },
+  shot:{ e:'🥂', n:'소주 한 잔', d:'잔에 찰랑찰랑 채운 소주. 누군가에게 바칠 제물.' },
+  phone:{ e:'📱', n:'김반장 휴대폰', d:'잠겨 있지만 알람 설정 화면은 열려 있다. “주간조 06:00”' },
+  hangover:{ e:'🧃', n:'숙취해소제', d:'편의점 1+1으로 산 듯한 숙취해소제. 누군가를 깨울 수 있다.' },
+  raw:{ e:'🥩', n:'생 닭똥집', d:'아직 안 익힌 닭똥집. 이대로는 아무도 안 먹는다.' },
+  gizzard:{ e:'🍢', n:'닭똥집 볶음', d:'고소한 냄새. 사람이든 개든 홀릴 수 있다.' },
+  skey:{ e:'🗝️', n:'창고 열쇠', d:'사장님 허리춤에서 나온 열쇠. 꼬리표에 “창고”.' },
+  ticket:{ e:'🎫', n:'통근버스 승차권', d:'작업복 주머니에서 나온 승차권. “06:00 정문 출발”.' },
+};
+const COMBOS = { 'glass+soju':'shot' };
+const has = id => S.inv.includes(id);
+function give(id){ if (!has(id)) { S.inv.push(id); sfx.get(); toast(`${ITEMS[id].e} ${ITEMS[id].n} 획득!`); } save(); renderBag(); }
+function take(id){ S.inv = S.inv.filter(x=>x!==id); if (S.sel===id) S.sel=null; save(); renderBag(); }
+
+let typing;
+function say(t){ const el=$('#line'); clearInterval(typing); el.textContent=''; let i=0; const c=[...t]; typing=setInterval(()=>{ el.textContent+=c[i++]||''; if(i>=c.length) clearInterval(typing); },22); }
+let tt; function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),1800); }
+function cycle(key, lines){ S.said[key] = ((S.said[key] ?? -1) + 1) % lines.length; S.junk++; save(); say(lines[S.said[key]]); }
+const shakeStage = () => { sfx.no(); const st=$('#stage'); st.classList.remove('shake'); void st.offsetWidth; st.classList.add('shake'); };
+
+/* ---------- drawing helpers ---------- */
+const L = 'stroke="#231a12" stroke-width="4" stroke-linejoin="round"';
+const hs = (id, label, inner) => `<g class="hs" data-hs="${id}" role="button" tabindex="0" aria-label="${label}">${inner}</g>`;
+const T = (x,y,t,size=20,fill='#231a12',extra='') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Black Han Sans,sans-serif" font-size="${size}" fill="${fill}" ${extra}>${t}</text>`;
+const hit = (x,y,w,h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>`;
+const close = (bg, inner) => `<rect width="1000" height="600" fill="${bg}"/>${inner}`;
+const hall = inner => `<rect width="1000" height="600" fill="#e8d9a8"/><rect width="1000" height="230" fill="#d9c58c"/>
+  ${[...Array(26)].map((_,i)=>`<rect x="${i*40}" y="230" width="40" height="220" fill="${i%2?'#cfe3c8':'#bcd8b4'}" stroke="#9cbf93" stroke-width="2"/>`).join('')}
+  <rect y="450" width="1000" height="150" fill="#8a6a4a"/><path d="M0 450H1000" ${L}/>
+  <rect x="300" y="18" width="400" height="14" rx="6" fill="#fff"/><rect x="300" y="18" width="400" height="14" rx="6" fill="none" stroke="#231a12" stroke-width="3"/>${inner}`;
+const kitchen = inner => `<rect width="1000" height="600" fill="#f2f0e8"/>${[...Array(25)].map((_,i)=>[...Array(12)].map((_,j)=>`<rect x="${i*40}" y="${j*40}" width="40" height="40" fill="none" stroke="#d8d3c4" stroke-width="2"/>`).join('')).join('')}<rect y="460" width="1000" height="140" fill="#9aa39a"/><path d="M0 460H1000" ${L}/>${inner}`;
+const wc = inner => `<rect width="1000" height="600" fill="#bfe0e6"/>${[...Array(25)].map((_,i)=>`<path d="M${i*40} 0V460" stroke="#a5ccd3" stroke-width="2"/>`).join('')}<rect y="460" width="1000" height="140" fill="#e6e6e6"/>${[...Array(25)].map((_,i)=>`<rect x="${i*40}" y="${460+(i%2)*35}" width="40" height="35" fill="#cfcfcf"/>`).join('')}<path d="M0 460H1000" ${L}/>${inner}`;
+const store = inner => `<rect width="1000" height="600" fill="#9c8f7a"/>${[...Array(10)].map((_,i)=>`<path d="M0 ${i*46}H1000" stroke="#8a7d68" stroke-width="3"/>`).join('')}<rect y="460" width="1000" height="140" fill="#6e6a62"/><path d="M0 460H1000" ${L}/>${inner}`;
+
+/* the hero: real face on a cartoon body (tank top, shorts, slippers) */
+function ajae(x, y, s=1, flip=false){
+  return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">
+    <path d="M-62 150q-10 90 6 150h30l6-110M62 150q10 90-6 150h-30l-6-110" fill="#e4a982" ${L}/>
+    <path d="M-48 120h96l14 120h-124z" fill="#2f3346" ${L}/><path d="M-30 120q30 40 60 0" fill="#e4a982" ${L}/>
+    <path d="M-58 236h116l6 70h-54l-6-30-6 30h-62z" fill="#8c8c8c" ${L}/>
+    <path d="M-50 306v60M50 306v60" stroke="#e4a982" stroke-width="22" stroke-linecap="round"/><path d="M-50 306v60M50 306v60" stroke="#231a12" stroke-width="2" opacity="0"/>
+    <rect x="-74" y="364" width="50" height="18" rx="8" fill="#2f6fd6" ${L}/><rect x="24" y="364" width="50" height="18" rx="8" fill="#2f6fd6" ${L}/>
+    <rect x="-14" y="96" width="28" height="30" fill="#e4a982"/>
+    <image href="${FACE}" x="-62" y="-30" width="124" height="${124*303/200}"/>
+  </g>`;
+}
+function drunk(x, y, o={}){
+  const shirt = o.shirt || '#3b6cb0', face = '#f0b090';
+  const eyes = o.sleep ? `<path d="M-18 -4q6 5 12 0M6 -4q6 5 12 0" stroke="#231a12" stroke-width="3" fill="none"/>` : `<path d="M-18 -6l10 4M8 -2l10-4" stroke="#231a12" stroke-width="3"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${o.tilt||0})">
+    <path d="M-50 60q0-28 50-28t50 28v90h-100z" fill="${shirt}" ${L}/>${o.vest ? `<path d="M-50 70h100" stroke="#f2b632" stroke-width="10"/>` : ''}
+    <circle cx="0" cy="0" r="38" fill="${face}" ${L}/><ellipse cx="-22" cy="12" rx="9" ry="6" fill="#e8584a" opacity=".7"/><ellipse cx="22" cy="12" rx="9" ry="6" fill="#e8584a" opacity=".7"/>${eyes}
+    <path d="M-10 20q10 ${o.sleep?4:8} 20 0" stroke="#231a12" stroke-width="3" fill="none"/>
+    ${o.band ? `<path d="M-38 -14q38-16 76 0" stroke="#e63b2e" stroke-width="9" fill="none"/><path d="M36 -14l16 10" stroke="#e63b2e" stroke-width="7"/>` : ''}
+    ${o.hair ? `<path d="M-34 -18q34-36 68 0" fill="#3a2a1a" ${L}/>` : ''}
+    ${o.sleep ? T(54,-40,'zZ',24) : ''}</g>`;
+}
+const sojuBottle = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 0h20v20l8 14v66h-36v-66l8-14z" fill="#3fae6a" ${L}/><rect x="-12" y="48" width="24" height="26" fill="#e8f6ea" stroke="#231a12" stroke-width="2"/></g>`;
+const plasticStool = (x,y) => `<g><rect x="${x-28}" y="${y}" width="56" height="12" rx="4" fill="#e63b2e" ${L}/><path d="M${x-22} ${y+12}l-6 50M${x+22} ${y+12}l6 50" stroke="#e63b2e" stroke-width="10"/></g>`;
+function figure(svgEl){ svgEl.innerHTML = ajae(110, 70, 1); }
+
+const VIEWS = {
+  /* ===== 홀 ===== */
+  h_e:{ place:'홀 · 김반장 테이블', l:'h_n', r:'h_s', draw:() => hall(`
+    <rect x="590" y="70" width="260" height="70" rx="6" fill="#e63b2e" ${L}/>${T(720,118,'안전 제일 · 무재해 1000일',22,'#fff7d6')}
+    ${hs('kim','김반장',`${hit(250,150,220,300)}${drunk(360, 260, { shirt:'#3b6cb0', vest:true, sleep:S.f.kim, tilt:S.f.kim?24:-6, hair:true })}`)}
+    <rect x="230" y="340" width="420" height="24" fill="#c9a06a" ${L}/><path d="M250 364v86M630 364v86" stroke="#231a12" stroke-width="10"/>
+    ${sojuBottle(470,240)}${sojuBottle(520,250)}${sojuBottle(570,236,1.05)}<ellipse cx="420" cy="336" rx="40" ry="10" fill="#c0392b" ${L}/>
+    ${S.f.phone ? '' : hs('phone','테이블 위 휴대폰',`${hit(600,300,60,44)}<rect x="606" y="318" width="44" height="22" rx="4" fill="#231a12" transform="rotate(-8 628 329)"/>`)}
+    ${plasticStool(320,450)}${plasticStool(560,450)}`) },
+  h_s:{ place:'홀 · 계산대', l:'h_e', r:'h_w', draw:() => hall(`
+    ${hs('menu','메뉴판',`<rect x="80" y="40" width="300" height="200" rx="6" fill="#231a12" ${L}/>${T(230,80,'메 뉴',26,'#f2b632')}${T(230,118,'소주 4,000 · 맥주 4,500',18,'#fff7d6')}${T(230,148,'닭똥집 13,000',18,'#fff7d6')}${T(230,196,'☎ 031-555-1004',20,'#7fe0a0')}`)}
+    ${hs('counter','계산대',`<rect x="440" y="250" width="420" height="200" fill="#a8743f" ${L}/><rect x="440" y="230" width="420" height="24" fill="#c9a06a" ${L}/><rect x="760" y="180" width="80" height="54" rx="6" fill="#555" ${L}/><rect x="770" y="190" width="60" height="18" fill="#7fe0a0"/>
+      ${S.f.glass ? '' : [0,1,2].map(i=>`<path d="M${520+i*26} 230l-5-34h22l-5 34z" fill="#e8f6f8" ${L}/>`).join('')}`)}
+    ${hs('choi','최주임',`${hit(150,240,200,220)}${drunk(250, 320, { shirt:'#f2f2f2', band:true, tilt:8 })}<path d="M284 330l40-30" stroke="#231a12" stroke-width="8"/><circle cx="330" cy="296" r="12" fill="#888" ${L}/>${T(360,260,'♪',36,'#e63b2e')}${T(390,300,'♬',30,'#e63b2e')}`)}`) },
+  h_w:{ place:'홀 · 주방 쪽', l:'h_s', r:'h_n', draw:() => hall(`
+    ${hs('bfridge','술 냉장고',`<rect x="60" y="90" width="200" height="360" rx="8" fill="#2f8f5b" ${L}/><rect x="78" y="110" width="164" height="300" fill="#bfe8d0" ${L}/>
+      ${[0,1,2].map(r=>[0,1,2,3].map(c=>sojuBottle(100+c*40,128+r*94,.62)).join('')).join('')}${T(160,440,'참 이 슬 이',16,'#fff7d6')}`)}
+    ${hs('kdoor','주방 문',`<rect x="440" y="110" width="200" height="340" fill="${S.f.park ? '#fff3c2' : '#7a8a7a'}" ${L}/><rect x="460" y="130" width="160" height="40" fill="#fff" ${L}/>${T(540,160,S.f.park?'주방 →':'주 방',24)}`)}
+    ${S.f.park ? '' : hs('park','박씨',`${hit(380,330,320,130)}${plasticStool(430,430)}${plasticStool(530,430)}${plasticStool(630,430)}${drunk(540, 380, { shirt:'#7a7a7a', sleep:true, tilt:-80 })}`)}
+    ${hs('tv','TV',`<rect x="720" y="60" width="220" height="140" rx="10" fill="#231a12" ${L}/><rect x="732" y="72" width="196" height="116" fill="#3fae6a"/>${T(830,130,'야구 재방송',20,'#fff')}${T(830,162,'9회말 2아웃',16,'#f2b632')}`)}`) },
+  h_n:{ place:'홀 · 출입구', l:'h_w', r:'h_e', draw:() => hall(`
+    ${hs('shutter','셔터 내려간 출입문',`<rect x="120" y="70" width="400" height="380" fill="#b8b8b8" ${L}/>${[...Array(18)].map((_,i)=>`<path d="M120 ${90+i*20}H520" stroke="#8a8a8a" stroke-width="4"/>`).join('')}
+      <rect x="250" y="200" width="140" height="90" fill="#fff7d6" stroke="#231a12" stroke-width="3" transform="rotate(-4 320 245)"/>${T(320,236,'영업 끝',22,'#e63b2e','transform="rotate(-4 320 245)"')}${T(320,268,'뒷문 이용 바람',16,'#231a12','transform="rotate(-4 320 245)"')}`)}
+    ${hs('wcdoor','화장실 문',`<rect x="620" y="130" width="170" height="320" fill="#5aa0b8" ${L}/><circle cx="705" cy="200" r="28" fill="#fff" ${L}/>${T(705,210,'WC',22)}<circle cx="770" cy="300" r="8" fill="#f2b632" ${L}/>`)}
+    ${hs('umbrella','우산꽂이',`<rect x="840" y="360" width="60" height="90" fill="#555" ${L}/><path d="M850 360l-14-100M870 360l4-110M888 360l18-96" stroke="#231a12" stroke-width="6"/>`)}`) },
+  c_counter:{ place:'계산대', back:'h_s', draw:() => close('#c9a06a', `
+    <rect x="80" y="380" width="840" height="40" fill="#a8743f" ${L}/>
+    ${S.f.glass ? '' : hs('glass','소주잔 탑',`${[[300,0],[340,0],[380,0],[320,-56],[360,-56],[340,-112]].map(([x,dy])=>`<path d="M${x-20} ${380+dy}l-6-52h52l-6 52z" fill="#e8f6f8" ${L}/>`).join('')}`)}
+    ${hs('calc','계산기',`<rect x="560" y="250" width="140" height="130" rx="10" fill="#555" ${L}/><rect x="574" y="262" width="112" height="30" fill="#7fe0a0"/>${T(630,286,'4,000×37',18)}`)}
+    ${hs('candy','박하사탕 바구니',`<ellipse cx="800" cy="360" rx="70" ry="24" fill="#c98a4a" ${L}/>${[0,1,2,3].map(i=>`<circle cx="${760+i*26}" cy="346" r="10" fill="#fff" ${L}/>`).join('')}`)}`) },
+  c_menu:{ place:'메뉴판', back:'h_s', draw:() => close('#3a2a1a', `<rect x="160" y="40" width="680" height="520" rx="10" fill="#231a12" ${L}/>
+    ${T(500,110,'삼교대 호프 메뉴',44,'#f2b632')}
+    ${[['소주','4,000'],['맥주','4,500'],['닭똥집 볶음','13,000'],['계란말이','9,000'],['두부김치','11,000']].map(([a,b],i)=>`${T(330,180+i*52,a,30,'#fff7d6')}${T(680,180+i*52,b,30,'#fff7d6')}`).join('')}
+    ${T(500,470,'외상 사절 (김반장 제외)',22,'#e63b2e')}${T(500,525,'배달 ☎ 031-555-1004',30,'#7fe0a0')}`) },
+  c_bfridge:{ place:'술 냉장고 안', back:'h_w', draw:() => close('#bfe8d0', `
+    <path d="M120 200H880M120 400H880" stroke="#fff" stroke-width="10"/>
+    ${S.f.soju ? '' : hs('soju','소주',`${hit(150,60,280,150)}${[0,1,2,3,4].map(i=>sojuBottle(180+i*55,88,1)).join('')}`)}
+    ${hs('beer','맥주',`${hit(500,60,300,150)}${[0,1,2,3].map(i=>`<rect x="${520+i*65}" y="90" width="44" height="100" rx="10" fill="#c98a2a" ${L}/>`).join('')}`)}
+    ${hs('cider','사이다',`${hit(200,260,560,140)}${[0,1,2,3,4,5,6].map(i=>`<rect x="${220+i*75}" y="290" width="40" height="100" rx="8" fill="#9fd7ff" ${L}/>`).join('')}`)}`) },
+
+  /* ===== 주방 ===== */
+  k_n:{ place:'주방 · 화구', l:'k_w', r:'k_e', draw:() => kitchen(`
+    ${hs('backHall2','홀로 가는 문',`<rect x="40" y="150" width="170" height="310" fill="#fff3c2" ${L}/>${T(125,310,'← 홀',28)}`)}
+    ${hs('stove','가스레인지',`<rect x="260" y="300" width="480" height="160" fill="#c8c8c8" ${L}/><rect x="260" y="280" width="480" height="24" fill="#888" ${L}/><ellipse cx="500" cy="276" rx="130" ry="26" fill="#333" ${L}/>${S.f.fire ? '<path d="M420 300q20-40 40 0q20-40 40 0q20-40 40 0q20-40 40 0" fill="#3b8cff" opacity=".8"/>' : ''}`)}
+    <rect x="360" y="40" width="280" height="120" fill="#bdbdbd" ${L}/>${[0,1,2,3].map(i=>`<path d="M380 ${70+i*22}H620" stroke="#888" stroke-width="5"/>`).join('')}
+    ${hs('menuTalk','주문서',`<rect x="790" y="120" width="120" height="150" fill="#fff" ${L}/>${T(850,160,'3번 테이블',16)}${T(850,192,'똥집 추가',16)}${T(850,224,'소주 5병',16)}${T(850,256,'(외상)',16,'#e63b2e')}`)}`) },
+  k_e:{ place:'주방 · 업소용 냉장고', l:'k_n', r:'k_s', draw:() => kitchen(`
+    ${hs('kfridge','업소용 냉장고',`<rect x="260" y="60" width="480" height="400" rx="10" fill="#dcdcdc" ${L}/><path d="M500 60V460" ${L}/><rect x="470" y="200" width="12" height="90" fill="#888"/><rect x="518" y="200" width="12" height="90" fill="#888"/>
+      ${S.f.kf ? '' : `<rect x="476" y="300" width="48" height="56" rx="8" fill="#f2b632" ${L}/><path d="M484 300v-20q16-20 32 0v20" fill="none" stroke="#231a12" stroke-width="6"/>`}
+      <rect x="300" y="90" width="120" height="70" fill="#fff7d6" stroke="#231a12" stroke-width="3" transform="rotate(-5 360 125)"/>${T(360,120,'비번 = 가게',15,'#231a12','transform="rotate(-5 360 125)"')}${T(360,144,'전화 뒷자리',15,'#231a12','transform="rotate(-5 360 125)"')}`)}`) },
+  k_s:{ place:'주방 · 뒷문', l:'k_e', r:'k_w', draw:() => kitchen(`
+    ${hs('sdoor','창고 문',`<rect x="380" y="90" width="240" height="370" fill="${S.f.sdoor ? '#fff3c2' : '#8a6a4a'}" ${L}/><rect x="400" y="110" width="200" height="44" fill="#fff" ${L}/>${T(500,142,S.f.sdoor?'창고 →':'창 고',26)}${S.f.sdoor ? '' : `<circle cx="590" cy="290" r="12" fill="#f2b632" ${L}/>`}`)}
+    ${hs('broom','빗자루',`<path d="M200 460L240 160" stroke="#c98a4a" stroke-width="10"/><path d="M180 460l20-70h60l-10 70z" fill="#e8c06a" ${L}/>`)}`) },
+  k_w:{ place:'주방 · 평상', l:'k_s', r:'k_n', draw:() => kitchen(`
+    <rect x="80" y="330" width="560" height="40" fill="#c9a06a" ${L}/><path d="M100 370v90M620 370v90" stroke="#231a12" stroke-width="12"/>
+    ${hs('boss','사장님',`${hit(120,200,500,140)}${S.f.boss ? `${T(360,300,'(사장님은 다시 잠들었다)',22)}` : `<g transform="translate(360 300) rotate(-90)">${drunk(0,0,{ shirt:'#e63b2e', sleep:true })}</g><rect x="420" y="300" width="160" height="40" rx="10" fill="#fff" ${L}/><rect x="300" y="318" width="40" height="10" fill="#f2b632"/>${T(560,230,'드르렁~',26)}`}`)}
+    ${hs('sink','싱크대',`<rect x="690" y="280" width="260" height="180" fill="#c8c8c8" ${L}/>${[0,1,2,3,4].map(i=>`<ellipse cx="820" cy="${270-i*16}" rx="70" ry="12" fill="#fff" ${L}/>`).join('')}`)}`) },
+  c_kfridge:{ place:'업소용 냉장고', back:'k_e', draw:() => S.f.kf ? close('#eaf2f2', `
+      <path d="M120 220H880M120 420H880" stroke="#fff" stroke-width="10"/>
+      ${S.f.hang ? '' : hs('hang','숙취해소제',`${hit(160,90,260,120)}${[0,1,2].map(i=>`<rect x="${180+i*80}" y="110" width="50" height="96" rx="10" fill="#f2b632" ${L}/>`).join('')}`)}
+      ${S.f.raw ? '' : hs('rawG','생 닭똥집',`<rect x="520" y="130" width="220" height="80" rx="10" fill="#f6c0b0" ${L}/>${T(630,182,'닭똥집 (생)',22)}`)}
+      ${hs('makgeolli','막걸리',`${hit(200,300,560,120)}${[0,1,2,3,4].map(i=>`<rect x="${220+i*110}" y="310" width="60" height="100" rx="8" fill="#fff" ${L}/>`).join('')}`)}`)
+    : close('#dcdcdc', `<rect x="300" y="60" width="400" height="460" rx="20" fill="#f2b632" ${L}/>
+      ${[0,1,2,3].map(i=>hs('kd:'+i,(i+1)+'번째 숫자',`<rect x="${340+i*85}" y="180" width="70" height="120" rx="10" fill="#fff" ${L}/>${T(375+i*85,262,S.kd[i],60)}`)).join('')}
+      ${hs('kfopen','자물쇠 당기기',`<rect x="400" y="360" width="200" height="70" rx="14" fill="#fff" ${L}/>${T(500,408,'철컥!',32)}`)}`) },
+  c_stove:{ place:'가스레인지', back:'k_n', draw:() => close('#c8c8c8', `
+    <rect x="120" y="360" width="760" height="200" fill="#bdbdbd" ${L}/>
+    ${hs('pan','프라이팬',`<ellipse cx="460" cy="320" rx="230" ry="60" fill="#333" ${L}/><path d="M690 320h200" stroke="#231a12" stroke-width="24" stroke-linecap="round"/>${S.f.cooked && !S.f.gizzard ? [0,1,2,3,4,5].map(i=>`<circle cx="${370+i*36}" cy="${312+(i%2)*10}" r="14" fill="#a8541a" ${L}/>`).join('') : ''}`)}
+    ${S.f.fire ? '<path d="M300 380q30-60 60 0q30-60 60 0q30-60 60 0q30-60 60 0q30-60 60 0" fill="#3b8cff" opacity=".85"/>' : ''}
+    ${hs('knob','가스 손잡이',`<circle cx="800" cy="470" r="44" fill="#fff" ${L}/><path d="M800 470l${S.f.fire?30:0} ${S.f.fire?-30:-40}" stroke="#e63b2e" stroke-width="10" stroke-linecap="round"/>`)}`) },
+
+  /* ===== 화장실 ===== */
+  t_n:{ place:'화장실 · 세면대', l:'t_w', r:'t_e', draw:() => wc(`
+    ${hs('mirrorT','거울',`<rect x="370" y="60" width="260" height="230" rx="10" fill="#e8f6fa" ${L}/>${S.f.steam ? '<rect x="380" y="70" width="240" height="210" fill="#fff" opacity=".6"/>' : ''}`)}
+    ${hs('basin','세면대',`<path d="M360 330h280l-30 70h-220z" fill="#fff" ${L}/><path d="M500 300v30" stroke="#888" stroke-width="10"/>`)}
+    <rect x="720" y="230" width="90" height="120" fill="#fff" ${L}/>${T(765,300,'금연',24,'#e63b2e')}`) },
+  t_e:{ place:'화장실 · 칸', l:'t_n', r:'t_s', draw:() => wc(`
+    ${hs('stall','화장실 칸',`<rect x="300" y="80" width="400" height="380" fill="#e6c36a" ${L}/><circle cx="660" cy="280" r="12" fill="${S.f.park ? '#e63b2e' : '#3fae6a'}" ${L}/>${T(500,160,S.f.park ? '사용 중' : '비어 있음',30)}${S.f.park ? T(560,420,'드르렁… 쿨…',28) : ''}`)}`) },
+  t_s:{ place:'화장실 · 낙서 벽', l:'t_e', r:'t_w', draw:() => wc(`
+    ${hs('graffiti','낙서',`<rect x="140" y="80" width="720" height="340" fill="#fff" opacity=".35"/>
+      ${T(320,150,'김반장 = 술고래',30,'#e63b2e','transform="rotate(-6 320 150)"')}${T(660,190,'2교대 → 3교대 반대!!',26,'#231a12','transform="rotate(4 660 190)"')}
+      ${T(400,280,'거울에 김 서리면 비밀이 보인다',26,'#2f6fd6','transform="rotate(-2 400 280)"')}${T(700,360,'여기 왔다 감 - 박씨',24,'#231a12','transform="rotate(8 700 360)"')}`)}`) },
+  t_w:{ place:'화장실 · 문', l:'t_s', r:'t_n', draw:() => wc(`
+    ${hs('backHall','홀로 나가는 문',`<rect x="380" y="110" width="220" height="350" fill="#5aa0b8" ${L}/>${T(490,280,'← 홀',30,'#fff')}`)}
+    ${hs('tp','휴지걸이',`<rect x="700" y="260" width="90" height="40" rx="6" fill="#ccc" ${L}/><rect x="716" y="300" width="58" height="12" fill="#fff" ${L}/>`)}
+    ${hs('fan','환풍기',`<circle cx="220" cy="140" r="60" fill="#ddd" ${L}/>${[0,60,120,180,240,300].map(a=>`<path d="M220 140l50 0" stroke="#888" stroke-width="10" transform="rotate(${a} 220 140)"/>`).join('')}`)}`) },
+  c_mirror:{ place:'거울', back:'t_n', draw:() => close('#bfe0e6', `
+    <rect x="180" y="30" width="640" height="420" rx="16" fill="#e8f6fa" ${L}/>
+    ${hs('reflect','거울 속 아재',`<g clip-path="inset(0)">${ajae(500, 90, .95)}</g>`)}
+    ${S.f.steam ? `<rect x="190" y="40" width="620" height="400" fill="#fff" opacity=".7"/>${T(500,200,'0614',120,'#5a7a85','font-style="italic"')}${T(500,290,'사장님 생일 ♥ (축하 금지)',34,'#5a7a85')}` : ''}
+    ${hs('faucet','수도꼭지 (온수)',`<rect x="440" y="470" width="120" height="40" rx="10" fill="#c0c0c0" ${L}/><circle cx="560" cy="490" r="26" fill="#e63b2e" ${L}/>${T(560,498,'온',20,'#fff')}`)}`) },
+
+  /* ===== 창고 ===== */
+  s_n:{ place:'창고 · 뒷마당 철문', l:'s_w', r:'s_e', draw:() => store(`
+    ${hs('gate','뒷마당 철문',`<rect x="300" y="70" width="400" height="390" fill="${S.f.gate ? '#20304a' : '#5a6270'}" ${L}/>${S.f.gate ? `<circle cx="600" cy="150" r="30" fill="#fff7c2"/>${T(500,300,'새벽 공기!',40,'#fff7d6')}` : [...Array(9)].map((_,i)=>`<path d="M${330+i*42} 70V460" stroke="#3a404a" stroke-width="8"/>`).join('') + `<rect x="470" y="250" width="60" height="70" rx="10" fill="#f2b632" ${L}/>`}`)}
+    ${hs('dog','대박이',`${hit(700,280,240,180)}<ellipse cx="820" cy="420" rx="80" ry="40" fill="#f4e2c0" ${L}/><circle cx="760" cy="360" r="44" fill="#f4e2c0" ${L}/><path d="M728 330l-10-38 30 18M788 324l14-36 10 34" fill="#f4e2c0" ${L}/>
+      ${S.f.dog ? `<path d="M740 356q6 5 12 0M766 356q6 5 12 0" stroke="#231a12" stroke-width="3" fill="none"/><path d="M900 410q40-40 30-70" stroke="#231a12" stroke-width="10" fill="none" stroke-linecap="round"/>${T(880,300,'♥',40,'#e63b2e')}` : `<circle cx="746" cy="354" r="6" fill="#231a12"/><circle cx="774" cy="354" r="6" fill="#231a12"/><path d="M748 384q12 10 24 0" stroke="#231a12" stroke-width="4" fill="#e63b2e"/>${T(680,300,'왈!!',34,'#e63b2e')}`}
+      <path d="M700 440l-120 10" stroke="#888" stroke-width="5" stroke-dasharray="8 6"/>`)}`) },
+  s_e:{ place:'창고 · 맥주 박스', l:'s_n', r:'s_s', draw:() => store(`
+    ${hs('crates','맥주 박스 탑',`${[0,1,2,3,4].map(r=>[0,1,2].map(c=>`<rect x="${300+c*140+(r%2)*20}" y="${380-r*70}" width="130" height="70" fill="${(r+c)%2?'#2f8f5b':'#e8b12a'}" ${L}/>`).join('')).join('')}`)}
+    ${hs('forklift','파렛트',`<rect x="80" y="420" width="160" height="30" fill="#c9a06a" ${L}/><rect x="80" y="450" width="20" height="10" fill="#231a12"/><rect x="220" y="450" width="20" height="10" fill="#231a12"/>`)}`) },
+  s_s:{ place:'창고 · 작업복 걸이', l:'s_e', r:'s_w', draw:() => store(`
+    <path d="M200 100H800" stroke="#231a12" stroke-width="10"/>
+    ${hs('coats','작업복',`${hit(220,100,560,330)}${[0,1,2].map(i=>`<path d="M${260+i*180} 110l-50 40 20 270h120l20-270-50-40z" fill="${['#3b6cb0','#5a7a5a','#3b6cb0'][i]}" ${L}/><path d="M${230+i*180} 180h120" stroke="#f2b632" stroke-width="10"/>`).join('')}`)}
+    ${hs('helmet','안전모',`<path d="M840 440q0-60 60-60t60 60z" fill="#f2b632" ${L}/>`)}`) },
+  s_w:{ place:'창고 · 주방 문', l:'s_s', r:'s_n', draw:() => store(`
+    ${hs('backKitchen','주방으로 가는 문',`<rect x="380" y="100" width="240" height="360" fill="#fff3c2" ${L}/>${T(500,290,'← 주방',30)}`)}
+    ${hs('sacks','쌀 포대',`<path d="M120 460q-20-90 30-110h80q50 20 30 110z" fill="#efe6d0" ${L}/>${T(190,420,'쌀 20kg',18)}`)}`) },
+  c_gate:{ place:'철문 번호 자물쇠', back:'s_n', draw:() => close('#5a6270', `<rect x="300" y="60" width="400" height="460" rx="20" fill="#f2b632" ${L}/>
+    ${[0,1,2,3].map(i=>hs('gd:'+i,(i+1)+'번째 숫자',`<rect x="${340+i*85}" y="180" width="70" height="120" rx="10" fill="#fff" ${L}/>${T(375+i*85,262,S.gd[i],60)}`)).join('')}
+    ${hs('gopen','자물쇠 당기기',`<rect x="400" y="360" width="200" height="70" rx="14" fill="#fff" ${L}/>${T(500,408,'철컥!',32)}`)}`) },
+  c_coats:{ place:'작업복 주머니', back:'s_s', draw:() => close('#3b6cb0', `
+    ${hs('pocket','작업복 주머니',`<rect x="300" y="160" width="400" height="300" rx="20" fill="#2f5a96" ${L}/><path d="M300 220h400" ${L}/>${S.f.ticket ? '' : `<rect x="420" y="120" width="160" height="80" fill="#fff7d6" ${L} transform="rotate(-8 500 160)"/>`}`)}
+    ${T(500,540,'이름표: 김○○ (생산2팀)',26,'#fff7d6')}`) },
+};
+
+/* ---------- render ---------- */
+function render(anim){
+  const v = VIEWS[S.view];
+  const svg = $('#scene'); svg.innerHTML = v.draw(); svg.setAttribute('aria-label', v.place);
+  if (anim) { svg.classList.remove('fade'); void svg.getBoundingClientRect(); svg.classList.add('fade'); }
+  $('#place').textContent = v.place;
+  $('#navL').hidden = !v.l; $('#navR').hidden = !v.r; $('#navB').hidden = !v.back;
+}
+function goView(id){ S.view = id; save(); sfx.step(); render(true); }
+$('#navL').onclick = () => goView(VIEWS[S.view].l);
+$('#navR').onclick = () => goView(VIEWS[S.view].r);
+$('#navB').onclick = () => goView(VIEWS[S.view].back);
+document.addEventListener('keydown', e => {
+  if (!$('#overlay').hidden || !S.started || S.ended) return;
+  const v = VIEWS[S.view];
+  if (e.key === 'ArrowLeft' && v.l) goView(v.l); if (e.key === 'ArrowRight' && v.r) goView(v.r); if (e.key === 'ArrowDown' && v.back) goView(v.back);
+});
+function renderBag(){
+  $('#slots').innerHTML = [0,1,2,3,4,5,6].map(i=>{ const id=S.inv[i]; return id ? `<button class="slot has${S.sel===id?' sel':''}" data-i="${id}" aria-label="${ITEMS[id].n}" title="${ITEMS[id].n}">${ITEMS[id].e}</button>` : '<span class="slot" aria-hidden="true"></span>'; }).join('');
+  $('#zoomBtn').disabled = !S.sel;
+}
+$('#slots').onclick = e => {
+  const b = e.target.closest('[data-i]'); if (!b) return; const id = b.dataset.i;
+  if (S.sel && S.sel !== id) {
+    const k = [S.sel, id].sort().join('+'), out = COMBOS[k];
+    if (out) { const a = S.sel; take(a); take(id); S.sel = null; give(out); sfx.clink(); say(`${ITEMS[a].n} + ${ITEMS[id].n} = ${ITEMS[out].e} ${ITEMS[out].n}!\n${ITEMS[out].d}`); return; }
+    S.junk++; sfx.no(); say(`${ITEMS[S.sel].n}랑 ${ITEMS[id].n}? 아재 개그로도 안 붙는다.`); S.sel = null; save(); renderBag(); return;
+  }
+  S.sel = S.sel === id ? null : id; save(); renderBag(); sfx.step();
+  if (S.sel) say(`${ITEMS[id].e} ${ITEMS[id].n}을(를) 들었다. 어디에 쓸까?`);
+};
+$('#zoomBtn').onclick = () => { if (!S.sel) return; const it = ITEMS[S.sel]; $('#modal').innerHTML = `<div class="big">${it.e}</div><h2>${it.n}</h2><p>${it.d}</p><button class="btn" data-x>닫기</button>`; $('#overlay').hidden = false; };
+$('#overlay').onclick = e => { if (e.target.id==='overlay' || e.target.closest('[data-x]')) $('#overlay').hidden = true; };
+$('#scene').addEventListener('click', e => { const g=e.target.closest('.hs'); if (g) act(g.dataset.hs); });
+$('#scene').addEventListener('keydown', e => { const g=e.target.closest('.hs'); if (g && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); act(g.dataset.hs); } });
+
+/* ---------- actions ---------- */
+const OPEN = { counter:'c_counter', menu:'c_menu', bfridge:'c_bfridge', kfridge:'c_kfridge', stove:'c_stove', mirrorT:'c_mirror', coats:'c_coats' };
+function act(id){
+  if (S.ended) return;
+  if (S.sel && useItem(S.sel, id)) return;
+  if (S.sel) { S.sel = null; renderBag(); }
+  if (OPEN[id]) return goView(OPEN[id]);
+  const [base, arg] = id.split(':');
+  const A = {
+    kim: () => S.f.kim ? cycle('kim2',['김반장님이 테이블에 얼굴을 묻고 주무신다. “…용접은… 내가… 1등…”','깨우지 말자. 깨면 3차 간다.']) : cycle('kim',['“어이! 어디 가! 한 잔 받고 가!” 반장님이 팔을 꽉 잡는다.','“내가 왕년에 용접 대회 1등이야! 앉아 봐!”','“집에 가긴 어딜 가~ 내일 쉬는 날이잖아!” (아님. 내일 주간조다.)','반장님 술잔이 비었다. 한 잔 따라 드리면 조용해지려나?']),
+    phone: () => { if (!S.f.kim) { shakeStage(); return say('휴대폰에 손을 뻗자 반장님이 “내 폰은 왜!” 하고 손등을 찰싹 때렸다. 먼저 반장님부터 재우자.'); } S.f.phone = true; give('phone'); render(); say('반장님 휴대폰을 슬쩍 빌렸다. 잠겨 있는데 알람 화면은 열려 있다. “주간조 06:00”'); },
+    choi: () => cycle('choi',['최주임이 젓가락을 마이크 삼아 트로트를 열창 중이다. 박자가 하나도 안 맞는다.','“이 노래는 내 18번이야~!” (벌써 다섯 번째)','앙코르를 요청하면 끝이 없다. 못 본 척하자.']),
+    shutter: () => cycle('sh',['셔터가 바깥에서 잠겨 있다. 쪽지에 “영업 끝. 뒷문 이용 바람”.','뒷문은 주방 쪽에 있을 텐데… 주방 문 앞이 막혀 있다.']),
+    umbrella: () => cycle('um',['우산이 세 개. 하나는 살이 다 부러졌다. 비 오는 날 누가 싸웠나 보다.']),
+    kdoor: () => S.f.park ? goView('k_n') : cycle('kd',['주방 문 앞에 박씨가 의자 세 개를 붙여 놓고 자고 있다. 지나갈 수가 없다.']),
+    park: () => cycle('park',['“음냐… 5분만… 반장님 저 퇴근…”','흔들어 봤는데 꿈쩍도 안 한다. 공장 사람을 깨우는 소리라면… 출근 알람?','박씨는 출근 알람 소리에는 자동으로 일어나는 사람이다.']),
+    tv: () => cycle('tv',['야구 재방송. 9회말 2아웃. 이미 결과를 아는데도 다들 소리를 지른다.','TV 볼륨이 최대다. 그런데도 박씨는 안 깬다.']),
+    glass: () => { S.f.glass = true; give('glass'); render(); say('소주잔 하나를 챙겼다. 이 가게의 기본 장비.'); },
+    calc: () => cycle('calc',['계산기에 “4,000×37”이 찍혀 있다. 오늘 소주가 37병…?','외상 장부를 보니 김반장님 이름이 세 페이지다.']),
+    candy: () => cycle('candy',['박하사탕을 하나 먹었다. 입안이 상쾌… 해도 소주 냄새는 안 빠진다.']),
+    soju: () => { S.f.soju = true; give('soju'); render(); say('소주 한 병 꺼냈다. 내가 마실 건 아니다. 절대.'); },
+    beer: () => cycle('beer',['맥주는 배불러서 패스.','“소맥 말아 줘!” 최주임이 멀리서 외친다. 못 들은 척.']),
+    cider: () => cycle('cider',['사이다다. 아재의 진짜 최애 음료. 하지만 지금은 탈출이 먼저.']),
+    menuTalk: () => say('주문서: “3번 테이블 똥집 추가, 소주 5병 (외상)”. 3번 테이블은 김반장님 자리다.'),
+    sdoor: () => S.f.sdoor ? goView('s_w') : say('창고 문이 잠겨 있다. 열쇠는… 사장님이 갖고 다니실 텐데.'),
+    broom: () => cycle('broom',['빗자루. 아까 최주임이 이걸로 기타 치는 시늉을 했다.']),
+    boss: () => S.f.boss ? say('사장님은 다시 꿀잠 중. 고마워요 사장님.') : cycle('boss',['사장님이 평상에서 주무신다. “…외상은 안 돼…” 잠꼬대까지 장사 중이다.','허리춤에 열쇠 꾸러미가 보인다. 깨워서 정중히 부탁해야겠다.','흔들어도 안 깬다. 해장이 필요해 보인다.']),
+    sink: () => cycle('sink',['설거지가 산더미다. 보면 안 됐다. 이제 마음이 불편하다.']),
+    knob: () => { S.f.fire = !S.f.fire; save(); render(); sfx.beep(); say(S.f.fire ? '탁탁탁 화르륵! 가스 불을 켰다.' : '가스 불을 껐다. 안전 제일, 무재해 1000일.'); },
+    pan: () => { if (S.f.cooked && !S.f.gizzard) { S.f.gizzard = true; give('gizzard'); render(); return say('닭똥집 볶음 완성! 냄새가 기가 막힌다. 먹고 싶지만 참는다.'); } say(S.f.fire ? '팬이 달궈졌다. 뭘 볶아 볼까?' : '빈 프라이팬. 불부터 켜야겠다.'); },
+    kd: () => { const i = +arg; S.kd[i] = (S.kd[i]+1)%10; sfx.beep(); save(); render(); },
+    kfopen: () => { if (S.kd.join('') === '1004') { S.f.kf = true; sfx.ok(); save(); render(); say('철컥! 1004, 천사 번호였다. 사장님 은근 귀엽다.'); } else { shakeStage(); S.junk++; say(['안 열린다. 쪽지에 “가게 전화 뒷자리”라고 했지.','가게 전화번호… 홀 메뉴판에 있었던 것 같은데.'][S.junk%2]); } },
+    hang: () => { S.f.hang = true; give('hangover'); render(); say('숙취해소제 득템. 아재도 하나 마시고 싶다.'); },
+    rawG: () => { S.f.raw = true; give('raw'); render(); say('생 닭똥집 한 팩. 날로 먹을 순 없다.'); },
+    makgeolli: () => cycle('mak',['막걸리가 줄지어 서 있다. 오늘은 참자.']),
+    mirrorT: () => goView('c_mirror'),
+    basin: () => say('세면대. 수도꼭지는 거울 쪽에서 틀 수 있겠다.'),
+    reflect: () => cycle('ref',['거울 속 아재. 민소매가 잘 어울린다.','“오늘도 수고했다, 나 자신.”','얼굴이 벌겋다. 분명 조명 탓이다.']),
+    faucet: () => { if (!S.f.steam) { S.f.steam = true; save(); render(); sfx.ok(); say('뜨거운 물을 틀었더니 거울에 김이 서리면서… 손가락으로 쓴 글씨가 나타났다! “0614”'); } else say('김이 서린 거울에 “0614 사장님 생일”. 누가 써 놓은 거지?'); },
+    stall: () => S.f.park ? cycle('st',['칸 안에서 박씨가 코를 곤다. “출근… 출근해야 하는데…”','박씨는 출근하러 뛰어오다 화장실에서 다시 잠들었다.']) : say('빈 칸이다. 들어가 볼 일은 없다.'),
+    graffiti: () => say('낙서가 가득하다. “김반장 = 술고래”, “2교대 → 3교대 반대!!”, 그리고… “거울에 김 서리면 비밀이 보인다”.'),
+    backHall: () => goView('h_n'),
+    wcdoor: () => goView('t_w'),
+    tp: () => cycle('tp',['휴지가 딱 한 칸 남았다. 이 가게의 미스터리.']),
+    fan: () => cycle('fan',['환풍기가 덜덜덜 돈다. 탈출구로 쓰기엔 아재 몸이 크다.']),
+    gate: () => { if (!S.f.gate) return goView('c_gate'); if (!S.f.dog) { sfx.bark(); shakeStage(); return say('철문은 열렸는데 대박이가 문 앞을 막고 “왈왈!” 짖는다. 사장님네 진돗개다.'); } win(); },
+    dog: () => S.f.dog ? say('대박이가 꼬리를 흔든다. 이제 친구다.') : (sfx.bark(), cycle('dog',['“왈!!” 대박이가 이빨을 보인다.','대박이는 닭똥집을 제일 좋아한다고 메뉴판 옆에… 아니, 그냥 그럴 것 같다.','배가 고파 보인다. 맛있는 냄새가 나는 걸 주면?'])),
+    gd: () => { const i = +arg; S.gd[i] = (S.gd[i]+1)%10; sfx.beep(); save(); render(); },
+    gopen: () => { if (S.gd.join('') === '0614') { S.f.gate = true; sfx.ok(); save(); say('철컥! 철문이 열렸다! 새벽 공기가 들어온다.'); setTimeout(()=>goView('s_n'), 600); } else { shakeStage(); S.junk++; say(['안 열린다. 네 자리 숫자… 어디서 봤더라?','화장실에서 뭔가 본 것 같은데.'][S.junk%2]); } },
+    crates: () => cycle('cr',['맥주 박스가 천장까지 쌓였다. 이걸 다 오늘 마신 건 아니겠지?','박스 하나를 빼면 와르르 무너질 것 같다. 젠가는 다음에.']),
+    forklift: () => cycle('fk',['빈 파렛트. 공장에서 매일 보는 거라 반갑다.']),
+    pocket: () => { if (!S.f.ticket) { S.f.ticket = true; give('ticket'); render(); say('작업복 주머니에서 통근버스 승차권이 나왔다. “06:00 정문 출발”. 챙겨 두면 좋겠다.'); } else say('주머니에 껌 종이뿐이다.'); },
+    helmet: () => cycle('hel',['안전모를 써 봤다. 안전은 술집에서도 중요하다.']),
+    backKitchen: () => goView('k_s'),
+    backHall2: () => goView('h_w'),
+    sacks: () => cycle('sack',['쌀 포대. 내일 점심 메뉴는 아마 김치찌개.']),
+  };
+  (A[base] || (() => {}))();
+}
+function useItem(item, target){
+  const done = fn => { S.sel = null; renderBag(); fn(); return true; };
+  if (item==='shot' && target==='kim') return done(() => { take('shot'); S.f.kim = true; save(); render(); sfx.clink(); say('“캬~ 역시 우리 막내가 최고야!” 원샷한 반장님이 그대로 테이블에 엎드렸다. 드르렁.'); });
+  if (item==='soju' && target==='kim') return done(() => say('병째 드리면 3차 간다. 잔에 따라서 한 잔만 드리자.'));
+  if (item==='phone' && target==='park') return done(() => { take('phone'); S.f.park = true; save(); render(); sfx.alarm(); say('“띠리리리! 주간조 06:00!” 박씨가 “지각이다!!” 외치며 벌떡 일어나 화장실로 뛰어갔다. 주방 문이 열렸다!'); });
+  if (item==='hangover' && target==='boss') return done(() => { take('hangover'); S.f.boss = true; give('skey'); render(); say('사장님이 숙취해소제를 원샷하고 반쯤 눈을 떴다. “…창고? 거기로 나가. 열쇠 가져가… 문단속 잘하고…” 그리고 다시 잠드셨다.'); });
+  if (item==='raw' && (target==='pan' || target==='stove')) return done(() => { if (!S.f.fire) { shakeStage(); return say('불이 꺼져 있다. 생으로는 못 먹는다. 가스 손잡이부터!'); } take('raw'); S.f.cooked = true; save(); if (S.view !== 'c_stove') goView('c_stove'); else render(); say('치이익~ 닭똥집이 익어 간다. 팬을 눌러서 꺼내자.'); });
+  if (item==='skey' && target==='sdoor') return done(() => { take('skey'); S.f.sdoor = true; save(); render(); sfx.ok(); say('철컥! 창고 문이 열렸다.'); });
+  if (item==='gizzard' && target==='dog') return done(() => { take('gizzard'); S.f.dog = true; save(); render(); sfx.ok(); say('대박이가 닭똥집을 순식간에 먹어 치우고 배를 보이며 드러누웠다. 이제 우리 편이다!'); });
+  if (item==='ticket') return done(() => say('승차권은 탈출하고 나서 쓰자. 06:00 정문 출발.'));
+  return false;
+}
+
+/* ---------- hints ---------- */
+function hint(){
+  const f = S.f; let t;
+  if (!f.kim) t = !has('shot') ? (has('glass') && has('soju') ? '소주잔이랑 소주를 주머니에서 합쳐 보자.' : '반장님은 한 잔 받아야 조용해진다. 잔은 계산대, 소주는 술 냉장고에.') : '소주 한 잔을 들고 반장님을 누르자.';
+  else if (!f.park) t = !has('phone') ? '반장님이 잠들었다. 테이블 위 휴대폰을 빌리자.' : '박씨는 출근 알람에 반응한다. 휴대폰을 들고 박씨를 누르자.';
+  else if (!f.boss) t = !f.kf ? '주방 업소용 냉장고 비번은 가게 전화 뒷자리. 홀 메뉴판을 보자.' : !has('hangover') ? '냉장고 안 숙취해소제를 챙기자.' : '숙취해소제를 들고 평상의 사장님을 누르자.';
+  else if (!f.sdoor) t = '창고 열쇠를 들고 주방 뒷문을 누르자.';
+  else if (!f.gate) t = '뒷마당 철문 번호는 화장실 어딘가에. 낙서에 힌트가 있다: 거울에 김을 서리게 하자.';
+  else if (!f.dog) t = !f.raw ? '대박이는 닭똥집에 약하다. 주방 냉장고에 생 닭똥집이 있었다.' : !f.gizzard ? '가스 불을 켜고, 생 닭똥집을 들고 프라이팬을 누르고, 다시 팬을 눌러 꺼내자.' : '닭똥집 볶음을 들고 대박이를 누르자.';
+  else t = '철문으로 나가자!';
+  S.junk++; save(); say('(혼잣말) ' + t);
+}
+$('#hintBtn').onclick = () => { if (S.started && !S.ended) hint(); };
+
+/* ---------- flow ---------- */
+const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+setInterval(() => { if (S.started && !S.ended && !document.hidden) { S.elapsed++; $('#timer').textContent = fmt(S.elapsed); if (S.elapsed%5===0) save(); } }, 1000);
+function win(){
+  S.ended = true; save(); sfx.win();
+  $('#endTime').textContent = fmt(S.elapsed); $('#endClicks').textContent = S.junk;
+  $('#endRank').textContent = S.elapsed < 420 ? '칼퇴의 신' : S.junk > 35 ? '프로 참견러' : S.elapsed < 1200 ? '성실한 주간조' : '만년 야간조';
+  $('#endNote').textContent = has('ticket') ? '추신: 통근버스 승차권 덕분에 06:00 버스도 탔다. 김반장님은 아직 테이블에서 자고 있다.' : '추신: 통근버스 승차권을 못 챙겨서 공장까지 걸어갔다. 김반장님은 아직 테이블에서 자고 있다.';
+  $('#ending').hidden = false;
+}
+function restart(){ S = fresh(); S.started = true; save(); boot(); say('…다시 홀이다. 반장님이 또 잔을 내민다.'); }
+$('#againBtn').onclick = () => { $('#ending').hidden = true; restart(); };
+let arm = false;
+$('#resetBtn').onclick = () => { if (!arm) { arm = true; $('#resetBtn').textContent = '진짜?'; setTimeout(()=>{ arm=false; $('#resetBtn').textContent='처음부터'; },3000); return; } arm=false; $('#resetBtn').textContent='처음부터'; $('#overlay').hidden = true; restart(); };
+$('#startBtn').onclick = () => { S.started = true; save(); $('#intro').hidden = true; sfx.ok(); say('으… 새벽 2시. 반장님이 또 잔을 들고 계신다. 조용히 빠져나가자. ◀ ▶ 로 둘러보자.'); };
+figure($('#introHero')); figure($('#endHero'));
+function boot(){ render(); renderBag(); $('#timer').textContent = fmt(S.elapsed); $('#intro').hidden = S.started; $('#ending').hidden = !S.ended; if (S.ended) win(); }
+boot();
+if (S.started && !S.ended) say('다시 왔다. 하던 데서 계속하자.'); else if (!S.started) say('…여기가 어디지? 아, 삼교대 호프.');
+})();
+</script>
+</body>
+</html>
