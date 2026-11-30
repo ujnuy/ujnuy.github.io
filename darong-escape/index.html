@@ -129,14 +129,14 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 <div class="overlay" id="overlay" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 <div class="screen" id="intro" hidden><div class="inner"><div>
   <h2>출근해야 하는데, <em>문이 안 열린다</em></h2>
-  <p>아침 8시 30분. 늦잠을 잔 집사가 허겁지겁 현관으로 갔더니 도어락 화면이 꺼져 있고, 보조키 열쇠는 사라졌다.</p>
-  <p>범인은 아마도… 우리 집 까칠한 삼색이 <b>다롱이</b>. 밤새 온 집 안을 뒤집어 놓은 다롱이는 오늘도 태연하게 집 안을 돌아다닌다.</p>
+  <p>아침 8시 30분. 늦잠을 잔 집사가 허겁지겁 현관으로 갔더니 도어락 화면이 꺼져 있다. 거실에선 동생이 서재 문 앞에 이불을 깔고 자고 있고, 다롱이는 아침밥을 못 먹어 잔뜩 심통이 났다.</p>
+  <p>범인은 아마도… 우리 집 까칠한 삼색이 <b>다롱이</b>. 밤새 온 집 안을 뒤집어 놓은 다롱이는 오늘도 태연하게 집 안을 돌아다닌다. 9시까지 출근할 수 있을까?</p>
   <p style="font-size:13px">◀ ▶ 로 둘러보고, 수상한 곳을 눌러 가까이 보세요. 주머니 물건을 고른 채 방 안을 누르면 사용, 다른 물건을 누르면 조합. 다롱이는 눌러도 됩니다. 책임은 못 집니다.</p>
   <button class="btn peach" id="startBtn">일어나기</button>
 </div><div class="polaroid"><img id="introImg" alt="토끼 옷을 입은 다롱이"><span>범인(추정)</span></div></div></div>
 <div class="screen" id="ending" hidden><div class="inner"><div>
   <h2>현관 <em>탈출!</em></h2>
-  <p>보조키가 철컥 돌아가고 문이 열렸다. 지각은 겨우 면했다.</p>
+  <p>도어락이 띠리링 열리고 현관문이 활짝. 지각은 겨우 면했다.</p>
   <p id="endNote" style="font-size:14px"></p>
   <div class="stats"><div><b id="endTime">00:00</b><span>걸린 시간</span></div><div><b id="endClicks">0</b><span>다롱이한테 당한 횟수</span></div><div><b id="endRank">-</b><span>칭호</span></div></div>
   <button class="btn mint" id="againBtn">다시 하기</button>
@@ -148,8 +148,8 @@ const $ = s => document.querySelector(s);
 const PORTRAIT = $('#portraitSrc').src, HEAD = $('#headSrc').src;
 ['#introImg','#endImg'].forEach(s => $(s).src = PORTRAIT);
 
-const KEY = 'darong-house-v1';
-const fresh = () => ({ started:false, ended:false, elapsed:0, view:'b_e', inv:[], sel:null, f:{}, junk:0, hissed:0, said:{}, code:'', catX:500, catRoom:'' });
+const KEY = 'darong-house-v2';
+const fresh = () => ({ started:false, ended:false, elapsed:0, view:'b_e', inv:[], sel:null, f:{}, junk:0, hissed:0, said:{}, kd:[0,0,0,0], code:'', catX:500, catRoom:'' });
 let S = fresh();
 try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(fresh(), JSON.parse(r)); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
@@ -159,14 +159,16 @@ function tone(fs, dur=.12, type='square', gap=.08, vol=.07){ try { ac = ac || ne
 const sfx = { get:()=>tone([660,990],.12), ok:()=>tone([523,659,784,1047],.14), no:()=>tone([200,150],.18,'sawtooth',.12), step:()=>tone([300,420],.06,'sine',.05), beep:()=>tone([1200],.05), thud:()=>tone([110,80],.2,'sine',.06,.12), hiss:()=>tone([380,250],.3,'sawtooth',.03,.04), purr:()=>tone([90,95,90,95],.18,'sine',.16,.08), win:()=>tone([523,659,784,1047,784,1047,1319],.16) };
 
 const ITEMS = {
-  skey:{ e:'🗝️', n:'서재 열쇠', d:'욕실 수건 더미 밑에서 나왔다. 다롱이가 수건이랑 같이 끌어내린 듯.' },
-  stool:{ e:'🪑', n:'욕실 스툴', d:'작고 튼튼한 스툴. 높은 곳에 손이 닿게 해 준다.' },
-  batt:{ e:'🔋', n:'AA 건전지', d:'서재 서랍에서 꺼낸 새 건전지 네 개. 도어락용으로 딱이다.' },
-  rod:{ e:'🪶', n:'깃털 낚싯대', d:'다롱이 장난감. 길쭉해서 좁은 틈에 넣기 좋다. 다롱이가 노려본다.' },
-  bkey:{ e:'🔑', n:'보조키 열쇠', d:'소파 밑 먼지 속에서 건졌다. 다롱이 털이 잔뜩 붙어 있다.' },
-  churu:{ e:'🍡', n:'츄르', d:'참치맛. 다롱이의 유일한 약점.' },
+  mug:{ e:'☕', n:'빈 머그컵', d:'식탁 위에 있던 머그컵. 다롱이가 떨어뜨리기 직전이었다.' },
+  mix:{ e:'🟫', n:'커피믹스', d:'찬장 맨 앞에 있던 커피믹스. 마지막 한 봉.' },
+  cupMix:{ e:'🥣', n:'커피믹스 넣은 컵', d:'가루만 들어 있다. 뜨거운 물이 필요하다.' },
+  coffee:{ e:'☕', n:'뜨거운 믹스커피', d:'김이 모락모락. 잠든 사람도 벌떡 일으킨다.' },
+  skey:{ e:'🗝️', n:'서재 열쇠', d:'동생이 들고 자던 서재 열쇠.' },
+  batt:{ e:'🔋', n:'AA 건전지', d:'서재 서랍의 새 건전지. 도어락용이다.' },
+  raw:{ e:'🥩', n:'생 닭가슴살', d:'다롱이 간식용 닭가슴살. 익혀야 줄 수 있다.' },
+  chicken:{ e:'🍗', n:'삶은 닭가슴살', d:'잘 익었다. 까칠한 고양이도 넘어오는 냄새.' },
 };
-const COMBOS = {};
+const COMBOS = { 'mix+mug':'cupMix' };
 const has = id => S.inv.includes(id);
 function give(id){ if (!has(id)) { S.inv.push(id); sfx.get(); toast(`${ITEMS[id].e} ${ITEMS[id].n} 획득!`); } save(); renderBag(); }
 function take(id){ S.inv = S.inv.filter(x=>x!==id); if (S.sel===id) S.sel=null; save(); renderBag(); }
@@ -305,6 +307,106 @@ const VIEWS = {
     ${T(P(20)[0],P(20)[1]+30,'병원',13,'#2f6fb0')}`); } },
 };
 
+/* sleeping 동생 (cartoon, all features) */
+function sib(x, y){
+  return `<g transform="translate(${x} ${y})"><rect x="-200" y="-20" width="400" height="60" rx="20" fill="#9fc6e8" ${L}/><path d="M-120 -30q130-50 300 0v40h-300z" fill="#f6cf5a" ${L}/>
+    <g transform="translate(-150 -30) rotate(-12)"><ellipse cx="-34" cy="2" rx="7" ry="10" fill="#f3c9a8" ${L}/><circle cx="0" cy="0" r="36" fill="#f3c9a8" ${L}/><path d="M-36 -8q0-40 36-40t36 40q-14-20-36-20t-36 20z" fill="#4a3424" ${L}/>
+    <path d="M-20 0q6 5 12 0M8 0q6 5 12 0" stroke="#2a2118" stroke-width="3" fill="none"/><path d="M-21 -10l13 -2M8 -12l13 2" stroke="#4a3424" stroke-width="4" stroke-linecap="round"/><path d="M0 4q-5 8 2 10" stroke="#b8784a" stroke-width="3" fill="none"/><ellipse cx="2" cy="22" rx="6" ry="4" fill="#a84a3a" ${L}/><ellipse cx="-20" cy="12" rx="7" ry="4" fill="#ff8a7a" opacity=".6"/><ellipse cx="22" cy="12" rx="7" ry="4" fill="#ff8a7a" opacity=".6"/></g>
+    ${T(-60,-90,'커피… 커피 없으면 못 일어나…',18)}${T(120,-70,'zZ',28)}</g>`;
+}
+/* 다롱이 sitting on the doormat (static) */
+function catSit(x, y){
+  return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="90" ry="12" fill="#000" opacity=".2"/>
+    <path d="M-60 0q-50 0-60-40" stroke="#2a2118" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M-60 0q-50 0-60-40" stroke="#c8743a" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M-70 0q-10-130 70-140q80 10 70 140z" fill="#fff" stroke="#2a2118" stroke-width="4"/><rect x="-40" y="-40" width="26" height="40" rx="12" fill="#fff" stroke="#2a2118" stroke-width="3"/><rect x="14" y="-40" width="26" height="40" rx="12" fill="#c8743a" stroke="#2a2118" stroke-width="3"/>
+    <image href="${HEAD}" x="-75" y="-260" width="150" height="152"/></g>`;
+}
+Object.assign(VIEWS, {
+  /* ===== 욕실 ===== */
+  w_w:{ place:'욕실 · 문', l:'w_s', r:'w_n', draw:() => bath(`
+    ${hs('toBed','침실로 가는 문',door(400,'← 침실',true))}
+    ${hs('stool','스툴',`${hit(130,360,170,95)}<rect x="140" y="370" width="150" height="24" rx="10" fill="#7fcfb4" ${L}/><path d="M160 394l-10 56M270 394l10 56" stroke="#2a2118" stroke-width="10"/>`)}
+    ${hs('litter','모래 화장실',`<rect x="720" y="380" width="220" height="80" rx="16" fill="#9fc6e8" ${L}/><rect x="740" y="370" width="180" height="20" rx="8" fill="#f3e3c0" ${L}/>`)}`) },
+  w_n:{ place:'욕실 · 세면대', l:'w_w', r:'w_e', draw:() => bath(`
+    ${hs('bathMirror','욕실 거울',`<rect x="360" y="40" width="280" height="180" rx="16" fill="${S.f.shower ? '#f4f7f8' : '#eaf6fa'}" ${L}/>${S.f.shower ? `${T(500,120,'0314',54,'#7a95a0','font-style="italic"')}${T(500,170,'비번 바꿈 ♥ -동생',18,'#7a95a0')}` : '<path d="M390 80l50-24M400 130l100-60" stroke="#fff" stroke-width="10" stroke-linecap="round"/>'}`)}
+    ${hs('basin','세면대',`<path d="M330 260h340l-40 90H370z" fill="#fff" ${L}/><rect x="470" y="350" width="60" height="90" fill="#fff" ${L}/><rect x="488" y="222" width="24" height="40" rx="6" fill="#ccc" ${L}/>`)}
+    ${S.f.shower ? '<path d="M100 300q40-60 0-120M180 280q40-60 0-120M860 300q40-60 0-120" stroke="#fff" stroke-width="16" fill="none" opacity=".7" stroke-linecap="round"/>' : ''}
+    ${hs('toothbrush','칫솔컵',`<rect x="720" y="230" width="50" height="56" rx="8" fill="#f4a07a" ${L}/><path d="M734 230l-8-44M754 230l8-48" stroke="#2a2118" stroke-width="6"/>`)}`) },
+  w_e:{ place:'욕실 · 샤워부스', l:'w_n', r:'w_s', draw:() => bath(`
+    ${hs('shower','샤워부스',`<rect x="80" y="40" width="400" height="400" fill="#eaf6fa" opacity=".7" ${L}/><path d="M280 40v40" ${L}/><circle cx="280" cy="96" r="22" fill="#ccc" ${L}/>${S.f.shower ? '<path d="M140 380q40-60 0-120M260 360q40-60 0-120M380 380q40-60 0-120" stroke="#fff" stroke-width="18" fill="none" opacity=".8" stroke-linecap="round"/>' : ''}`)}
+    ${hs('towel','수건걸이',`<rect x="810" y="80" width="150" height="12" rx="6" fill="#ccc" ${L}/><rect x="820" y="92" width="130" height="210" rx="6" fill="#f4a07a" ${L}/>`)}`) },
+  w_s:{ place:'욕실 · 변기', l:'w_e', r:'w_w', draw:() => bath(`
+    ${hs('toilet','변기',`<rect x="400" y="200" width="200" height="130" rx="16" fill="#fff" ${L}/><ellipse cx="500" cy="380" rx="150" ry="60" fill="#fff" ${L}/><path d="M430 420h140l-30 30H460z" fill="#fff" ${L}/>`)}
+    ${hs('tp','휴지',`${hit(690,240,200,300)}<rect x="700" y="250" width="90" height="12" rx="6" fill="#ccc" ${L}/><rect x="712" y="260" width="66" height="60" rx="30" fill="#fff" ${L}/><path d="M760 320q-30 80 20 120t-20 100q60 20 120-20" stroke="#2a2118" stroke-width="44" fill="none"/><path d="M760 320q-30 80 20 120t-20 100q60 20 120-20" stroke="#fff" stroke-width="36" fill="none"/>`)}`) },
+  /* ===== 거실 ===== */
+  l_s:{ place:'거실 · 서재 쪽', l:'l_e', r:'l_w', draw:() => living(`
+    ${hs('toBed2','침실 문',door(40,'침실',false,'#fff8ee'))}
+    ${hs('tv','TV',`<rect x="300" y="110" width="320" height="200" rx="12" fill="#2a2118" ${L}/><rect x="316" y="126" width="288" height="168" fill="#4a5a6a"/>${T(460,216,'출근길 교통: 정체',16,'#fff')}`)}
+    ${hs('flyer','냉장고 자석 전단지',`<rect x="640" y="120" width="100" height="130" fill="#fff8ee" ${L} transform="rotate(5 690 185)"/>${T(690,160,'🍗 치킨',18,'#e05a4a','transform="rotate(5 690 185)"')}${T(690,200,'☎ 1588',14,'#2a2118','transform="rotate(5 690 185)"')}${T(690,222,'-8282',16,'#2a2118','transform="rotate(5 690 185)"')}`)}
+    ${hs('studyDoor','서재 문',door(760,'서재',S.f.study,'#cfe3c0'))}
+    ${S.f.sib ? '' : hs('sibling','잠든 동생',`${hit(440,340,520,120)}${sib(700,420)}`)}`) },
+  l_w:{ place:'거실 · 현관', l:'l_s', r:'l_n', draw:() => living(`
+    ${hs('front','현관문',`<rect x="80" y="70" width="280" height="366" fill="#7a8fa6" ${L}/><rect x="110" y="100" width="220" height="300" fill="#8aa0b8" ${L}/><rect x="290" y="210" width="50" height="90" rx="8" fill="#2a2118"/><rect x="296" y="220" width="38" height="20" fill="${S.f.lockOn ? '#a8f0a0' : '#555'}"/><circle cx="315" cy="330" r="12" fill="#f6cf5a" ${L}/>`)}
+    <rect x="300" y="440" width="300" height="40" rx="10" fill="#e05a4a" ${L}/>${T(450,468,'WELCOME',18,'#fff8ee')}
+    ${S.f.catFed ? '' : hs('catDoor','현관 앞 다롱이',`${hit(370,190,160,280)}${catSit(450,460)}`)}
+    ${hs('shoes','신발장',`<rect x="550" y="300" width="150" height="150" fill="#e8bf86" ${L}/><path d="M550 375h150" ${L}/>`)}
+    ${hs('toKitchen','주방 쪽 통로',door(720,'주방 →',true))}`) },
+  l_n:{ place:'거실 · 소파', l:'l_w', r:'l_e', draw:() => living(`
+    <rect x="320" y="90" width="360" height="160" fill="#fff" ${L}/><path d="M340 220q80-100 160-30t160-70" stroke="#7fcfb4" stroke-width="8" fill="none"/>
+    ${hs('sofa','소파',`<rect x="120" y="270" width="760" height="120" rx="30" fill="#7fcfb4" ${L}/><rect x="120" y="340" width="760" height="70" rx="20" fill="#9fe0c8" ${L}/><rect x="100" y="300" width="80" height="130" rx="30" fill="#6abfa2" ${L}/><rect x="820" y="300" width="80" height="130" rx="30" fill="#6abfa2" ${L}/>`)}
+    ${hs('robot','로봇청소기',`<ellipse cx="760" cy="520" rx="90" ry="26" fill="#ccc" ${L}/><ellipse cx="760" cy="506" rx="90" ry="26" fill="#eee" ${L}/>`)}`) },
+  l_e:{ place:'거실 · 책장', l:'l_n', r:'l_s', draw:() => living(`
+    ${hs('shelf','책장',`<rect x="440" y="60" width="380" height="380" fill="#c98a4a" ${L}/>${[0,1,2].map(r=>`<rect x="456" y="${150+r*96}" width="348" height="80" fill="#8a5f38" ${L}/>${[...Array(8)].map((_,i)=>`<rect x="${466+i*41}" y="${164+r*96+(i*5+r)%12}" width="32" height="${62-(i*5+r)%12}" fill="${['#f4a07a','#7fcfb4','#f6cf5a','#9fc6e8','#e88aa0'][(i+r)%5]}" stroke="#2a2118" stroke-width="2"/>`).join('')}`).join('')}`)}
+    ${hs('tower','캣타워',`${hit(100,90,280,350)}<rect x="226" y="100" width="28" height="340" fill="#e8d2aa" ${L}/><rect x="130" y="250" width="220" height="22" rx="10" fill="#fff8ee" ${L}/><rect x="150" y="110" width="200" height="22" rx="10" fill="#fff8ee" ${L}/><ellipse cx="240" cy="438" rx="120" ry="14" fill="#e8d2aa" ${L}/>`)}`) },
+  c_door:{ place:'현관 도어락', back:'l_w', draw:() => {
+    const scr = !S.f.lockOn ? '전원 꺼짐' : S.f.code ? '열림 ✓' : (S.code+'____').slice(0,4).split('').join(' ');
+    return close('#8aa0b8', `<rect x="300" y="40" width="340" height="520" rx="30" fill="#2a2118"/>
+      <rect x="330" y="70" width="280" height="80" rx="10" fill="${S.f.lockOn ? '#a8f0a0' : '#555'}"/>${T(470,124,scr,S.f.lockOn?36:26,'#2a2118')}
+      ${S.f.code ? hs('handle','문 열기',`<rect x="350" y="220" width="240" height="120" rx="16" fill="#f6cf5a" ${L}/>${T(470,292,'문 열기',36)}`) : [1,2,3,4,5,6,7,8,9,'C',0,'OK'].map((k,i)=>{ const x=350+(i%3)*85, y=175+Math.floor(i/3)*92; return hs('k:'+k,'버튼 '+k,`<rect x="${x}" y="${y}" width="70" height="74" rx="12" fill="#fff" ${L}/>${T(x+35,y+48,k,30)}`); }).join('')}
+      ${hs('battBox','건전지 칸',`<rect x="360" y="548" width="220" height="30" rx="6" fill="#555" ${L}/>`)}`); } },
+  /* ===== 서재 ===== */
+  s_n:{ place:'서재 · 책상', l:'s_w', r:'s_e', draw:() => study(`
+    <rect x="80" y="70" width="300" height="160" fill="#fff" ${L}/>${T(230,130,'TO DO',22)}${T(230,170,'다롱이 병원 예약',18)}${T(230,200,'도어락 건전지 교체!!',18,'#e05a4a')}
+    ${hs('desk','책상',`<rect x="100" y="280" width="800" height="30" fill="#e8bf86" ${L}/><rect x="130" y="310" width="24" height="140" fill="#8a5f38" ${L}/><rect x="846" y="310" width="24" height="140" fill="#8a5f38" ${L}/>`)}
+    ${hs('laptop','노트북',`<path d="M400 160h220v120H400z" fill="#2a2118" ${L}/><rect x="412" y="172" width="196" height="96" fill="#e8ecef"/>${T(510,214,'ㅁㄴㅇㄹㅁㄴㅇㄹ',14,'#555')}${T(510,240,'(다롱이 작품)',13,'#e05a4a')}<path d="M370 280h280l10 10H360z" fill="#ccc" ${L}/>`)}
+    ${hs('drawer','책상 서랍',`<rect x="600" y="310" width="220" height="60" fill="#d6a56a" ${L}/><rect x="690" y="332" width="40" height="10" rx="5" fill="#2a2118"/>`)}`) },
+  /* ===== 주방 ===== */
+  k_w:{ place:'주방 · 가스레인지', l:'k_s', r:'k_n', draw:() => kitchen(`
+    ${hs('toLiving2','거실 쪽 통로',door(60,'← 거실',true))}
+    ${hs('stove','가스레인지',`<rect x="400" y="320" width="320" height="130" fill="#ddd" ${L}/><rect x="400" y="300" width="320" height="24" fill="#999" ${L}/><ellipse cx="560" cy="296" rx="100" ry="20" fill="#333" ${L}/>${S.f.fire ? '<path d="M500 320q15-30 30 0q15-30 30 0q15-30 30 0q15-30 30 0" fill="#3b8cff" opacity=".8"/>' : ''}`)}
+    ${hs('bowl','다롱이 밥그릇',`<ellipse cx="860" cy="520" rx="70" ry="22" fill="#f4a07a" ${L}/><ellipse cx="860" cy="512" rx="50" ry="12" fill="#c8743a"/>`)}`) },
+  k_n:{ place:'주방 · 냉장고', l:'k_w', r:'k_e', draw:() => kitchen(`
+    ${hs('fridge','냉장고',`<rect x="320" y="60" width="300" height="390" rx="14" fill="#fff" ${L}/><path d="M320 190h300" ${L}/><rect x="590" y="90" width="10" height="70" rx="5" fill="#2a2118"/><rect x="590" y="220" width="10" height="110" rx="5" fill="#2a2118"/>
+      ${S.f.kf ? '' : `<rect x="560" y="240" width="56" height="60" rx="8" fill="#f6cf5a" ${L}/><path d="M572 240v-18q16-20 32 0v18" fill="none" stroke="#2a2118" stroke-width="6"/>`}
+      <rect x="360" y="220" width="150" height="80" fill="#fff8ee" ${L} transform="rotate(-4 435 260)"/>${T(435,252,'냉장고 잠금',15,'#2a2118','transform="rotate(-4 435 260)"')}${T(435,278,'(다롱이 방지)',14,'#e05a4a','transform="rotate(-4 435 260)"')}
+      <rect x="370" y="320" width="120" height="110" fill="#fff8ee" ${L}/><rect x="370" y="320" width="120" height="24" fill="#e05a4a" ${L}/>${T(430,338,'3월',14,'#fff')}<circle cx="458" cy="390" r="12" fill="none" stroke="#e05a4a" stroke-width="4"/>`)}`) },
+  k_e:{ place:'주방 · 정수기', l:'k_n', r:'k_s', draw:() => kitchen(`
+    ${hs('cupboard','찬장',`<rect x="80" y="40" width="460" height="130" fill="#9fe0c8" ${L}/><path d="M310 40v130" ${L}/><circle cx="290" cy="110" r="8" fill="#2a2118"/><circle cx="330" cy="110" r="8" fill="#2a2118"/>${S.f.cup ? '<rect x="320" y="52" width="210" height="108" fill="#5a3c22"/><rect x="340" y="110" width="40" height="46" fill="#e8bf86" stroke="#2a2118" stroke-width="2"/><rect x="390" y="100" width="40" height="56" fill="#f6cf5a" stroke="#2a2118" stroke-width="2"/>' : ''}`)}
+    <rect x="60" y="300" width="880" height="30" fill="#fff8ee" ${L}/><rect x="80" y="330" width="840" height="120" fill="#9fe0c8" ${L}/>
+    ${hs('purifier','정수기',`<rect x="640" y="140" width="140" height="160" rx="14" fill="#fff" ${L}/><circle cx="680" cy="200" r="14" fill="#e05a4a" ${L}/>${T(680,240,'온수',16,'#e05a4a')}<circle cx="740" cy="200" r="14" fill="#3b8cff" ${L}/>${T(740,240,'냉수',16,'#3b8cff')}<rect x="690" y="270" width="40" height="20" fill="#ccc" ${L}/>`)}
+    ${hs('sink','싱크대',`<rect x="300" y="270" width="220" height="36" rx="6" fill="#ccc" ${L}/><path d="M410 270v-50h40" stroke="#888" stroke-width="10" fill="none"/>`)}`) },
+  k_s:{ place:'주방 · 식탁', l:'k_e', r:'k_w', draw:() => kitchen(`
+    ${hs('table','식탁',`${hit(160,290,680,160)}<rect x="160" y="300" width="680" height="30" fill="#e8bf86" ${L}/><path d="M200 330v120M800 330v120" stroke="#8a5f38" stroke-width="16"/>`)}
+    ${S.f.mug ? '' : hs('mugT','머그컵',`${hit(560,200,110,110)}<path d="M580 300v-80h70v80z" fill="#fff8ee" ${L}/><path d="M650 236q30 0 30 24t-30 24" fill="none" ${L}/><path d="M592 250h46" stroke="#e05a4a" stroke-width="6"/>`)}
+    ${hs('cup','깨진 컵',`<path d="M300 560l20-10 30 6-10 12z" fill="#fff" ${L}/><path d="M360 570l18-8 14 10z" fill="#fff" ${L}/>`)}`) },
+  c_fridge:{ place:'냉장고', back:'k_n', draw:() => S.f.kf ? close('#eaf2f2', `
+      <path d="M120 220H880M120 420H880" stroke="#fff" stroke-width="10"/>
+      ${S.f.raw ? '' : hs('rawT','생 닭가슴살',`<rect x="200" y="130" width="220" height="80" rx="10" fill="#f6c0b0" ${L}/>${T(310,182,'닭가슴살 (생)',22)}`)}
+      ${hs('kimchi','김치통',`<rect x="560" y="110" width="220" height="100" rx="12" fill="#e05a4a" opacity=".85" ${L}/>${T(670,170,'김치 (엄마표)',20,'#fff')}`)}
+      ${hs('milk','우유',`<path d="M300 300h80v20l20 30v60h-120v-60l20-30z" fill="#fff" ${L}/>`)}`)
+    : close('#dcdcdc', `<rect x="300" y="60" width="400" height="460" rx="20" fill="#f6cf5a" ${L}/>${T(500,120,'냉장고 잠금장치',26)}
+      ${[0,1,2,3].map(i=>hs('kd:'+i,(i+1)+'번째 숫자',`<rect x="${340+i*85}" y="180" width="70" height="120" rx="10" fill="#fff" ${L}/>${T(375+i*85,262,S.kd[i],60)}`)).join('')}
+      ${hs('kfopen','잠금 해제',`<rect x="400" y="360" width="200" height="70" rx="14" fill="#fff" ${L}/>${T(500,408,'철컥!',32)}`)}`) },
+  c_stove:{ place:'가스레인지', back:'k_w', draw:() => close('#c8c8c8', `
+    <rect x="120" y="360" width="760" height="200" fill="#bdbdbd" ${L}/>
+    ${hs('pan','냄비',`<rect x="300" y="240" width="320" height="120" rx="20" fill="#555" ${L}/><path d="M620 270h120M180 270h120" stroke="#2a2118" stroke-width="20" stroke-linecap="round"/>${S.f.cooked && !S.f.chicken ? '<path d="M340 250q30-40 60 0q30-40 60 0q30-40 60 0" stroke="#fff" stroke-width="10" fill="none" opacity=".8"/><rect x="390" y="262" width="140" height="40" rx="14" fill="#f0d8b0" stroke="#2a2118" stroke-width="3"/>' : ''}`)}
+    ${S.f.fire ? '<path d="M320 380q30-60 60 0q30-60 60 0q30-60 60 0q30-60 60 0q30-60 60 0" fill="#3b8cff" opacity=".85"/>' : ''}
+    ${hs('knob','가스 손잡이',`<circle cx="800" cy="470" r="44" fill="#fff" ${L}/><path d="M800 470l${S.f.fire?30:0} ${S.f.fire?-30:-40}" stroke="#e05a4a" stroke-width="10" stroke-linecap="round"/>`)}`) },
+});
+VIEWS.c_drawer = { place:'책상 서랍', back:'s_n', draw:() => close('#d6a56a', `<rect x="140" y="100" width="720" height="380" fill="#5a3c22" ${L}/>
+    ${S.f.batt ? '' : hs('takeBatt','건전지',`${hit(380,240,240,140)}${[0,1,2,3].map(i=>`<rect x="${400+i*50}" y="260" width="34" height="100" rx="8" fill="#2a2118" ${L}/><rect x="${408+i*50}" y="252" width="18" height="10" fill="#ccc"/>`).join('')}${T(500,400,'AA × 4',22,'#f6cf5a')}`)}`) };
+delete VIEWS.c_under;
+
 /* ---------- 다롱이: wanders on her own ---------- */
 const CAT_ROOMS = ['b_e','b_s','b_w','b_n','w_w','w_n','w_e','w_s','l_s','l_w','l_n','l_e','s_s','s_e','s_n','s_w','k_w','k_n','k_e','k_s'];
 function catMarkup(){
@@ -321,7 +423,7 @@ function catMarkup(){
   </g></g></g>`;
 }
 let bt, catWalking = false;
-function catHere(){ return S.catRoom === S.view; }
+function catHere(){ return S.catRoom === S.view && !(S.view === 'l_w' && !S.f.catFed); }
 function drawCat(){
   const layer = $('#catLayer');
   if (!catHere()) { layer.innerHTML = ''; return; }
@@ -344,7 +446,7 @@ function catLeave(){ // walk off the edge, then she is somewhere else in the hou
   $('#catFlip').style.transform = right ? 'none' : 'scaleX(-1)';
   $('#catLayer').classList.add('walking'); catWalking = true;
   p.style.setProperty('--dur', '2.4s'); p.style.transform = `translate(${x}px,560px)`;
-  setTimeout(() => { $('#catLayer').classList.remove('walking'); catWalking = false; S.catRoom = CAT_ROOMS[Math.floor(Math.random()*CAT_ROOMS.length)]; if (S.catRoom === S.view) S.catRoom = ''; save(); drawCat(); }, 2400);
+  setTimeout(() => { $('#catLayer').classList.remove('walking'); catWalking = false; S.catRoom = CAT_ROOMS[Math.floor(Math.random()*CAT_ROOMS.length)]; if (S.catRoom === S.view || (S.catRoom === 'l_w' && !S.f.catFed)) S.catRoom = ''; save(); drawCat(); }, 2400);
 }
 function catArrive(){ // she wanders in from the side
   S.catRoom = S.view; const fromRight = Math.random() < .5; S.catX = fromRight ? 1150 : -150; drawCat();
@@ -357,12 +459,11 @@ setInterval(() => {
     if (r < .45) catWalk(140 + Math.random()*720);
     else if (r < .62) bubble(['💤','😾','🐾','…','😼','🙄'][Math.floor(Math.random()*6)]);
     else if (r < .74) catLeave();
-  } else if (r < .3) catArrive();
+  } else if (r < .3 && !(S.view === 'l_w' && !S.f.catFed)) catArrive();
 }, 3000);
 const PET = ['하악! 다롱이가 하악질을 했다. 아침부터 기분이 안 좋은가 보다.','쓰다듬으려 했더니 냥펀치. 발톱은 안 세웠다. 그나마 다행.','다롱이가 나를 위아래로 훑어보고 지나갔다. 무시당했다.','“냐…” 짧게 울고 고개를 돌렸다. 까칠하다.','다롱이 꼬리가 바닥을 탁탁 친다. 건드리지 말라는 뜻이다.'];
 function petCat(){
   if (S.ended) return;
-  if (S.sel === 'churu') { S.sel = null; take('churu'); S.f.fed = true; save(); sfx.purr(); bubble('😻'); return say('츄르를 내밀자 다롱이가 눈 깜짝할 새 달려와 할짝할짝… 처음으로 골골송을 불러 줬다. 까칠함 -1.'); }
   S.hissed++; S.junk++; save(); sfx.hiss(); bubble(['💢','😾','🙄','💢'][S.hissed%4]);
   const l = $('#catLayer'); l.classList.remove('hiss'); void l.getBoundingClientRect(); l.classList.add('hiss');
   say(PET[S.hissed % PET.length]);
@@ -407,13 +508,13 @@ function catHit(e, wide){
   return wide && x > cx-170 && x < cx+190 && y > 320 && y < 575;       // whole body when offering 츄르
 }
 $('#scene').addEventListener('click', e => {
-  if (catHit(e, S.sel === 'churu')) return petCat();
+  if (catHit(e, false)) return petCat();
   const g = e.target.closest('.hs'); if (g) act(g.dataset.hs);
 });
 $('#scene').addEventListener('keydown', e => { const g=e.target.closest('.hs'); if (g && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); act(g.dataset.hs); } });
 
 /* ---------- actions ---------- */
-const OPEN = { mirror:'c_mirror', frame:'c_frame', under:'c_under', front:'c_door', drawer:'c_drawer', fridge:'c_cal' };
+const OPEN = { mirror:'c_mirror', frame:'c_frame', front:'c_door', drawer:'c_drawer', fridge:'c_fridge', stove:'c_stove' };
 function act(id){
   if (S.ended) return;
   if (S.sel && useItem(S.sel, id)) return;
@@ -422,74 +523,82 @@ function act(id){
   const [base, arg] = id.split(':');
   const A = {
     bed: () => cycle('bed',['이불이 털 범벅이다. 밤새 다롱이가 여기서 잔 모양이다.','5분만 더 자고 싶다… 안 된다. 지각이다.']),
-    phone: () => cycle('ph',['휴대폰 배터리 0%. 충전기 선이 씹혀 있다. 이빨 자국이 선명하다.','휴대폰이 안 켜진다. 다롱이 짓이 틀림없다.']),
-    alarm: () => cycle('al',['알람시계가 바닥에 떨어져 있었다. 그래서 늦잠을 잤구나. 범인은…','8시 30분. 9시까지 출근이다. 서두르자!']),
-    box: () => cycle('box',['다롱이 전용 택배 상자. 비싼 캣타워보다 이걸 더 좋아한다.','상자 안에 털이 수북하다.']),
+    phone: () => cycle('ph',['휴대폰 배터리 0%. 충전기 선이 씹혀 있다. 이빨 자국이 선명하다.']),
+    alarm: () => cycle('al',['알람시계가 바닥에 떨어져 있었다. 그래서 늦잠을 잤구나. 범인은…','8시 30분. 9시까지 출근이다!']),
+    box: () => cycle('box',['다롱이 전용 택배 상자. 비싼 캣타워보다 이걸 더 좋아한다.']),
     toBath: () => goView('w_w'), bDoor: () => goView('l_s'), toBed: () => goView('b_s'), toBed2: () => goView('b_n'),
     window: () => cycle('win',['창밖에 참새가 있다. 다롱이가 봤으면 난리 났겠다.']),
     lamp: () => cycle('lamp',['스탠드가 비뚤어져 있다. 밤새 다롱이가 운동회를 했나 보다.']),
-    laundry: () => cycle('ld',['빨래 바구니 속 양말이 한 짝씩만 남아 있다. 나머지는 어디 갔지?']),
-    reflect: () => cycle('ref',['머리가 까치집이다. 이대로 출근할 수는… 시간 없다. 그냥 간다.','다크서클이 무릎까지 내려왔다. 다롱이 때문에 세 번 깼다.']),
-    stool: () => { S.f.stool = true; give('stool'); render(); say('욕실 스툴을 챙겼다. 높은 데 손 닿을 때 쓰자.'); },
-    litter: () => cycle('lit',['모래 화장실. 다롱이가 모래를 바닥에 다 흩뿌려 놨다. 퇴근하고 치우자.']),
-    bathMirror: () => cycle('bm',['욕실 거울에 발자국이 찍혀 있다. 어떻게 저기까지 올라간 거지?']),
+    laundry: () => cycle('ld',['빨래 바구니 속 양말이 한 짝씩만 남아 있다.']),
+    reflect: () => cycle('ref',['머리가 까치집이다. 시간 없다. 그냥 간다.','다크서클이 무릎까지 내려왔다. 다롱이 때문에 세 번 깼다.']),
+    stool: () => cycle('st',['욕실 스툴. 오늘은 쓸 일이 없겠다.']),
+    litter: () => cycle('lit',['모래 화장실. 다롱이가 모래를 사방에 흩뿌려 놨다.']),
+    bathMirror: () => S.f.shower ? say('동생이 샤워하고 나간 뒤 거울에 김이 서렸다. 손가락으로 쓴 글씨가 보인다. “0314 비번 바꿈 ♥ -동생”. 도어락 비번을 바꿨다고?!') : cycle('bm',['욕실 거울. 평범하다. 김이라도 서리면 모를까.']),
     basin: () => cycle('ba',['세수할 시간도 없다. 물만 찍어 바르자.']),
     toothbrush: () => cycle('tb',['칫솔 하나가 바닥에 떨어져 있다. …새로 사야겠다.']),
-    tub: () => cycle('tub',['욕조 안에 고무오리. 다롱이가 제일 싫어하는 장난감이다.']),
-    towel: () => { if (!S.f.towel) { S.f.towel = true; save(); sfx.thud(); render(); say('수건을 당겼더니 걸이째 툭 떨어졌다. 밑에서 뭔가 짤랑 소리가 났다.'); } else say('수건걸이엔 이제 수건 한 장뿐이다.'); },
-    towelPile: () => { S.f.skey = true; give('skey'); render(); say('수건 더미 속에서 서재 열쇠가 나왔다! 다롱이가 수건이랑 같이 끌고 왔나 보다.'); },
+    shower: () => S.f.shower ? say('욕실에 아직 김이 가득하다. 동생은 샤워하고 자기 방으로 들어갔다.') : cycle('sh2',['샤워부스. 오늘은 씻을 시간이 없다.']),
+    towel: () => cycle('tw',['수건이 축축하다. 다롱이가 또 물그릇을 엎은 뒤 여기에 닦았나?']),
     toilet: () => cycle('to',['변기 뚜껑은 닫혀 있다. 다롱이가 물 마시러 오기 때문이다.']),
-    tp: () => cycle('tp',['휴지가 바닥까지 다 풀려 있다. 범인은 현장에 없다. 아마 거실에 있겠지.']),
-    tv: () => cycle('tv',['출근길 교통 정보: 정체. 오늘따라 왜…','TV 위에 다롱이 털이 잔뜩. 어젯밤 TV 위가 따뜻했나 보다.']),
-    studyDoor: () => S.f.study ? goView('s_s') : say('서재 문이 잠겨 있다. 다롱이 못 들어가게 잠가 뒀었는데… 열쇠는 어디 뒀더라?'),
-    shoes: () => cycle('sh',['신발장 위 구두 한 짝이 쓰러져 있다. 냄새를 맡은 흔적이 있다.']),
+    tp: () => cycle('tp',['휴지가 바닥까지 다 풀려 있다. 범인은 현장에 없다.']),
+    tv: () => cycle('tv',['출근길 교통 정보: 정체. 오늘따라 왜…']),
+    flyer: () => say('치킨집 전단지. “☎ 1588-8282”. 빨리빨리… 우리 집 냉장고 잠금 비번이 이 번호 뒷자리였던가?'),
+    studyDoor: () => S.f.study ? goView('s_s') : (S.f.sib ? say('서재 문이 잠겨 있다. 열쇠는… 동생이 갖고 있었던 것 같은데.') : say('서재 문 앞에 동생이 이불 깔고 자고 있다. 지나갈 수가 없다.')),
+    sibling: () => cycle('sb',['“음냐… 커피… 커피 없으면 못 일어나…” 동생이 서재 문 앞을 막고 잔다.','흔들어도 안 일어난다. 손에 뭔가 꼭 쥐고 있다. 열쇠 같은데?','동생은 아침에 믹스커피 한 잔이면 자동으로 일어나는 사람이다.']),
+    catDoor: () => (sfx.hiss(), cycle('cd',['다롱이가 현관 매트에 앉아 비킬 생각을 안 한다. 쓰다듬으려 하자 하악!','“냐악.” 밥 안 주고 어딜 가냐는 표정이다.','다롱이 밥그릇이 비어 있었지… 맛있는 간식을 주면 비켜 줄지도.'])),
+    shoes: () => cycle('sho',['신발장 위 구두 한 짝이 쓰러져 있다. 냄새를 맡은 흔적이 있다.']),
     toKitchen: () => goView('k_w'), toLiving: () => goView('l_s'), toLiving2: () => goView('l_w'),
-    sofa: () => cycle('so',['소파 옆면이 다 뜯겨 있다. 스크래처는 왜 샀을까.','소파 밑 틈에서 뭔가 반짝였다. 현관 보조키 열쇠 아닐까?']),
-    shelf: () => S.f.basket ? say('책장 맨 위는 이제 비었다.') : say('책장 맨 위에 다롱이 장난감 바구니가 있다. 손이 안 닿는다. 뭘 밟고 올라가야겠다.'),
-    tower: () => cycle('tw',['캣타워. 다롱이는 한 번도 제대로 안 썼다. 박스를 더 좋아하니까.']),
-    basketFloor: () => { S.f.rod = true; give('rod'); render(); say('쏟아진 장난감 중에 깃털 낚싯대를 챙겼다. 길쭉해서 쓸모가 있겠다.'); },
-    deep: () => S.f.bkey ? say('이제 먼지밖에 없다.') : say('안쪽에 보조키 열쇠가 보인다! 팔이 안 들어간다. 길쭉한 걸로 끌어내야겠다.'),
-    hairball: () => cycle('hb',['다롱이 털 뭉치. 고양이 한 마리를 더 만들 수 있을 것 같다.']),
+    sofa: () => cycle('so',['소파 옆면이 다 뜯겨 있다. 스크래처는 왜 샀을까.']),
+    robot: () => cycle('rb',['로봇청소기 위에 다롱이 털이 수북하다. 밤새 이걸 타고 다닌 게 분명하다.']),
+    shelf: () => cycle('sf',['책장 맨 위 장난감 바구니가 엎어져 있다. 범인은 안 봐도 안다.']),
+    tower: () => cycle('tow',['캣타워. 다롱이는 한 번도 제대로 안 썼다. 박스를 더 좋아하니까.']),
     k: () => keypad(arg),
-    battBox: () => S.f.lockOn ? say('건전지는 잘 들어가 있다.') : say('도어락 건전지 칸이 비어 있다. 아, 어제 갈아야 했는데… AA 건전지가 필요하다.'),
-    deadbolt: () => S.f.bolt ? say('보조키는 열려 있다.') : say('보조키가 잠겨 있다. 열쇠가 있어야 한다.'),
-    handle: () => { if (S.f.code && S.f.bolt) { sfx.ok(); return win(); } shakeStage(); say(!S.f.code && !S.f.bolt ? '꿈쩍도 안 한다. 도어락도, 보조키도 잠겨 있다.' : !S.f.code ? '보조키는 풀렸는데 도어락이 잠겨 있다.' : '도어락은 열렸는데 보조키가 잠겨 있다.'); },
-    chair: () => cycle('ch',['의자 위에 다롱이 털이 동그랗게 쌓여 있다. 여기서 낮잠 잔 게 분명하다.']),
-    printer: () => { if (!S.f.printed) { S.f.printed = true; save(); render(); say('프린터에서 다롱이 사진이 나와 있다. 어젯밤 다롱이가 버튼을 밟았나 보다. …잘 나왔네.'); } else say('다롱이 사진, 잘 나왔다. 회사 책상에 붙여야지.'); },
-    books: () => cycle('bk',['『고양이 마음 사전』 – “까칠한 고양이는 츄르 앞에서 무너진다.”']),
+    battBox: () => S.f.lockOn ? say('건전지는 잘 들어가 있다.') : say('도어락 건전지 칸이 비어 있다. 어제 갈았어야 했는데… AA 건전지가 필요하다.'),
+    handle: () => { if (!S.f.catFed) { sfx.hiss(); shakeStage(); return say('문을 열려는데 다롱이가 현관 매트에서 꼼짝도 안 하고 하악질한다. 다롱이부터 달래야 한다.'); } sfx.ok(); win(); },
     desk: () => cycle('dk',['책상 위 메모: “도어락 건전지 교체!!” …어제 했어야 했다.']),
-    laptop: () => cycle('lt',['노트북에 “ㅁㄴㅇㄹㅁㄴㅇㄹ”이 300페이지째 쳐져 있다. 다롱이 작품이다. 저장은 안 하자.']),
+    laptop: () => cycle('lt',['노트북에 “ㅁㄴㅇㄹㅁㄴㅇㄹ”이 300페이지째. 다롱이 작품이다.']),
     takeBatt: () => { S.f.batt = true; give('batt'); render(); say('AA 건전지 네 개! 도어락에 넣으면 된다.'); },
-    window2: () => cycle('w2',['서재 창밖으로 출근하는 사람들이 보인다. 부럽다.']),
-    hammock: () => cycle('hm',['창문 해먹. 다롱이 최애 자리. 털이 수북하다.']),
-    robot: () => cycle('rb',['로봇청소기가 거실 구석에 끼어 있다. 다롱이가 올라타고 다녔나 보다.','“청소를 시작합니다.” …지금은 안 돼.']),
+    chair: () => cycle('ch',['의자 위에 다롱이 털이 동그랗게 쌓여 있다.']),
+    printer: () => { if (!S.f.printed) { S.f.printed = true; save(); render(); say('프린터에서 다롱이 사진이 나와 있다. 다롱이가 버튼을 밟았나 보다. …잘 나왔네.'); } else say('다롱이 사진, 잘 나왔다.'); },
+    books: () => cycle('bk',['『고양이 마음 사전』 – “까칠한 고양이는 간식 앞에서 무너진다.”']),
+    window2: () => cycle('w2',['창밖으로 출근하는 사람들이 보인다. 부럽다.']),
+    hammock: () => cycle('hm',['창문 해먹. 다롱이 최애 자리.']),
     bowl: () => cycle('bw',['다롱이 밥그릇이 텅 비었다. 그래서 밤새 시위를 했나 보다.']),
-    cabinet: () => { if (!S.f.cab) { S.f.cab = true; save(); render(); say('하부장을 열었다. 츄르 상자가 있다. 다롱이가 이 문을 밤새 긁은 흔적이 있다.'); } else say(S.f.churu ? '하부장 안은 이제 냄비뿐이다.' : '츄르 상자가 있다.'); },
-    takeChuru: () => { S.f.churu = true; give('churu'); render(); say('츄르 하나 챙겼다. 다롱이 달래는 데 쓸 수 있겠다. (안 줘도 탈출은 할 수 있다)'); },
-    sink: () => cycle('sk',['싱크대 물이 똑똑 떨어진다. 다롱이가 물 마시려고 수도꼭지를 건드렸나 보다.']),
+    cupboard: () => { if (!S.f.cup) { S.f.cup = true; save(); render(); } if (!S.f.mix) { S.f.mix = true; give('mix'); render(); say('찬장에서 커피믹스 마지막 한 봉을 찾았다.'); } else say('찬장엔 라면이랑 츄르 빈 봉지뿐이다.'); },
+    purifier: () => say('정수기. 온수 버튼은 빨간색. 컵을 대면 뜨거운 물이 나온다.'),
+    sink: () => cycle('sk',['싱크대 물이 똑똑 떨어진다. 다롱이가 수도꼭지를 건드렸나 보다.']),
     table: () => cycle('tb2',['식탁 위에 다롱이 발자국. 올라가지 말라고 했는데.']),
-    cup: () => { if (!S.f.cup) { S.f.cup = true; save(); render(); sfx.thud(); say('어? 컵이… 이미 바닥에 떨어져 깨져 있었다. 범인은 말 안 해도 안다.'); } else say('깨진 컵. 퇴근하고 치우자.'); },
+    mugT: () => { S.f.mug = true; give('mug'); render(); say('빈 머그컵을 챙겼다. 다롱이가 식탁 끝까지 밀어 놨던 것.'); },
+    cup: () => cycle('cp',['깨진 컵. 범인은 말 안 해도 안다. 퇴근하고 치우자.']),
+    kd: () => { const i = +arg; S.kd[i] = (S.kd[i]+1)%10; sfx.beep(); save(); render(); },
+    kfopen: () => { if (S.kd.join('') === '8282') { S.f.kf = true; sfx.ok(); save(); render(); say('철컥! 8282. 다롱이 때문에 냉장고에 잠금장치까지 달았었지.'); } else { shakeStage(); S.junk++; say(['안 열린다. 비번이 전단지 전화번호 뒷자리였는데…','거실 TV 옆에 붙은 치킨 전단지를 다시 보자.'][S.junk%2]); } },
+    rawT: () => { S.f.raw = true; give('raw'); render(); say('다롱이 간식용 생 닭가슴살. 익혀야 준다.'); },
+    kimchi: () => cycle('km',['엄마표 김치. 출근해서 생각하자.']),
+    milk: () => cycle('mk',['우유. 고양이한테 주면 안 된다. 상식이다.']),
+    knob: () => { S.f.fire = !S.f.fire; save(); render(); sfx.beep(); say(S.f.fire ? '탁탁탁 화르륵! 가스 불을 켰다.' : '가스 불을 껐다.'); },
+    pan: () => { if (S.f.cooked && !S.f.chicken) { S.f.chicken = true; give('chicken'); render(); return say('닭가슴살이 잘 삶아졌다! 식혀서 주면 된다. 다롱이가 냄새를 맡고 귀를 쫑긋 세운 게 느껴진다.'); } say(S.f.fire ? '물이 끓는다. 뭘 넣을까?' : '냄비에 물이 담겨 있다. 불부터 켜자.'); },
   };
   (A[base] || (() => {}))();
 }
 function useItem(item, target){
   const done = fn => { S.sel = null; renderBag(); fn(); return true; };
+  if (item==='cupMix' && target==='purifier') return done(() => { take('cupMix'); give('coffee'); say('온수를 받았다. 달달한 믹스커피 완성! 김이 모락모락.'); });
+  if ((item==='mug' || item==='mix') && target==='purifier') return done(() => say(item==='mug' ? '빈 컵에 맹물만 받을 순 없다. 커피믹스부터 넣자.' : '커피믹스를 그냥 정수기에 대면 안 된다. 컵이 필요하다.'));
+  if (item==='coffee' && target==='sibling') return done(() => { take('coffee'); S.f.sib = true; S.f.shower = true; save(); give('skey'); render(); sfx.ok(); say('커피 냄새에 동생이 좀비처럼 벌떡! 원샷하더니 “아 서재 열쇠? 내가 갖고 잤네” 하고 던져 주고는 샤워하러 들어갔다.'); });
   if (item==='skey' && target==='studyDoor') return done(() => { take('skey'); S.f.study = true; save(); render(); sfx.ok(); say('철컥! 서재 문이 열렸다.'); });
-  if (item==='stool' && target==='shelf') return done(() => { if (S.f.basket) return say('이미 바구니를 내렸다.'); S.f.basket = true; save(); render(); sfx.thud(); say('스툴을 밟고 바구니를 내리다가… 와르르 쏟았다. 장난감이 사방에 흩어졌다.'); });
-  if (item==='rod' && (target==='deep' || target==='under')) return done(() => { if (S.view !== 'c_under') goView('c_under'); take('rod'); S.f.bkey = true; give('bkey'); render(); say('깃털 낚싯대로 휘휘 저었더니 보조키 열쇠가 딸려 나왔다! 털이 잔뜩 묻어 있다.'); });
   if (item==='batt' && (target==='battBox' || target==='front' || target.startsWith('k'))) return done(() => { take('batt'); S.f.lockOn = true; save(); if (S.view !== 'c_door') goView('c_door'); else render(); sfx.ok(); say('도어락에 건전지를 넣었다. 띠리링~ 화면이 켜졌다. 이제 비밀번호!'); });
-  if (item==='bkey' && (target==='deadbolt' || target==='front')) return done(() => { take('bkey'); S.f.bolt = true; save(); if (S.view !== 'c_door') goView('c_door'); else render(); sfx.ok(); say('보조키 열쇠를 돌렸다. 철컥!'); });
-  if (item==='churu') return done(() => say('츄르는 다롱이한테 직접 줘야 한다. 다롱이를 찾아서 눌러 보자.'));
+  if (item==='raw' && (target==='pan' || target==='stove')) return done(() => { if (!S.f.fire) { shakeStage(); return say('불이 꺼져 있다. 가스 손잡이부터!'); } take('raw'); S.f.cooked = true; save(); if (S.view !== 'c_stove') goView('c_stove'); else render(); say('보글보글~ 닭가슴살이 익어 간다. 냄비를 눌러서 꺼내자.'); });
+  if (item==='chicken' && target==='catDoor') return done(() => { take('chicken'); S.f.catFed = true; S.f.fed = true; save(); render(); sfx.purr(); say('삶은 닭가슴살을 내밀자 다롱이가 냉큼 물고 밥그릇 쪽으로 사라졌다. 현관 앞이 비었다!'); });
+  if (item==='raw' && target==='catDoor') return done(() => { shakeStage(); say('생고기는 안 된다. 익혀서 주자.'); });
   return false;
 }
 function keypad(k){
   if (!S.f.lockOn) { shakeStage(); return say('도어락 화면이 꺼져 있다. 건전지가 다 됐다.'); }
-  if (S.f.code) return say('도어락은 이미 열렸다.');
   sfx.beep();
   if (k==='C') S.code = '';
   else if (k==='OK') {
-    if (S.code === '0314') { S.f.code = true; sfx.ok(); say('띠리링~ 도어락 해제! 비밀번호를 다롱이 생일로 해 두길 잘했다.'); }
-    else { shakeStage(); S.junk++; say(['삐빅! 틀렸다. 비밀번호가… 뭐였더라? 분명 다롱이랑 관련 있었는데.','삐빅! 다롱이에 관한 날짜였던 것 같은데. 냉장고 달력에 적어 뒀었나?'][S.junk%2]); }
+    if (S.code === '1234') { shakeStage(); say('삐빅! 원래 비번 1234가 안 된다. 누가 비번을 바꿨다고?!'); }
+    else if (S.code === '0314') { S.f.code = true; sfx.ok(); say('띠리링~ 도어락 해제! 동생이 다롱이 생일로 바꿔 놨었구나.'); }
+    else { shakeStage(); S.junk++; say(['삐빅! 틀렸다. 원래 비번은 1234였는데…','누가 비번을 바꾼 것 같다. 메모라도 남겼으려나?'][S.junk%2]); }
     S.code = '';
   } else if (S.code.length < 4) S.code += k;
   save(); render();
@@ -498,10 +607,12 @@ function keypad(k){
 /* ---------- hints ---------- */
 function hint(){
   const f = S.f; let t;
-  if (!f.lockOn) t = !f.batt ? (!f.study ? (!f.skey ? (!f.towel ? '도어락 건전지는 서재 서랍에 있는데 서재가 잠겨 있다. 서재 열쇠는… 욕실 수건걸이 쪽에서 짤랑 소리가 났던가?' : '떨어진 수건 더미를 뒤져 보자.') : '서재 열쇠를 들고 거실 TV 옆 서재 문을 누르자.') : '서재 책상 서랍에 건전지가 있다.') : '건전지를 들고 거실 현관문을 누르자.';
-  else if (!f.code) t = '도어락 비밀번호는 다롱이 생일. 주방 냉장고 달력에 동그라미 쳐 놨다.';
-  else if (!f.bolt) t = !f.bkey ? (!f.rod ? (!f.basket ? '보조키 열쇠는 소파 밑 깊숙이 있다. 긴 게 필요하다. 거실 책장 맨 위 바구니에 낚싯대가 있는데… 욕실 스툴을 들고 책장을 누르자.' : '쏟아진 바구니에서 깃털 낚싯대를 챙기자.') : '깃털 낚싯대를 들고 소파 밑 틈 안쪽을 누르자.') : '보조키 열쇠를 들고 현관문의 보조키 구멍을 누르자.';
-  else t = '현관문 손잡이를 누르자! (츄르를 다롱이에게 주면 엔딩이 조금 달라진다)';
+  if (!f.sib) t = !has('coffee') ? (!has('cupMix') ? (has('mug') && has('mix') ? '머그컵이랑 커피믹스를 주머니에서 합치자.' : '동생은 커피가 있어야 일어난다. 머그컵은 주방 식탁, 커피믹스는 주방 찬장에.') : '커피믹스 넣은 컵을 들고 주방 정수기를 누르자.') : '뜨거운 믹스커피를 들고 거실의 잠든 동생을 누르자.';
+  else if (!f.study) t = '서재 열쇠를 들고 서재 문을 누르자.';
+  else if (!f.lockOn) t = !has('batt') ? '서재 책상 서랍에 건전지가 있다.' : '건전지를 들고 거실 현관문을 누르자.';
+  else if (!f.code) t = '도어락 비번이 바뀌었다. 동생이 샤워하고 나간 욕실 거울을 보자.';
+  else if (!f.catFed) t = !f.kf ? '다롱이는 간식에 약하다. 냉장고 잠금 비번은 거실 치킨 전단지 전화번호 뒷자리.' : !has('raw') && !f.cooked ? '냉장고에서 생 닭가슴살을 챙기자.' : !has('chicken') ? '주방 가스레인지 불을 켜고, 닭가슴살을 들고 냄비를 누르고, 다시 냄비를 눌러 꺼내자.' : '삶은 닭가슴살을 들고 현관 앞 다롱이를 누르자.';
+  else t = '현관 도어락의 “문 열기”를 누르자!';
   S.junk++; save(); say('🤔 ' + t);
 }
 $('#hintBtn').onclick = () => { if (S.started && !S.ended) hint(); };
@@ -513,16 +624,16 @@ function win(){
   if (S.ended) return;
   S.ended = true; save(); sfx.win();
   $('#endTime').textContent = fmt(S.elapsed); $('#endClicks').textContent = S.hissed;
-  $('#endNote').textContent = S.f.fed ? '나가는 길에 돌아보니, 츄르를 얻어먹은 다롱이가 현관 앞에 앉아 꼬리를 살랑 흔들고 있었다. …오늘은 좀 덜 까칠했다.' : '나가는 길에 돌아보니, 다롱이는 소파 위에서 뒤도 안 돌아보고 그루밍 중이었다. 역시 까칠하다.';
-  $('#endRank').textContent = S.f.fed && S.elapsed < 600 ? '다롱이 최애 집사' : S.f.fed ? '츄르 상납 집사' : S.hissed >= 5 ? '하악질 수집가' : S.elapsed < 600 ? '칼출근 집사' : '지각 위기 집사';
+  $('#endNote').textContent = '나가는 길에 돌아보니, 닭가슴살을 해치운 다롱이가 식탁 위에서 그루밍 중이었다. 배웅? 그런 건 없다. 동생은 샤워하고 다시 잤다.';
+  $('#endRank').textContent = S.hissed >= 5 ? '하악질 수집가' : S.elapsed < 420 ? '칼출근 집사' : S.elapsed < 1200 ? '무사 출근 집사' : '지각 위기 집사';
   $('#ending').hidden = false;
 }
 function restart(){ S = fresh(); S.started = true; save(); boot(); say('다시 아침 8시 30분. 다롱이는 여전히 태연하다.'); }
 $('#againBtn').onclick = () => { $('#ending').hidden = true; restart(); };
 let arm = false;
 $('#resetBtn').onclick = () => { if (!arm) { arm = true; $('#resetBtn').textContent = '진짜?'; setTimeout(()=>{ arm=false; $('#resetBtn').textContent='처음부터'; },3000); return; } arm=false; $('#resetBtn').textContent='처음부터'; $('#overlay').hidden = true; restart(); };
-$('#startBtn').onclick = () => { S.started = true; save(); $('#intro').hidden = true; sfx.ok(); say('으악, 8시 30분! 현관 도어락은 꺼져 있고 보조키 열쇠도 없다. ◀ ▶ 로 집 안을 둘러보자.'); };
-function boot(){ if (!S.catRoom) S.catRoom = S.view; render(true); drawCat(); renderBag(); $('#timer').textContent = fmt(S.elapsed); $('#intro').hidden = S.started; $('#ending').hidden = !S.ended; if (S.ended) win(); }
+$('#startBtn').onclick = () => { S.started = true; save(); $('#intro').hidden = true; sfx.ok(); say('으악, 8시 30분! 현관 도어락이 꺼져 있다. ◀ ▶ 로 집 안을 둘러보자.'); };
+function boot(){ if (!S.catRoom) S.catRoom = S.view; if (S.catRoom === 'l_w' && !S.f.catFed) S.catRoom = 'l_n'; render(true); drawCat(); renderBag(); $('#timer').textContent = fmt(S.elapsed); $('#intro').hidden = S.started; $('#ending').hidden = !S.ended; if (S.ended) win(); }
 boot();
 if (S.started && !S.ended) say('다시 왔다. 지각하기 전에 서두르자.'); else if (!S.started) say('…알람이 왜 안 울렸지?');
 })();
