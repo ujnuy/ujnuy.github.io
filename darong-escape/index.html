@@ -130,7 +130,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 <div class="screen" id="intro" hidden><div class="inner"><div>
   <h2>출근해야 하는데, <em>문이 안 열린다</em></h2>
   <p>아침 8시 30분. 늦잠을 잔 집사가 허겁지겁 현관으로 갔더니 도어락 화면이 꺼져 있다. 거실에선 동생이 서재 문 앞에 이불을 깔고 자고 있고, 다롱이는 아침밥을 못 먹어 잔뜩 심통이 났다.</p>
-  <p>범인은 아마도… 우리 집 까칠한 삼색이 <b>다롱이</b>. 밤새 온 집 안을 뒤집어 놓은 다롱이는 오늘도 태연하게 집 안을 돌아다닌다. 9시까지 출근할 수 있을까?</p>
+  <p>범인은 아마도… 우리 집 까칠한 삼색이 <b>다롱이</b>. 침실, 욕실, 거실, 동생 방, 서재, 주방, 다용도실까지 일곱 개의 방을 뒤져야 한다. 밤새 온 집 안을 뒤집어 놓은 다롱이는 오늘도 태연하게 집 안을 돌아다닌다. 9시까지 출근할 수 있을까?</p>
   <p style="font-size:13px">◀ ▶ 로 둘러보고, 수상한 곳을 눌러 가까이 보세요. 주머니 물건을 고른 채 방 안을 누르면 사용, 다른 물건을 누르면 조합. 다롱이는 눌러도 됩니다. 책임은 못 집니다.</p>
   <button class="btn peach" id="startBtn">일어나기</button>
 </div><div class="polaroid"><img id="introImg" alt="토끼 옷을 입은 다롱이"><span>범인(추정)</span></div></div></div>
@@ -148,8 +148,8 @@ const $ = s => document.querySelector(s);
 const PORTRAIT = $('#portraitSrc').src, HEAD = $('#headSrc').src;
 ['#introImg','#endImg'].forEach(s => $(s).src = PORTRAIT);
 
-const KEY = 'darong-house-v2';
-const fresh = () => ({ started:false, ended:false, elapsed:0, view:'b_e', inv:[], sel:null, f:{}, junk:0, hissed:0, said:{}, kd:[0,0,0,0], code:'', catX:500, catRoom:'' });
+const KEY = 'darong-house-v3';
+const fresh = () => ({ started:false, ended:false, elapsed:0, view:'b_e', inv:[], sel:null, f:{}, junk:0, hissed:0, said:{}, kd:[0,0,0,0], sd:[0,0,0,0], code:'', catX:500, catRoom:'' });
 let S = fresh();
 try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(fresh(), JSON.parse(r)); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
@@ -163,7 +163,7 @@ const ITEMS = {
   mix:{ e:'🟫', n:'커피믹스', d:'찬장 맨 앞에 있던 커피믹스. 마지막 한 봉.' },
   cupMix:{ e:'🥣', n:'커피믹스 넣은 컵', d:'가루만 들어 있다. 뜨거운 물이 필요하다.' },
   coffee:{ e:'☕', n:'뜨거운 믹스커피', d:'김이 모락모락. 잠든 사람도 벌떡 일으킨다.' },
-  skey:{ e:'🗝️', n:'서재 열쇠', d:'동생이 들고 자던 서재 열쇠.' },
+  skey:{ e:'🗝️', n:'서재 열쇠', d:'동생 방 비밀 서랍에 들어 있던 서재 열쇠.' },
   batt:{ e:'🔋', n:'AA 건전지', d:'서재 서랍의 새 건전지. 도어락용이다.' },
   raw:{ e:'🥩', n:'생 닭가슴살', d:'다롱이 간식용 닭가슴살. 익혀야 줄 수 있다.' },
   chicken:{ e:'🍗', n:'삶은 닭가슴살', d:'잘 익었다. 까칠한 고양이도 넘어오는 냄새.' },
@@ -409,6 +409,54 @@ delete VIEWS.c_under;
 
 /* ---------- 다롱이: wanders on her own ---------- */
 const CAT_ROOMS = ['b_e','b_s','b_w','b_n','w_w','w_n','w_e','w_s','l_s','l_w','l_n','l_e','s_s','s_e','s_n','s_w','k_w','k_n','k_e','k_s'];
+/* ===== 동생 방 · 다용도실 ===== */
+const sibroom = inner => shell('#fbe0ea', '#e2b98c', inner, [...Array(30)].map((_,i)=>`<text x="${(i*137)%1000}" y="${(i*71)%420+30}" font-size="22" fill="#f4c2d4">♥</text>`).join('') + [...Array(11)].map((_,i)=>`<path d="M${i*100} 452V600" stroke="#c99b66" stroke-width="3"/>`).join(''));
+const utility = inner => shell('#d9e2e8', '#b9c0c4', inner, [...Array(11)].map((_,i)=>`<path d="M${i*100} 0V436" stroke="#c8d2d8" stroke-width="3"/>`).join('') + [...Array(25)].map((_,i)=>`<rect x="${i*40}" y="${452+(i%2)*37}" width="40" height="37" fill="#a9b0b4"/>`).join(''));
+Object.assign(VIEWS, {
+  l_e:{ place:'거실 · 동생 방 쪽', l:'l_n', r:'l_s', draw:() => living(`
+    ${hs('toSib','동생 방 문',door(100,'동생 방 →',true,'#fbe0ea'))}
+    ${hs('shelf','책장',`<rect x="440" y="60" width="380" height="380" fill="#c98a4a" ${L}/>${[0,1,2].map(r=>`<rect x="456" y="${150+r*96}" width="348" height="80" fill="#8a5f38" ${L}/>${[...Array(8)].map((_,i)=>`<rect x="${466+i*41}" y="${164+r*96+(i*5+r)%12}" width="32" height="${62-(i*5+r)%12}" fill="${['#f4a07a','#7fcfb4','#f6cf5a','#9fc6e8','#e88aa0'][(i+r)%5]}" stroke="#2a2118" stroke-width="2"/>`).join('')}`).join('')}`)}`) },
+  r_n:{ place:'동생 방 · 문', l:'r_w', r:'r_e', draw:() => sibroom(`
+    ${hs('backLiving','거실로 가는 문',door(400,'← 거실',true))}
+    ${hs('plush','인형 더미',`${hit(90,330,240,130)}${[0,1,2].map(i=>`<circle cx="${140+i*70}" cy="${410-(i%2)*20}" r="40" fill="${['#f6cf5a','#9fc6e8','#f4a07a'][i]}" ${L}/><circle cx="${126+i*70}" cy="${402-(i%2)*20}" r="5" fill="#2a2118"/><circle cx="${154+i*70}" cy="${402-(i%2)*20}" r="5" fill="#2a2118"/>`).join('')}`)}`) },
+  r_e:{ place:'동생 방 · 침대', l:'r_n', r:'r_s', draw:() => sibroom(`
+    ${hs('sibBed','동생 침대',`<rect x="120" y="300" width="640" height="150" rx="16" fill="#e88aa0" ${L}/><rect x="140" y="250" width="160" height="70" rx="24" fill="#fff" ${L}/><path d="M320 300q200-60 440 0v40H320z" fill="#fff8ee" ${L}/>`)}
+    ${hs('lamp2','무드등',`<circle cx="850" cy="330" r="40" fill="#fff3c2" ${L}/><rect x="810" y="370" width="80" height="80" fill="#f4a07a" ${L}/>`)}`) },
+  r_s:{ place:'동생 방 · 책상', l:'r_e', r:'r_w', draw:() => sibroom(`
+    ${hs('sibDesk','동생 책상',`<rect x="140" y="280" width="720" height="30" fill="#fff8ee" ${L}/><rect x="170" y="310" width="22" height="140" fill="#e2b98c" ${L}/><rect x="808" y="310" width="22" height="140" fill="#e2b98c" ${L}/>`)}
+    ${hs('sibDrawer','자물쇠 달린 서랍',`<rect x="520" y="310" width="260" height="70" fill="#f4c2d4" ${L}/><rect x="626" y="330" width="48" height="34" rx="6" fill="#f6cf5a" ${L}/>`)}
+    ${hs('diary','다이어리',`<rect x="260" y="230" width="120" height="52" rx="6" fill="#9fc6e8" ${L}/>${T(320,262,'DIARY',16)}`)}
+    ${hs('lightstick','응원봉',`${hit(420,170,60,115)}<rect x="440" y="200" width="16" height="80" rx="6" fill="#ccc" ${L}/><circle cx="448" cy="196" r="24" fill="#f6cf5a" ${L}/>${T(448,204,'♥',20,'#e05a4a')}`)}`) },
+  r_w:{ place:'동생 방 · 포스터', l:'r_s', r:'r_n', draw:() => sibroom(`
+    ${hs('poster','아이돌 포스터',`<rect x="300" y="50" width="400" height="320" fill="#fff" ${L}/><rect x="320" y="70" width="360" height="220" fill="#2a2118"/>${[0,1,2,3].map(i=>`<circle cx="${380+i*80}" cy="160" r="26" fill="#f3c9a8" ${L}/><path d="M${354+i*80} 150q26-40 52 0" fill="${['#e88aa0','#9fc6e8','#f6cf5a','#7fcfb4'][i]}" ${L}/><rect x="${362+i*80}" y="190" width="36" height="80" rx="10" fill="#fff" ${L}/>`).join('')}${T(500,320,'냥냥즈 NYANG NYANGZ',24,'#e05a4a')}${T(500,352,'데뷔 2019.07.17 ♥',20)}`)}
+    ${hs('closet2','옷장',`<rect x="760" y="100" width="200" height="340" fill="#fff8ee" ${L}/><path d="M860 100v340" ${L}/>`)}`) },
+  c_sibDrawer:{ place:'동생 서랍 자물쇠', back:'r_s', draw:() => S.f.sibOpen ? close('#f4c2d4', `<rect x="160" y="140" width="680" height="320" fill="#5a3c22" ${L}/>
+      ${S.f.skey ? '' : hs('takeSkey','서재 열쇠',`${hit(400,240,200,120)}<circle cx="450" cy="300" r="30" fill="none" stroke="#f6cf5a" stroke-width="12"/><rect x="478" y="292" width="90" height="16" fill="#f6cf5a"/><rect x="548" y="306" width="12" height="18" fill="#f6cf5a"/>`)}
+      <rect x="640" y="200" width="150" height="100" fill="#fff" ${L} transform="rotate(8 715 250)"/>${T(715,256,'냥냥즈 포토카드',16,'#e05a4a','transform="rotate(8 715 250)"')}`)
+    : close('#f4c2d4', `<rect x="300" y="60" width="400" height="460" rx="20" fill="#f6cf5a" ${L}/>${T(500,120,'♥ 비밀 서랍 ♥',28)}
+      ${[0,1,2,3].map(i=>hs('sd:'+i,(i+1)+'번째 숫자',`<rect x="${340+i*85}" y="180" width="70" height="120" rx="10" fill="#fff" ${L}/>${T(375+i*85,262,S.sd[i],60)}`)).join('')}
+      ${hs('sdOpen','서랍 당기기',`<rect x="400" y="360" width="200" height="70" rx="14" fill="#fff" ${L}/>${T(500,408,'철컥!',32)}`)}`) },
+  k_s:{ place:'주방 · 식탁', l:'k_e', r:'k_w', draw:() => kitchen(`
+    ${hs('toUtil','다용도실 문',door(40,'다용도실 →',true,'#d9e2e8'))}
+    ${hs('table','식탁',`${hit(340,290,560,160)}<rect x="340" y="300" width="560" height="30" fill="#e8bf86" ${L}/><path d="M380 330v120M860 330v120" stroke="#8a5f38" stroke-width="16"/>`)}
+    ${S.f.mug ? '' : hs('mugT','머그컵',`${hit(600,200,110,110)}<path d="M620 300v-80h70v80z" fill="#fff8ee" ${L}/><path d="M690 236q30 0 30 24t-30 24" fill="none" ${L}/><path d="M632 250h46" stroke="#e05a4a" stroke-width="6"/>`)}
+    ${hs('cup','깨진 컵',`<path d="M420 560l20-10 30 6-10 12z" fill="#fff" ${L}/><path d="M480 570l18-8 14 10z" fill="#fff" ${L}/>`)}`) },
+  u_n:{ place:'다용도실 · 문', l:'u_w', r:'u_e', draw:() => utility(`
+    ${hs('backKitchen','주방으로 가는 문',door(400,'← 주방',true))}
+    ${hs('broom','빗자루',`${hit(140,140,140,320)}<path d="M200 450L230 160" stroke="#c98a4a" stroke-width="10"/><path d="M170 450l20-70h60l-10 70z" fill="#f6cf5a" ${L}/>`)}`) },
+  u_e:{ place:'다용도실 · 세탁기', l:'u_n', r:'u_s', draw:() => utility(`
+    ${hs('washer','세탁기',`<rect x="160" y="160" width="300" height="290" rx="16" fill="#fff" ${L}/><circle cx="310" cy="320" r="90" fill="#bfe6ff" ${L}/><circle cx="310" cy="320" r="60" fill="#9fc6e8" ${L}/><rect x="190" y="180" width="120" height="24" rx="6" fill="#ddd" ${L}/>`)}
+    ${hs('rack','빨래 건조대',`${hit(550,140,330,320)}<path d="M560 450l60-300M860 450l-60-300M600 200h220M590 260h240M580 320h260" ${L}/>${[0,1,2].map(i=>`<rect x="${610+i*70}" y="200" width="50" height="70" fill="${['#f4a07a','#9fc6e8','#fff'][i]}" ${L}/>`).join('')}`)}`) },
+  u_s:{ place:'다용도실 · 가스 밸브', l:'u_e', r:'u_w', draw:() => utility(`
+    ${hs('valve','가스 중간밸브',`${hit(340,60,190,450)}<rect x="380" y="60" width="30" height="390" fill="#f6cf5a" ${L}/><circle cx="395" cy="230" r="26" fill="#e05a4a" ${L}/><rect x="${S.f.valve ? 389 : 395}" y="${S.f.valve ? 160 : 224}" width="${S.f.valve ? 12 : 90}" height="${S.f.valve ? 70 : 12}" rx="6" fill="#e05a4a" ${L}/>${T(395,490,S.f.valve ? '열림' : '잠김',22,S.f.valve ? '#2f8f5b' : '#e05a4a')}`)}
+    <rect x="560" y="120" width="300" height="200" fill="#fff8ee" ${L}/>${T(710,180,'⚠ 가스 점검 완료',22,'#e05a4a')}${T(710,230,'장기 외출 시',18)}${T(710,262,'중간밸브를 잠가 주세요',18)}`) },
+  u_w:{ place:'다용도실 · 창가', l:'u_s', r:'u_n', draw:() => utility(`
+    ${hs('window3','다용도실 창문',`<rect x="260" y="70" width="480" height="240" fill="#bfe6ff" ${L}/><path d="M500 70v240" ${L}/>`)}
+    ${hs('food','사료 포대',`<path d="M300 450q-20-120 20-150h160q40 30 20 150z" fill="#f4a07a" ${L}/>${T(400,400,'고양이 사료',20,'#fff')}`)}
+    ${hs('litterBag','모래 포대',`<rect x="560" y="330" width="200" height="120" rx="12" fill="#9fc6e8" ${L}/>${T(660,400,'두부 모래',20)}`)}`) },
+});
+CAT_ROOMS.push('r_n','r_e','r_s','r_w','u_n','u_e','u_s','u_w');
+
 function catMarkup(){
   const bunny = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="#2a2118" stroke-width="2.6"><path d="M-10 6q-2-16 10-16t10 16q0 10-10 10t-10-10z"/><path d="M-6 14v12M6 14v12"/></g>`;
   const leg = (x, cls, top) => `<g class="leg ${cls}"><rect x="${x-12}" y="-60" width="24" height="58" rx="10" fill="${top}" stroke="#2a2118" stroke-width="3"/><rect x="${x-13}" y="-20" width="26" height="22" rx="11" fill="#fff" stroke="#2a2118" stroke-width="3"/></g>`;
@@ -514,7 +562,7 @@ $('#scene').addEventListener('click', e => {
 $('#scene').addEventListener('keydown', e => { const g=e.target.closest('.hs'); if (g && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); act(g.dataset.hs); } });
 
 /* ---------- actions ---------- */
-const OPEN = { mirror:'c_mirror', frame:'c_frame', front:'c_door', drawer:'c_drawer', fridge:'c_fridge', stove:'c_stove' };
+const OPEN = { mirror:'c_mirror', frame:'c_frame', front:'c_door', drawer:'c_drawer', fridge:'c_fridge', stove:'c_stove', sibDrawer:'c_sibDrawer' };
 function act(id){
   if (S.ended) return;
   if (S.sel && useItem(S.sel, id)) return;
@@ -574,7 +622,26 @@ function act(id){
     rawT: () => { S.f.raw = true; give('raw'); render(); say('다롱이 간식용 생 닭가슴살. 익혀야 준다.'); },
     kimchi: () => cycle('km',['엄마표 김치. 출근해서 생각하자.']),
     milk: () => cycle('mk',['우유. 고양이한테 주면 안 된다. 상식이다.']),
-    knob: () => { S.f.fire = !S.f.fire; save(); render(); sfx.beep(); say(S.f.fire ? '탁탁탁 화르륵! 가스 불을 켰다.' : '가스 불을 껐다.'); },
+    knob: () => { if (!S.f.valve) { shakeStage(); return say('딸깍딸깍… 불이 안 붙는다. 가스가 안 나온다. 다용도실 가스 중간밸브가 잠겨 있나?'); } S.f.fire = !S.f.fire; save(); render(); sfx.beep(); say(S.f.fire ? '탁탁탁 화르륵! 가스 불을 켰다.' : '가스 불을 껐다.'); },
+    toSib: () => goView('r_n'), backLiving: () => goView('l_e'), toUtil: () => goView('u_n'), backKitchen: () => goView('k_s'),
+    plush: () => cycle('pl',['인형이 산더미. 다롱이가 하나를 물어뜯어 놨다.']),
+    sibBed: () => cycle('sbd',['동생 침대. 이불이 다롱이 털로 덮여 있다. 동생은 모르는 척한다.']),
+    lamp2: () => cycle('lp2',['무드등이 아직 켜져 있다. 전기세…']),
+    sibDesk: () => cycle('sdk',['동생 책상. 냥냥즈 굿즈로 가득하다.']),
+    diary: () => say('동생 다이어리. “오늘의 다짐: 최애 데뷔일은 절대 안 잊는다 ♥” …역시.'),
+    lightstick: () => cycle('ls',['냥냥즈 응원봉. 버튼을 눌렀더니 노래가 나왔다. 다롱이가 놀라서 도망갔다.']),
+    poster: () => say('아이돌 포스터. “냥냥즈 데뷔 2019.07.17 ♥”. 동생 최애 그룹이다.'),
+    closet2: () => cycle('cl2',['동생 옷장. 열면 혼난다.']),
+    sd: () => { const i = +arg; S.sd[i] = (S.sd[i]+1)%10; sfx.beep(); save(); render(); },
+    sdOpen: () => { if (S.sd.join('') === '0717') { S.f.sibOpen = true; sfx.ok(); save(); render(); say('철컥! 0717, 냥냥즈 데뷔일. 동생답다.'); } else { shakeStage(); S.junk++; say(['안 열린다. 동생 최애 데뷔일이라 했는데…','동생 방 어딘가 포스터가 있었다.'][S.junk%2]); } },
+    takeSkey: () => { S.f.skey = true; give('skey'); render(); say('서재 열쇠 찾았다!'); },
+    broom: () => cycle('br',['빗자루. 다롱이 털 청소용. 하루에 세 번 쓴다.']),
+    washer: () => cycle('wa',['세탁기 안에 다롱이 토끼 옷 여벌이 들어 있다. 다롱이가 싫어하는 그 옷.']),
+    rack: () => cycle('rk',['빨래가 바짝 말랐다. 양말 한 짝은 여전히 없다.']),
+    valve: () => { S.f.valve = !S.f.valve; save(); render(); sfx.beep(); say(S.f.valve ? '가스 중간밸브를 열었다. 어제 다롱이가 레버에 매달려 잠가 버렸나 보다.' : '가스 밸브를 다시 잠갔다. …지금은 열어 둬야 하는데.'); },
+    window3: () => cycle('w3',['다용도실 창문. 바깥에서 쓰레기차 소리가 들린다. 벌써 늦었다는 뜻이다.']),
+    food: () => cycle('fd',['고양이 사료 포대. 다롱이 아침밥… 하지만 지금 다롱이는 사료 말고 간식을 원한다.']),
+    litterBag: () => cycle('lb',['두부 모래 포대. 무겁다.']),
     pan: () => { if (S.f.cooked && !S.f.chicken) { S.f.chicken = true; give('chicken'); render(); return say('닭가슴살이 잘 삶아졌다! 식혀서 주면 된다. 다롱이가 냄새를 맡고 귀를 쫑긋 세운 게 느껴진다.'); } say(S.f.fire ? '물이 끓는다. 뭘 넣을까?' : '냄비에 물이 담겨 있다. 불부터 켜자.'); },
   };
   (A[base] || (() => {}))();
@@ -583,7 +650,7 @@ function useItem(item, target){
   const done = fn => { S.sel = null; renderBag(); fn(); return true; };
   if (item==='cupMix' && target==='purifier') return done(() => { take('cupMix'); give('coffee'); say('온수를 받았다. 달달한 믹스커피 완성! 김이 모락모락.'); });
   if ((item==='mug' || item==='mix') && target==='purifier') return done(() => say(item==='mug' ? '빈 컵에 맹물만 받을 순 없다. 커피믹스부터 넣자.' : '커피믹스를 그냥 정수기에 대면 안 된다. 컵이 필요하다.'));
-  if (item==='coffee' && target==='sibling') return done(() => { take('coffee'); S.f.sib = true; S.f.shower = true; save(); give('skey'); render(); sfx.ok(); say('커피 냄새에 동생이 좀비처럼 벌떡! 원샷하더니 “아 서재 열쇠? 내가 갖고 잤네” 하고 던져 주고는 샤워하러 들어갔다.'); });
+  if (item==='coffee' && target==='sibling') return done(() => { take('coffee'); S.f.sib = true; S.f.shower = true; save(); render(); sfx.ok(); say('커피 냄새에 동생이 좀비처럼 벌떡! 원샷하더니 “서재 열쇠? 내 방 비밀 서랍에 넣어 놨지~ 비번은 내 최애 데뷔일!” 하고 샤워하러 들어갔다.'); });
   if (item==='skey' && target==='studyDoor') return done(() => { take('skey'); S.f.study = true; save(); render(); sfx.ok(); say('철컥! 서재 문이 열렸다.'); });
   if (item==='batt' && (target==='battBox' || target==='front' || target.startsWith('k'))) return done(() => { take('batt'); S.f.lockOn = true; save(); if (S.view !== 'c_door') goView('c_door'); else render(); sfx.ok(); say('도어락에 건전지를 넣었다. 띠리링~ 화면이 켜졌다. 이제 비밀번호!'); });
   if (item==='raw' && (target==='pan' || target==='stove')) return done(() => { if (!S.f.fire) { shakeStage(); return say('불이 꺼져 있다. 가스 손잡이부터!'); } take('raw'); S.f.cooked = true; save(); if (S.view !== 'c_stove') goView('c_stove'); else render(); say('보글보글~ 닭가슴살이 익어 간다. 냄비를 눌러서 꺼내자.'); });
@@ -608,10 +675,11 @@ function keypad(k){
 function hint(){
   const f = S.f; let t;
   if (!f.sib) t = !has('coffee') ? (!has('cupMix') ? (has('mug') && has('mix') ? '머그컵이랑 커피믹스를 주머니에서 합치자.' : '동생은 커피가 있어야 일어난다. 머그컵은 주방 식탁, 커피믹스는 주방 찬장에.') : '커피믹스 넣은 컵을 들고 주방 정수기를 누르자.') : '뜨거운 믹스커피를 들고 거실의 잠든 동생을 누르자.';
+  else if (!f.skey) t = !f.sibOpen ? '동생 방(거실 책장 옆 문) 책상의 비밀 서랍. 비번은 동생 최애 데뷔일. 동생 방 포스터를 보자.' : '열린 서랍에서 서재 열쇠를 챙기자.';
   else if (!f.study) t = '서재 열쇠를 들고 서재 문을 누르자.';
   else if (!f.lockOn) t = !has('batt') ? '서재 책상 서랍에 건전지가 있다.' : '건전지를 들고 거실 현관문을 누르자.';
   else if (!f.code) t = '도어락 비번이 바뀌었다. 동생이 샤워하고 나간 욕실 거울을 보자.';
-  else if (!f.catFed) t = !f.kf ? '다롱이는 간식에 약하다. 냉장고 잠금 비번은 거실 치킨 전단지 전화번호 뒷자리.' : !has('raw') && !f.cooked ? '냉장고에서 생 닭가슴살을 챙기자.' : !has('chicken') ? '주방 가스레인지 불을 켜고, 닭가슴살을 들고 냄비를 누르고, 다시 냄비를 눌러 꺼내자.' : '삶은 닭가슴살을 들고 현관 앞 다롱이를 누르자.';
+  else if (!f.catFed) t = !f.kf ? '다롱이는 간식에 약하다. 냉장고 잠금 비번은 거실 치킨 전단지 전화번호 뒷자리.' : !has('raw') && !f.cooked ? '냉장고에서 생 닭가슴살을 챙기자.' : !has('chicken') ? (!f.valve ? '가스레인지 불이 안 붙는다. 주방 식탁 옆 다용도실에서 가스 중간밸브를 열자.' : '주방 가스레인지 불을 켜고, 닭가슴살을 들고 냄비를 누르고, 다시 냄비를 눌러 꺼내자.') : '삶은 닭가슴살을 들고 현관 앞 다롱이를 누르자.';
   else t = '현관 도어락의 “문 열기”를 누르자!';
   S.junk++; save(); say('🤔 ' + t);
 }
