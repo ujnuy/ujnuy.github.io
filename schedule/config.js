@@ -6,7 +6,10 @@
 // null 그대로 두면 "테스트 모드"로 동작합니다.
 // (이 브라우저 안에서만 저장되어 혼자 시험해 볼 수만 있어요.)
 // ─────────────────────────────────────────────────────────────
-window.FIREBASE_CONFIG = null;
+window.FIREBASE_CONFIG = {
+  projectId: "friendsplans-133e3",
+  databaseURL: "https://friendsplans-133e3-default-rtdb.asia-southeast1.firebasedatabase.app"
+};
 
 /* 예시)
 window.FIREBASE_CONFIG = {
